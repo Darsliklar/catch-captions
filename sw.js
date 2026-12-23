@@ -11,6 +11,7 @@ const ASSETS = [
   "./js/timeline/waveform.js", "./js/timeline/timeline.js",
   "./js/components/search.js", "./js/export/export.js",
   "./js/utils/hanzi.js", "./js/components/hanzi-tool.js", "./js/components/sync-tool.js",
+  "./js/components/cutter.js", "./js/vendor/mediabunny.min.js",
   "./js/components/auto-sync.js", "./js/components/url-fix.js",
   "./js/asr/asr.js",
   "./js/shortcuts.js", "./js/app.js"

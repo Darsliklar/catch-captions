@@ -13,6 +13,15 @@ Serve the folder with any static host (GitHub Pages works as-is), open the URL,
 then "Install app" from the browser menu for a desktop-app experience with
 offline caching via the service worker.
 
+## Video cutter
+
+The scissors button under the video opens the cutter: mark the start and end
+(current frame, keys `I` / `O`, or the selected subtitle line), then download the
+range as MP4. Options: burn the subtitles into the picture, and save an SRT whose
+times start at 00:00. Cutting is frame-accurate and runs on the device through
+WebCodecs with [Mediabunny](https://mediabunny.dev) (MPL-2.0, `js/vendor/`);
+files the browser cannot decode fall back to FFmpeg.wasm.
+
 ## Features
 
 - **Video**: MP4, WebM, MOV, MKV, AVI, OGV and anything your browser decodes.

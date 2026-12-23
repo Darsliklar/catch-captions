@@ -143,6 +143,15 @@ SSP.timeline = (() => {
       }
     }
 
+    /* range marked in the video cutter */
+    const cut = SSP.cutter?.range;
+    if (cut) {
+      const a = t2x(cut.start), b = t2x(cut.end);
+      ctx.fillStyle = C.warn;
+      ctx.globalAlpha = 0.16; ctx.fillRect(a, RULER_H, b - a, H - RULER_H);
+      ctx.globalAlpha = 1; ctx.fillRect(a - 1, 0, 2, H); ctx.fillRect(b - 1, 0, 2, H);
+    }
+
     /* playhead */
     const px = t2x(SSP.player.time);
     if (px >= -1 && px <= W + 1) {
@@ -335,6 +344,7 @@ SSP.timeline = (() => {
     SSP.bus.on("waveform:ready", redraw);
     SSP.bus.on("waveform:progress", SSP.debounce(redraw, 300));
     SSP.bus.on("theme:change", redraw);
+    SSP.bus.on("cut:change", redraw);
     SSP.bus.on("player:time", t => {
       if (follow && !drag) {
         const t1 = viewStart + W / pxPerSec;

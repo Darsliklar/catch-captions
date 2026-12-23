@@ -186,6 +186,7 @@
     SSP.hanziTool.init();
     SSP.syncTool.init();
     SSP.exporter.init();
+    SSP.cutter.init();
     SSP.asr.init();
     SSP.shortcuts.init();
     SSP.project.init();

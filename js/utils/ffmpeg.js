@@ -62,5 +62,8 @@ SSP.ffmpeg = (() => {
     for (const n of names) { try { await ff.deleteFile(n); } catch (_) {} }
   }
 
-  return { get, rm };
+  /** Abort the running command. The engine is reloaded on the next get(). */
+  function stop() { const i = instance; instance = null; i?.ff.terminate(); }
+
+  return { get, rm, stop };
 })();

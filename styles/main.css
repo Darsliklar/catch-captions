@@ -378,3 +378,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #asrStatus { min-height: 18px; }
 #asrPreview { font-family: var(--font-mono); font-size: 12px; color: var(--tx-2); min-height: 18px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Video cutter ---------- */
+#cutBar { padding: 8px 12px; background: var(--bg-1); border-top: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 8px; }
+#cutBar.hidden, #cutBar .hidden { display: none; }
+#cutBar .cut-row { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+#cutBar .grow { flex: 1; }
+#cutBar .tc-input { width: 124px; }
+#cutBar .check { align-self: center; }
+#cutBar .cut-info { align-self: center; color: var(--tx-2); font-size: 12px; }
+#cutBar progress { flex: 1; align-self: center; height: 8px; accent-color: var(--accent); }
+#cutPct { align-self: center; font-size: 12px; min-width: 36px; }

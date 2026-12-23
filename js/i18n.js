@@ -4,6 +4,11 @@
 SSP.i18n = (() => {
   const dicts = {
     en: {
+      cut: "Cut video", cut_from: "From", cut_to: "To", cut_here_in: "Current frame [I]",
+      cut_here_out: "Current frame [O]", cut_cue_in: "Start of selected line", cut_cue_out: "End of selected line", cut_burn: "Burn subtitles into the video",
+      cut_srt: "Also save SRT for this clip", cut_preview: "Preview", cut_run: "Cut and download", cut_cues: "· {n} subtitles",
+      cut_done: "Clip saved", cut_fail: "Could not cut the video", cut_cancelled: "Cutting cancelled", cut_ffmpeg: "The browser cannot read this file's codec — using FFmpeg, this is slower",
+      cut_long: "The clip is longer than 20 minutes and may not fit in memory. Continue?",
       app_title: "Subtitle Studio Pro",
       open_video: "Open video", open_subs: "Open subtitles", new_subs: "New subtitles",
       save: "Save", export: "Export", search: "Search", qc: "Quality check", settings: "Settings",
@@ -90,6 +95,11 @@ SSP.i18n = (() => {
       close: "Close", cancel: "Cancel", ok: "OK", name: "Name", updated: "Updated"
     },
     zh: {
+      cut: "剪切视频", cut_from: "开始", cut_to: "结束", cut_here_in: "当前画面 [I]",
+      cut_here_out: "当前画面 [O]", cut_cue_in: "所选字幕开头", cut_cue_out: "所选字幕结尾", cut_burn: "将字幕嵌入视频",
+      cut_srt: "同时保存该片段的 SRT", cut_preview: "预览", cut_run: "剪切并下载", cut_cues: "· {n} 条字幕",
+      cut_done: "片段已保存", cut_fail: "无法剪切视频", cut_cancelled: "已取消剪切", cut_ffmpeg: "浏览器无法读取此文件的编码，将使用 FFmpeg，速度较慢",
+      cut_long: "片段超过 20 分钟，内存可能不足。是否继续？",
       app_title: "字幕工作室专业版",
       open_video: "打开视频", open_subs: "打开字幕", new_subs: "新建字幕",
       save: "保存", export: "导出", search: "搜索", qc: "质量检查", settings: "设置",
@@ -176,6 +186,11 @@ SSP.i18n = (() => {
       close: "关闭", cancel: "取消", ok: "确定", name: "名称", updated: "更新时间"
     },
     ru: {
+      cut: "Вырезать видео", cut_from: "Начало", cut_to: "Конец", cut_here_in: "Текущий кадр [I]",
+      cut_here_out: "Текущий кадр [O]", cut_cue_in: "Начало выбранной строки", cut_cue_out: "Конец выбранной строки", cut_burn: "Вшить субтитры в видео",
+      cut_srt: "Сохранить SRT для фрагмента", cut_preview: "Просмотр", cut_run: "Вырезать и скачать", cut_cues: "· субтитров: {n}",
+      cut_done: "Фрагмент сохранён", cut_fail: "Не удалось вырезать видео", cut_cancelled: "Вырезание отменено", cut_ffmpeg: "Браузер не читает кодек этого файла — используется FFmpeg, это медленнее",
+      cut_long: "Фрагмент длиннее 20 минут, памяти может не хватить. Продолжить?",
       app_title: "Subtitle Studio Pro",
       open_video: "Открыть видео", open_subs: "Открыть субтитры", new_subs: "Новые субтитры",
       save: "Сохранить", export: "Экспорт", search: "Поиск", qc: "Проверка качества", settings: "Настройки",
@@ -262,6 +277,11 @@ SSP.i18n = (() => {
       close: "Закрыть", cancel: "Отмена", ok: "ОК", name: "Название", updated: "Обновлён"
     },
     uz: {
+      cut: "Video kesish", cut_from: "Boshi", cut_to: "Oxiri", cut_here_in: "Hozirgi kadr [I]",
+      cut_here_out: "Hozirgi kadr [O]", cut_cue_in: "Tanlangan qator boshi", cut_cue_out: "Tanlangan qator oxiri", cut_burn: "Subtitrni videoga yozib qoʻyish",
+      cut_srt: "Shu boʻlakning SRT faylini ham saqlash", cut_preview: "Koʻrib olish", cut_run: "Kesish va yuklab olish", cut_cues: "· {n} ta subtitr",
+      cut_done: "Boʻlak saqlandi", cut_fail: "Videoni kesib boʻlmadi", cut_cancelled: "Kesish bekor qilindi", cut_ffmpeg: "Brauzer bu fayl kodekini oʻqiy olmaydi, FFmpeg ishlatiladi, bu sekinroq",
+      cut_long: "Boʻlak 20 daqiqadan uzun, xotira yetmasligi mumkin. Davom etilsinmi?",
       app_title: "Subtitle Studio Pro",
       open_video: "Video ochish", open_subs: "Subtitr ochish", new_subs: "Yangi subtitr",
       save: "Saqlash", export: "Eksport", search: "Qidiruv", qc: "Sifat tekshiruvi", settings: "Sozlamalar",

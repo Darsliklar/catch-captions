@@ -79,9 +79,36 @@
         </select>
         <button id="btnLoop" class="btn icon" data-i18n-title="loop_sel" title="Loop selected"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
         <button id="btnShot" class="btn icon" data-i18n-title="screenshot" title="Screenshot"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M9 7l1.5-3h3L15 7"/></svg></button>
+        <button id="btnCut" class="btn icon" data-i18n-title="cut" title="Cut video"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="8.5" y1="7.8" x2="20" y2="17"/><line x1="8.5" y1="16.2" x2="20" y2="7"/></svg></button>
         <button id="btnMute" class="btn icon" data-i18n-title="mute" title="Mute"><svg viewBox="0 0 24 24"><polygon points="4,9 8,9 13,4 13,20 8,15 4,15"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button>
         <input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
         <button id="btnFullscreen" class="btn icon" data-i18n-title="fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>
+      </div>
+      <div id="cutBar" class="hidden" role="region" aria-label="Video cutter">
+        <div class="cut-row">
+          <div class="field"><label for="cutStart" data-i18n="cut_from">From</label><input id="cutStart" class="tc-input" placeholder="00:00:00.000"></div>
+          <button id="btnCutIn" class="btn outline" data-i18n="cut_here_in">Current frame [I]</button>
+          <button id="btnCutInCue" class="btn outline" data-i18n="cut_cue_in">Start of selected line</button>
+          <span class="grow"></span>
+          <button id="cutClose" class="btn icon" data-i18n-title="close" title="Close">✕</button>
+        </div>
+        <div class="cut-row">
+          <div class="field"><label for="cutEnd" data-i18n="cut_to">To</label><input id="cutEnd" class="tc-input" placeholder="00:00:00.000"></div>
+          <button id="btnCutOut" class="btn outline" data-i18n="cut_here_out">Current frame [O]</button>
+          <button id="btnCutOutCue" class="btn outline" data-i18n="cut_cue_out">End of selected line</button>
+          <span class="cut-info"><span data-i18n="duration">Duration</span> <b id="cutDur" class="mono">—</b> <span id="cutCount"></span></span>
+        </div>
+        <div class="cut-row">
+          <label class="check"><input id="cutBurn" type="checkbox"><span data-i18n="cut_burn">Burn subtitles into the video</span></label>
+          <label class="check"><input id="cutSrt" type="checkbox" checked><span data-i18n="cut_srt">Also save SRT for this clip</span></label>
+          <span class="grow"></span>
+          <button id="btnCutPreview" class="btn outline" data-i18n="cut_preview">Preview</button>
+          <button id="btnCutRun" class="btn primary" data-i18n="cut_run">Cut and download</button>
+        </div>
+        <div id="cutBusy" class="cut-row hidden">
+          <progress id="cutProgress" max="100" value="0"></progress><span id="cutPct" class="mono">0%</span>
+          <button id="btnCutCancel" class="btn danger" data-i18n="cancel">Cancel</button>
+        </div>
       </div>
     </section>
 
@@ -396,6 +423,7 @@
 <script src="js/components/sync-tool.js"></script>
 <script src="js/components/auto-sync.js"></script>
 <script src="js/export/export.js"></script>
+<script src="js/components/cutter.js"></script>
 <script src="js/asr/asr.js"></script>
 <script src="js/storage/project.js"></script>
 <script src="js/shortcuts.js"></script>
