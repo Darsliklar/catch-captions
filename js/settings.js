@@ -17,7 +17,9 @@ SSP.settings = (() => {
       shadow: true,
       bg: true, bgOpacity: 0.45,
       opacity: 1,
-      position: "bottom"
+      position: "bottom",
+      dual: true,                     // translation line gets its own size and colour
+      size2: 17, color2: "#ffd866"
     }
   };
 
@@ -58,6 +60,9 @@ SSP.settings = (() => {
     $("#stBgOp").value = s.bgOpacity;
     $("#stOpacity").value = s.opacity;
     $("#stPos").value = s.position;
+    $("#stDual").checked = s.dual;
+    $("#stSize2").value = s.size2;
+    $("#stColor2").value = s.color2;
   }
 
   function readForm() {
@@ -75,6 +80,9 @@ SSP.settings = (() => {
     s.bgOpacity = SSP.time.clamp(+$("#stBgOp").value, 0, 1);
     s.opacity = SSP.time.clamp(+$("#stOpacity").value, 0.2, 1);
     s.position = $("#stPos").value;
+    s.dual = $("#stDual").checked;
+    s.size2 = SSP.time.clamp(+$("#stSize2").value || 17, 8, 72);
+    s.color2 = $("#stColor2").value;
     applyTheme();
     save();
     SSP.bus.emit("settings:change", cfg);

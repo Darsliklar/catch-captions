@@ -187,6 +187,10 @@
     SSP.syncTool.init();
     SSP.exporter.init();
     SSP.cutter.init();
+    SSP.picks.init();
+    SSP.notes.init();
+    SSP.lesson.init();
+    SSP.wordTable.init();
     SSP.asr.init();
     SSP.shortcuts.init();
     SSP.project.init();

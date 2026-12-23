@@ -1,6 +1,6 @@
 /* Subtitle Studio Pro — service worker (PWA offline cache).
    Registered only over http(s); file:// already works offline by nature. */
-const CACHE = "ssp-v2";
+const CACHE = "ssp-v3";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest", "./assets/icon.svg",
   "./styles/main.css",
@@ -11,7 +11,9 @@ const ASSETS = [
   "./js/timeline/waveform.js", "./js/timeline/timeline.js",
   "./js/components/search.js", "./js/export/export.js",
   "./js/utils/hanzi.js", "./js/components/hanzi-tool.js", "./js/components/sync-tool.js",
-  "./js/components/cutter.js", "./js/vendor/mediabunny.min.js",
+  "./js/utils/cuetext.js", "./js/components/cutter.js", "./js/components/picks.js", "./js/components/notes.js",
+  "./js/components/lesson.js", "./js/components/word-table.js",
+  "./js/vendor/mediabunny.min.js", "./js/vendor/pinyin-pro.min.js", "./js/vendor/docx.min.js",
   "./js/components/auto-sync.js", "./js/components/url-fix.js",
   "./js/asr/asr.js",
   "./js/shortcuts.js", "./js/app.js"

@@ -268,7 +268,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Subtitle list (virtualized) ---------- */
 #listPane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 #listHeader {
-  display: grid; grid-template-columns: 44px 96px 96px 1fr 52px;
+  display: grid; grid-template-columns: 66px 88px 88px 1fr 40px;
   gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--line);
   font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--tx-3);
 }
@@ -276,7 +276,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #subListSizer { position: relative; width: 100%; }
 .sub-row {
   position: absolute; left: 0; right: 0; height: 56px;
-  display: grid; grid-template-columns: 44px 96px 96px 1fr 52px;
+  display: grid; grid-template-columns: 66px 88px 88px 1fr 40px;
   gap: 8px; padding: 6px 12px; align-items: center;
   border-bottom: 1px solid var(--line-soft); cursor: pointer;
 }
@@ -389,3 +389,37 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #cutBar .cut-info { align-self: center; color: var(--tx-2); font-size: 12px; }
 #cutBar progress { flex: 1; align-self: center; height: 8px; accent-color: var(--accent); }
 #cutPct { align-self: center; font-size: 12px; min-width: 36px; }
+#cutClips { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+#cutList { width: 100%; max-height: 116px; overflow-y: auto; border: 1px solid var(--line-soft); border-radius: var(--r-md); }
+.cut-item { display: flex; align-items: center; gap: 8px; padding: 3px 8px; font-size: 12px; }
+.cut-item + .cut-item { border-top: 1px solid var(--line-soft); }
+#cutBar .cut-item .name { flex: 1; min-width: 80px; font-family: inherit; }
+.cut-item .btn.mono { font-size: 11px; }
+
+/* ---------- Lesson mode ---------- */
+#lessonBar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; background: var(--bg-1); border-top: 1px solid var(--line-soft); }
+#lessonBar.hidden { display: none; }
+#lessonBar .grow { flex: 1; }
+#lessonBar select { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px 6px; }
+body.lesson #editor { display: none; }
+#subOverlayText ruby { ruby-align: center; }
+#subOverlayText rt { font-size: .5em; line-height: 1.2; padding: 0 .12em; }
+
+/* ---------- Notes, ticked rows ---------- */
+#edNote { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 6px 8px; width: 100%; }
+#edNote:disabled { opacity: .5; }
+#btnNotes { color: var(--warn); padding: 2px 8px; text-transform: none; letter-spacing: 0; }
+#pickBar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; background: var(--accent-soft); font-size: 12px; }
+#pickBar.hidden, #btnNotes.hidden { display: none; }
+#pickBar .btn { padding: 3px 9px; }
+.sub-row .n { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sub-row .n input { accent-color: var(--accent); margin: 0; }
+.sub-row.noted .n::after { content: "✎"; color: var(--warn); }
+#notesList .item { align-items: flex-start; }
+#notesList .meta { white-space: pre; }
+#notesList .note-body { white-space: pre-wrap; }
+#logo { white-space: nowrap; flex: none; }
+#projectName { min-width: 60px; flex: 0 1 auto; }
+@media (max-width: 1600px) { #logo span[data-i18n] { display: none; } }
+@media (max-width: 1320px) { #topbar .tb-group .btn:not(.icon) svg + span { display: none; } #projectName { max-width: 130px; } }
+@media (max-width: 1500px) { html[lang="ru"] #topbar .tb-group .btn:not(.icon) svg + span { display: none; } }

@@ -33,6 +33,7 @@
       <button id="btnSearch" class="btn icon" data-i18n-title="search" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
       <button id="btnQC" class="btn icon" data-i18n-title="qc" title="Quality check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button>
       <button id="btnHanzi" class="btn icon" data-i18n-title="hanzi" title="简体/繁体"><span class="mono" style="font-size:13px;font-weight:600">简/繁</span></button>
+      <button id="btnLesson" class="btn" data-i18n-title="lesson_hint" title="Lesson mode"><span data-i18n="lesson">Lesson</span></button>
       <button id="btnSync" class="btn icon" data-i18n-title="sync" title="Sync timing"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15,14"/></svg></button>
       <button id="btnAsr" class="btn"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg><span data-i18n="asr">Auto subs</span></button>
       <button id="btnExport" class="btn primary"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span data-i18n="export">Export</span></button>
@@ -84,6 +85,21 @@
         <input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
         <button id="btnFullscreen" class="btn icon" data-i18n-title="fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>
       </div>
+      <div id="lessonBar" class="hidden" role="toolbar" aria-label="Lesson mode">
+        <label class="check"><input id="lsZh" type="checkbox"><span data-i18n="ls_zh">Characters [H]</span></label>
+        <label class="check"><input id="lsPy" type="checkbox"><span data-i18n="ls_py">Pinyin [P]</span></label>
+        <label class="check"><input id="lsTr" type="checkbox"><span data-i18n="ls_tr">Translation [T]</span></label>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <button id="lsPrev" class="btn outline" title="," data-i18n="ls_prev">◀ Previous</button>
+        <button id="lsAgain" class="btn primary" title="R" data-i18n="ls_again">Again [R]</button>
+        <button id="lsNext" class="btn outline" title="." data-i18n="ls_next">Next ▶</button>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <label class="check"><span data-i18n="ls_repeat">Play each line</span>
+          <select id="lsRepeat"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option></select></label>
+        <label class="check"><input id="lsPause" type="checkbox"><span data-i18n="ls_pause">Stop after each line</span></label>
+        <span class="grow"></span>
+        <button id="lsClose" class="btn icon" data-i18n-title="close" title="Close">✕</button>
+      </div>
       <div id="cutBar" class="hidden" role="region" aria-label="Video cutter">
         <div class="cut-row">
           <div class="field"><label for="cutStart" data-i18n="cut_from">From</label><input id="cutStart" class="tc-input" placeholder="00:00:00.000"></div>
@@ -103,7 +119,12 @@
           <label class="check"><input id="cutSrt" type="checkbox" checked><span data-i18n="cut_srt">Also save SRT for this clip</span></label>
           <span class="grow"></span>
           <button id="btnCutPreview" class="btn outline" data-i18n="cut_preview">Preview</button>
+          <button id="btnCutAdd" class="btn outline" data-i18n="cut_add">Add to list</button>
           <button id="btnCutRun" class="btn primary" data-i18n="cut_run">Cut and download</button>
+        </div>
+        <div id="cutClips" class="hidden">
+          <div id="cutList"></div>
+          <button id="btnCutAll" class="btn primary">Cut all</button>
         </div>
         <div id="cutBusy" class="cut-row hidden">
           <progress id="cutProgress" max="100" value="0"></progress><span id="cutPct" class="mono">0%</span>
@@ -134,6 +155,10 @@
           <label for="edText" data-i18n="text">Subtitle text</label>
           <textarea id="edText" disabled placeholder="…"></textarea>
         </div>
+        <div class="field">
+          <label for="edNote" data-i18n="note_label">Correction note [N]</label>
+          <input id="edNote" disabled data-i18n-ph="note_ph" placeholder="What should be fixed here?">
+        </div>
         <div class="ed-meta">
           <span><span id="mChars">0</span> <span data-i18n="chars">chars</span></span>
           <span><span id="mLines">0</span> <span data-i18n="lines">lines</span></span>
@@ -148,7 +173,13 @@
         </div>
       </div>
       <div id="listPane">
-        <div class="panel-title" style="padding:8px 12px 0"><span data-i18n="list">Subtitles</span><span id="listCount" class="mono muted"></span></div>
+        <div class="panel-title" style="padding:8px 12px 0"><span data-i18n="list">Subtitles</span><span id="listCount" class="mono muted"></span><span class="flex"></span><button id="btnNotes" class="btn outline hidden"></button></div>
+        <div id="pickBar" class="hidden">
+          <span id="pickCount"></span>
+          <button id="btnPickWord" class="btn outline" data-i18n="pick_word">Word table</button>
+          <button id="btnPickClip" class="btn outline" data-i18n="pick_clip">Make a clip</button>
+          <button id="btnPickClear" class="btn" data-i18n="pick_clear">Clear</button>
+        </div>
         <div id="listHeader" aria-hidden="true"><span>#</span><span data-i18n="start">Start</span><span data-i18n="end">End</span><span data-i18n="text">Text</span><span data-i18n="cps">CPS</span></div>
         <div id="subListScroll" role="list" aria-label="Subtitle list" tabindex="0">
           <p id="emptyListMsg" class="muted" style="padding:20px" data-i18n="no_subs">No subtitles yet.</p>
@@ -287,12 +318,56 @@
       <button class="btn outline" data-fmt="txt">TXT</button>
       <button class="btn outline" data-fmt="json">JSON</button>
       <button class="btn outline" data-fmt="csv">CSV</button>
+      <button id="btnWordTable" class="btn primary" data-i18n="pick_word">Word table</button>
     </div>
     <h2 style="margin-top:18px"><span data-i18n="export_project">Export project backup</span></h2>
     <div class="row">
       <button id="btnBackup" class="btn primary" data-i18n="export_project">Export project backup</button>
       <button id="btnRestore" class="btn outline" data-i18n="restore">Restore backup</button>
     </div>
+  </div>
+</div>
+
+<div id="notesModal" class="modal-backdrop hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+    <h2 id="notesTitle"><span data-i18n="notes_title">Corrections</span><button id="notesClose" class="btn icon x" aria-label="Close">✕</button></h2>
+    <div id="notesList" class="list" role="list" style="max-height:52vh"></div>
+    <div class="row" style="margin-top:12px">
+      <button id="btnNotesCopy" class="btn primary" data-i18n="notes_copy">Copy all</button>
+      <button id="btnNotesSave" class="btn outline" data-i18n="notes_save">Save as text</button>
+    </div>
+  </div>
+</div>
+
+<div id="wordModal" class="modal-backdrop hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wordTitle">
+    <h2 id="wordTitle"><span data-i18n="pick_word">Word table</span><button id="wordClose" class="btn icon x" aria-label="Close">✕</button></h2>
+    <div class="row">
+      <label class="field grow"><span data-i18n="wt_source">Rows</span>
+        <select id="wtSource">
+          <option value="picked" data-i18n="wt_picked">Ticked rows</option>
+          <option value="clip" data-i18n="wt_clip">Rows inside the marked clip</option>
+          <option value="noted" data-i18n="wt_noted">Rows with a note</option>
+          <option value="all" data-i18n="wt_all">All rows</option>
+        </select></label>
+      <label class="field"><span data-i18n="font_size">Font size</span>
+        <select id="wtSize"><option value="9">9 pt</option><option value="10">10 pt</option><option value="12" selected>12 pt</option></select></label>
+    </div>
+    <p id="wtCount" class="hint mono"></p>
+    <div class="row">
+      <label class="check"><input type="checkbox" data-col="num" checked><span>№</span></label>
+      <label class="check"><input type="checkbox" data-col="time" checked><span data-i18n="col_time">Time</span></label>
+      <label class="check"><input type="checkbox" data-col="zh" checked><span data-i18n="col_zh">Chinese</span></label>
+      <label class="check"><input type="checkbox" data-col="py"><span data-i18n="col_py">Pinyin</span></label>
+      <label class="check"><input type="checkbox" data-col="tr" checked><span data-i18n="col_tr">Uzbek</span></label>
+      <label class="check"><input type="checkbox" data-col="note"><span data-i18n="note">Note</span></label>
+    </div>
+    <div class="row">
+      <label class="check"><input type="checkbox" data-col="extra"><span data-i18n="wt_extra">Empty column for analysis</span></label>
+      <input id="wtExtra" type="text" data-i18n-ph="col_extra" placeholder="Strategy">
+    </div>
+    <div class="row"><input id="wtCaption" type="text" data-i18n-ph="wt_caption" placeholder="Table title (optional)"></div>
+    <div class="row"><button id="btnWtSave" class="btn primary" data-i18n="wt_save">Save .docx</button></div>
   </div>
 </div>
 
@@ -386,6 +461,11 @@
         <select id="stPos"><option value="bottom" data-i18n="pos_bottom">Bottom</option><option value="middle" data-i18n="pos_middle">Middle</option><option value="top" data-i18n="pos_top">Top</option></select></label>
     </div>
     <div class="row">
+      <label class="check"><input id="stDual" type="checkbox"><span data-i18n="st_dual">Different style for the translation line</span></label>
+      <label class="field"><span data-i18n="st_size2">Translation size</span><input id="stSize2" type="number" min="8" max="72"></label>
+      <label class="field"><span data-i18n="st_color2">Translation color</span><input id="stColor2" type="color"></label>
+    </div>
+    <div class="row">
       <label class="check"><input id="stOutline" type="checkbox"><span data-i18n="outline">Outline</span></label>
       <label class="check"><input id="stShadow" type="checkbox"><span data-i18n="shadow">Shadow</span></label>
       <label class="check"><input id="stBg" type="checkbox"><span data-i18n="background">Background</span></label>
@@ -409,6 +489,7 @@
 <script src="js/utils/utils.js"></script>
 <script src="js/utils/ffmpeg.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/utils/cuetext.js"></script>
 <script src="js/parser/parsers.js"></script>
 <script src="js/storage/db.js"></script>
 <script src="js/subtitle/model.js"></script>
@@ -424,6 +505,10 @@
 <script src="js/components/auto-sync.js"></script>
 <script src="js/export/export.js"></script>
 <script src="js/components/cutter.js"></script>
+<script src="js/components/picks.js"></script>
+<script src="js/components/notes.js"></script>
+<script src="js/components/lesson.js"></script>
+<script src="js/components/word-table.js"></script>
 <script src="js/asr/asr.js"></script>
 <script src="js/storage/project.js"></script>
 <script src="js/shortcuts.js"></script>

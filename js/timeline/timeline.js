@@ -131,7 +131,7 @@ SSP.timeline = (() => {
         ctx.save();
         ctx.beginPath(); ctx.rect(x + 4, blockY, w - 8, blockH); ctx.clip();
         ctx.fillStyle = sel ? "#032622" : cssVar("--tx-1");
-        const firstLine = s.text.split("\n")[0] || "";
+        const firstLine = SSP.cueText.listText(s.text).split("\n")[0] || "";
         ctx.fillText(firstLine, x + 6, blockY + blockH / 2);
         ctx.restore();
       }
@@ -345,6 +345,7 @@ SSP.timeline = (() => {
     SSP.bus.on("waveform:progress", SSP.debounce(redraw, 300));
     SSP.bus.on("theme:change", redraw);
     SSP.bus.on("cut:change", redraw);
+    SSP.bus.on("cuetext:change", redraw);
     SSP.bus.on("player:time", t => {
       if (follow && !drag) {
         const t1 = viewStart + W / pxPerSec;

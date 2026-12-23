@@ -11,7 +11,7 @@ SSP.project = (() => {
       id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       name: name || "Untitled project",
       createdAt: Date.now(), updatedAt: Date.now(),
-      subtitles: [], videoName: null
+      subtitles: [], clips: [], videoName: null
     };
   }
 
@@ -20,6 +20,7 @@ SSP.project = (() => {
       ...cur,
       updatedAt: Date.now(),
       subtitles: SSP.model.serializeState(),
+      clips: SSP.cutter.clips,
       videoName: SSP.player.sourceName || cur.videoName
     };
   }
@@ -53,6 +54,8 @@ SSP.project = (() => {
     cur = p;
     $("#projectName").value = p.name;
     SSP.model.load(p.subtitles || []);
+    SSP.picks.clear();
+    SSP.cutter.loadClips(p.clips);
     SSP.db.kvSet("lastProjectId", p.id);
   }
 
@@ -64,6 +67,7 @@ SSP.project = (() => {
   async function importSnapshot(proj) {
     const p = fresh(proj.name || "Restored project");
     p.subtitles = proj.subtitles || [];
+    p.clips = proj.clips || [];
     p.videoName = proj.videoName || null;
     await SSP.db.saveProject(p);
     openProject(p);

@@ -12,7 +12,8 @@ SSP.exporter = (() => {
   function exportSubs(fmt) {
     const subs = SSP.model.all();
     const style = SSP.settings.get().style;
-    const data = SSP.parsers.serialize(fmt, subs, {
+    const styled = fmt === "ass" || fmt === "ssa" ? subs.map(s => ({ ...s, text: SSP.cueText.assText(s.text) })) : subs;
+    const data = SSP.parsers.serialize(fmt, styled, {
       font: style.font, size: style.size * 2
     });
     const base = SSP.basename(SSP.player.sourceName || SSP.project.name() || "subtitles");

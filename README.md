@@ -21,6 +21,23 @@ range as MP4. Options: burn the subtitles into the picture, and save an SRT whos
 times start at 00:00. Cutting is frame-accurate and runs on the device through
 WebCodecs with [Mediabunny](https://mediabunny.dev) (MPL-2.0, `js/vendor/`);
 files the browser cannot decode fall back to FFmpeg.wasm.
+Several ranges can be collected in a named list (saved with the project) and cut
+in one go. Burned-in text looks exactly like the live overlay.
+
+## Two languages, notes, Word, lessons
+
+- **Two-language style**: in cues that hold Chinese and a translation, the
+  translation line has its own size and colour (Settings → Subtitle style). The
+  same style is used for burned-in clips and ASS export.
+- **Correction notes** (`N`): one note per cue, saved with the project; the list
+  can be copied or saved as text.
+- **Word table**: tick rows in the list (Shift-click for a range) and save them as
+  .docx with number, time, Chinese, pinyin, translation, note and an empty column.
+- **Lesson mode**: show or hide characters `H`, pinyin `P`, translation `T`;
+  repeat `R`, previous `,`, next `.`; play each line N times; stop after each line.
+  Pinyin is generated automatically, so check characters with several readings.
+
+Bundled libraries (`js/vendor/`): Mediabunny (MPL-2.0), pinyin-pro (MIT), docx (MIT).
 
 ## Features
 

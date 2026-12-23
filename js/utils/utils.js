@@ -104,6 +104,17 @@ SSP.readText = file => new Promise((res, rej) => {
   r.readAsText(file);
 });
 
+/** Load a bundled library once; resolves to its global. */
+SSP.loadLib = (() => {
+  const loading = {};
+  return (src, name) => window[name] ? Promise.resolve(window[name]) : loading[src] || (loading[src] = new Promise((res, rej) => {
+    const s = SSP.dom.el("script", { src });
+    s.onload = () => res(window[name]);
+    s.onerror = () => { delete loading[src]; s.remove(); rej(new Error(src.split("/").pop())); };
+    document.head.append(s);
+  }));
+})();
+
 /* ---------------- Misc ---------------- */
 SSP.uid = (() => { let n = Date.now() % 1e7; return () => ++n; })();
 SSP.debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };

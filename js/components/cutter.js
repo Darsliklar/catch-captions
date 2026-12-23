@@ -12,23 +12,11 @@ SSP.cutter = (() => {
 
   let start = null, end = null;
   let previewing = false;
-  let job = null;                       // { cancelled, conversion }
+  let clips = [];                       // [{ name, start, end }], saved with the project
+  let job = null;                       // { cancelled, conversion, label }
 
   const isOpen = () => !$("#cutBar").classList.contains("hidden");
   const valid = () => start != null && end != null && end - start >= 0.05;
-
-  /* ---------------- Library (loaded on first use) ---------------- */
-  let libP = null;
-  function lib() {
-    if (window.Mediabunny) return Promise.resolve(window.Mediabunny);
-    return libP || (libP = new Promise((res, rej) => {
-      const s = document.createElement("script");
-      s.src = "js/vendor/mediabunny.min.js";
-      s.onload = () => res(window.Mediabunny);
-      s.onerror = () => { libP = null; s.remove(); rej(new Error("mediabunny.min.js")); };
-      document.head.append(s);
-    }));
-  }
 
   /* ---------------- Subtitles of the clip ---------------- */
   /** Cues inside [a,b), shifted so the clip starts at 0. Pure. */
@@ -41,54 +29,8 @@ SSP.cutter = (() => {
     return out;
   }
 
-  /* ---------------- Burned-in text ---------------- */
-  const CJK = /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/;
-
-  function wrapLine(ctx, line, max) {
-    // Latin breaks at spaces, Chinese may break between any two characters
-    const parts = line.match(/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]|[^\s\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]+|\s+/g) || [];
-    const rows = []; let row = "";
-    for (const p of parts) {
-      if (row && ctx.measureText(row + p).width > max) {
-        // never start a row with closing punctuation
-        if (CJK.test(p) && /[，。！？、；：）》」』…]/.test(p)) { row += p; continue; }
-        rows.push(row.trim()); row = p.trim() ? p : "";
-      } else row += p;
-    }
-    if (row.trim()) rows.push(row.trim());
-    return rows;
-  }
-
-  function drawCue(ctx, W, H, text, st) {
-    const px = Math.max(10, Math.round(st.size * (H / 480)));
-    ctx.save();
-    ctx.font = `600 ${px}px ${st.font}`;
-    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-    ctx.globalAlpha = +st.opacity;
-    const rows = text.split("\n").flatMap(l => wrapLine(ctx, l, W * 0.9));
-    const lh = px * 1.35, total = rows.length * lh, pad = px * 0.4;
-    const top = st.position === "top" ? H * 0.06
-      : st.position === "middle" ? (H - total) / 2 : H * 0.94 - total;
-    if (st.bg) {
-      const w = Math.max(...rows.map(r => ctx.measureText(r).width)) + pad * 2;
-      ctx.fillStyle = `rgba(0,0,0,${st.bgOpacity})`;
-      ctx.fillRect((W - w) / 2, top - pad / 2, w, total + pad);
-    }
-    rows.forEach((r, i) => {
-      const y = top + lh * (i + 0.5);
-      if (st.shadow) { ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = px * 0.25; ctx.shadowOffsetX = ctx.shadowOffsetY = px * 0.08; }
-      if (st.outline) {
-        ctx.strokeStyle = st.outlineColor; ctx.lineWidth = Math.max(2, px * 0.14);
-        ctx.strokeText(r, W / 2, y);
-        ctx.shadowColor = "transparent";
-      }
-      ctx.fillStyle = st.color;
-      ctx.fillText(r, W / 2, y);
-    });
-    ctx.restore();
-  }
-
-  function burner(cues, st) {
+  /* ---------------- Burned-in text: drawn exactly as the overlay shows it ---------------- */
+  function burner(cues) {
     let canvas, ctx;
     return sample => {
       const W = sample.displayWidth, H = sample.displayHeight;
@@ -96,7 +38,7 @@ SSP.cutter = (() => {
       sample.draw(ctx, 0, 0, W, H);
       const at = Math.max(0, sample.timestamp);
       const c = cues.find(q => at >= q.start - 0.001 && at < q.end);
-      if (c) drawCue(ctx, W, H, c.text, st);
+      if (c) SSP.cueText.draw(ctx, W, H, c.text);
       return canvas;
     };
   }
@@ -105,7 +47,7 @@ SSP.cutter = (() => {
   class NeedsFFmpeg extends Error {}
 
   async function encode(j, source, a, b, cues, burn) {
-    const M = await lib();
+    const M = await SSP.loadLib("js/vendor/mediabunny.min.js", "Mediabunny");
     if (!window.VideoEncoder) throw new NeedsFFmpeg("WebCodecs");
     const input = new M.Input({
       formats: M.ALL_FORMATS,
@@ -120,7 +62,7 @@ SSP.cutter = (() => {
       const output = new M.Output({ format: new M.Mp4OutputFormat(), target: new M.BufferTarget() });
       const video = { forceTranscode: true, quality: M.QUALITY_HIGH };
       if (await M.canEncodeVideo("avc")) video.codec = "avc";     // plays everywhere (PowerPoint, Telegram)
-      if (burn && cues.length) video.process = burner(cues, SSP.settings.get().style);
+      if (burn && cues.length) video.process = burner(cues);
       const audio = { quality: M.QUALITY_HIGH };
       if (await M.canEncodeAudio("aac")) audio.codec = "aac";
 
@@ -179,7 +121,7 @@ SSP.cutter = (() => {
   function progress(p) {
     const pct = Math.round(SSP.time.clamp(p || 0, 0, 1) * 100);
     $("#cutProgress").value = pct;
-    $("#cutPct").textContent = pct + "%";
+    $("#cutPct").textContent = (job?.label || "") + pct + "%";
   }
 
   function render() {
@@ -196,6 +138,8 @@ SSP.cutter = (() => {
     $("#btnCutPreview").disabled = !ready;
     $("#btnCutCancel").classList.toggle("hidden", !job);
     $("#cutBusy").classList.toggle("hidden", !job);
+    $("#btnCutAdd").disabled = !valid();
+    $("#btnCutAll").disabled = !!job || !(SSP.player.duration > 0);
     $("#btnCut").classList.toggle("primary", isOpen());
     SSP.bus.emit("cut:change");
   }
@@ -223,34 +167,69 @@ SSP.cutter = (() => {
   function preview() {
     SSP.player.seek(start);
     previewing = true;
-    SSP.player.video.play();
+    SSP.player.video.play().catch(() => {});
   }
 
-  async function run() {
-    if (job || !valid()) return;
+  /* ---------------- List of clips ---------------- */
+  function renderClips() {
+    $("#cutClips").classList.toggle("hidden", !clips.length);
+    $("#btnCutAll").textContent = t("cut_all").replace("{n}", clips.length);
+    $("#cutList").replaceChildren(...clips.map((c, i) => SSP.dom.el("div", { class: "cut-item" }, [
+      SSP.dom.el("span", { class: "mono muted", text: i + 1 }),
+      (() => {
+        const n = SSP.dom.el("input", { class: "tc-input name", placeholder: t("cut_name"), "aria-label": t("cut_name"),
+          onchange: e => { c.name = e.target.value.trim(); keep(); }, onkeydown: e => { e.stopPropagation(); if (e.key === "Enter") e.target.blur(); } });
+        n.value = c.name; return n;
+      })(),
+      SSP.dom.el("button", { class: "btn mono", title: t("cut_preview"), text: `${SSP.time.fmt(c.start)} → ${SSP.time.fmt(c.end)}`,
+        onclick: () => { start = c.start; end = c.end; render(); if (SSP.player.duration) preview(); } }),
+      SSP.dom.el("span", { class: "mono muted", text: (c.end - c.start).toFixed(1) + " s" }),
+      SSP.dom.el("button", { class: "btn icon", "aria-label": t("delete_sub"), text: "✕", onclick: () => { clips.splice(i, 1); keep(); renderClips(); } })
+    ])));
+  }
+  const keep = () => SSP.project.saveNow(false);
+  function addClip() {
+    if (!valid()) return;
+    clips.push({ name: "", start, end });
+    clips.sort((x, y) => x.start - y.start);
+    keep(); renderClips();
+  }
+
+  /** Cuts each range in turn; one failing clip does not stop the others. */
+  async function run(list) {
+    if (job || !list.length) return;
     if (!SSP.player.duration) { SSP.toast(t("asr_no_video"), "err"); return; }
-    if (end - start > LONG && !confirm(t("cut_long"))) return;
-    const a = start, b = end;
+    if (list.some(c => c.end - c.start > LONG) && !confirm(t("cut_long"))) return;
     const burn = $("#cutBurn").checked, srt = $("#cutSrt").checked;
     SSP.player.video.pause();
     previewing = false;
-    const mine = job = { cancelled: false, conversion: null };
-    progress(0); render();
-    try {
-      const { video, cues } = await cut(mine, a, b, burn);
-      if (mine.cancelled) return;
-      const tag = x => SSP.time.fmt(x).slice(0, 8).replace(/:/g, "-");
-      const base = `${SSP.basename(SSP.player.sourceName.split("/").pop())}_${tag(a)}_${tag(b)}`;
-      SSP.download(base + ".mp4", video, "video/mp4");
-      if (srt && cues.length) SSP.download(base + ".srt", SSP.parsers.serialize("srt", cues), "application/x-subrip;charset=utf-8");
-      SSP.toast(`${t("cut_done")} · ${(video.size / 1048576).toFixed(1)} MB`, "ok", 5000);
-    } catch (e) {
-      if (!mine.cancelled) { console.error(e); SSP.toast(t("cut_fail") + ": " + (e?.message || e), "err", 7000); }
-    } finally {
-      if (job === mine) job = null;
-      SSP.bus.emit("status", "");
-      render();
+    const mine = job = { cancelled: false, conversion: null, label: "" };
+    let saved = 0, size = 0;
+    const tag = x => SSP.time.fmt(x).slice(0, 8).replace(/:/g, "-");
+    const film = SSP.basename(SSP.player.sourceName.split("/").pop());
+    for (const [i, c] of list.entries()) {
+      mine.conversion = null;
+      mine.label = list.length > 1 ? `${i + 1}/${list.length} · ` : "";
+      progress(0); render();
+      try {
+        if (c.start >= SSP.player.duration) throw new Error(t("cut_outside"));
+        const { video, cues } = await cut(mine, c.start, Math.min(c.end, SSP.player.duration), burn);
+        if (mine.cancelled) break;
+        const name = (c.name || film).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+        const base = `${list.length > 1 ? String(i + 1).padStart(2, "0") + "_" : ""}${name}_${tag(c.start)}_${tag(c.end)}`;
+        SSP.download(base + ".mp4", video, "video/mp4");
+        if (srt && cues.length) SSP.download(base + ".srt", SSP.parsers.serialize("srt", cues), "application/x-subrip;charset=utf-8");
+        saved++; size += video.size;
+      } catch (e) {
+        if (mine.cancelled) break;
+        console.error(e);
+        SSP.toast(`${mine.label}${t("cut_fail")}: ${e?.message || e}`, "err", 7000);
+      }
     }
+    if (saved && !mine.cancelled) SSP.toast(`${t("cut_done")}${list.length > 1 ? ` (${saved}/${list.length})` : ""} · ${(size / 1048576).toFixed(1)} MB`, "ok", 5000);
+    if (job === mine) job = null;
+    SSP.bus.emit("status", "");
+    render();
   }
 
   async function cancel() {
@@ -270,7 +249,9 @@ SSP.cutter = (() => {
     $("#btnCutInCue").addEventListener("click", () => fromCue("start"));
     $("#btnCutOutCue").addEventListener("click", () => fromCue("end"));
     $("#btnCutPreview").addEventListener("click", preview);
-    $("#btnCutRun").addEventListener("click", run);
+    $("#btnCutRun").addEventListener("click", () => { if (valid()) run([{ start, end }]); });
+    $("#btnCutAdd").addEventListener("click", addClip);
+    $("#btnCutAll").addEventListener("click", () => run([...clips]));
     $("#btnCutCancel").addEventListener("click", cancel);
     for (const [id, set] of [["#cutStart", setStart], ["#cutEnd", setEnd]]) {
       const n = $(id);
@@ -293,13 +274,18 @@ SSP.cutter = (() => {
     SSP.bus.on("video:loading", () => { start = end = null; previewing = false; render(); });
     SSP.bus.on("video:ready", render);
     SSP.bus.on("model:change", () => { if (isOpen()) render(); });
-    SSP.bus.on("i18n:change", render);
+    SSP.bus.on("i18n:change", () => { render(); renderClips(); });
     SSP.bus.on("ffmpeg:progress", p => { if (job && !job.conversion) progress(p); });
     render();
   }
 
   return {
-    init, clipCues, setStart, setEnd, run,
+    init, clipCues,
+    /** Open the cutter with this range marked. */
+    setRange(a, b) { start = clampT(a); end = clampT(b); $("#cutBar").classList.remove("hidden"); render(); },
+    close() { if (isOpen()) toggle(); },
+    get clips() { return clips.map(c => ({ ...c })); },
+    loadClips(list) { clips = (list || []).map(c => ({ name: c.name || "", start: +c.start, end: +c.end })); renderClips(); },
     /** Marked range for the timeline, or null while the cutter is closed. */
     get range() { return isOpen() && valid() ? { start, end } : null; }
   };

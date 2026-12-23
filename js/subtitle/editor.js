@@ -115,7 +115,10 @@ SSP.editor = (() => {
       let row = pool[pi];
       if (!row) {
         row = SSP.dom.el("div", { class: "sub-row", role: "listitem" }, [
-          SSP.dom.el("span", { class: "n" }), SSP.dom.el("span", { class: "t" }),
+          SSP.dom.el("span", { class: "n" }, [
+            SSP.dom.el("input", { type: "checkbox", tabindex: "-1", "aria-label": "Select row", onclick: e => { e.stopPropagation(); SSP.picks.toggle(+row.dataset.id, e.shiftKey); } }),
+            SSP.dom.el("span")
+          ]), SSP.dom.el("span", { class: "t" }),
           SSP.dom.el("span", { class: "t" }), SSP.dom.el("span", { class: "txt" }),
           SSP.dom.el("span", { class: "cps" })
         ]);
@@ -132,10 +135,13 @@ SSP.editor = (() => {
       row.dataset.id = s.id;
       row.classList.toggle("sel", s.id === selId);
       const c = row.children;
-      c[0].textContent = i + 1;
+      c[0].firstChild.checked = SSP.picks.has(s.id);
+      c[0].lastChild.textContent = i + 1;
+      row.classList.toggle("noted", !!s.note);
+      row.title = s.note || "";
       c[1].textContent = SSP.time.fmt(s.start).slice(0, 11);
       c[2].textContent = SSP.time.fmt(s.end).slice(0, 11);
-      c[3].textContent = s.text || "· · ·";
+      c[3].textContent = SSP.cueText.listText(s.text) || "· · ·";
       const cps = SSP.model.cps(s);
       c[4].textContent = isFinite(cps) ? cps.toFixed(0) : "—";
       c[4].className = "cps" + (cps > 21 ? " bad" : cps > 17 ? " warnc" : "");
@@ -196,6 +202,8 @@ SSP.editor = (() => {
       if (focus && id != null) setTimeout(() => { $("#edText").focus(); $("#edText").select(); }, 0);
     });
     SSP.bus.on("i18n:change", updateCaptureStrip);
+    SSP.bus.on("picks:change", renderList);
+    SSP.bus.on("cuetext:change", renderList);
 
     updateCaptureStrip();
     syncForm();

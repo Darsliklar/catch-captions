@@ -166,11 +166,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return arr.map(o => ({
       start: typeof o.start === "string" ? SSP.time.parse(o.start) : +o.start,
       end: typeof o.end === "string" ? SSP.time.parse(o.end) : +o.end,
-      text: String(o.text ?? o.content ?? "")
+      text: String(o.text ?? o.content ?? ""),
+      note: String(o.note ?? "")
     })).filter(s => isFinite(s.start) && isFinite(s.end));
   }
   const toJSON = subs => JSON.stringify(subs.map((s, i) =>
-    ({ index: i + 1, start: +s.start.toFixed(3), end: +s.end.toFixed(3), text: s.text })), null, 2);
+    ({ index: i + 1, start: +s.start.toFixed(3), end: +s.end.toFixed(3), text: s.text, ...(s.note ? { note: s.note } : {}) })), null, 2);
 
   /* ---------------- CSV ---------------- */
   function csvSplit(line) {

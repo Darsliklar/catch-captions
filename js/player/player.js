@@ -137,16 +137,16 @@ SSP.player = (() => {
     const s = SSP.model.atTime(video.currentTime);
     const id = s ? s.id : null;
     const st = SSP.settings.get().style;
+    const px = Math.round(st.size * ($("#videoStage").clientHeight / 480));
     if (id !== overlayId || s) {
       overlayId = id;
-      overlayText.textContent = s ? s.text : "";
-      overlayText.style.display = s && s.text ? "" : "none";
+      const rows = s ? SSP.cueText.renderInto(overlayText, s.text, px) : 0;
+      overlayText.style.display = rows ? "" : "none";
     }
     overlay.className = "";
     overlay.id = "subOverlay";
     if (st.position === "top") overlay.classList.add("pos-top");
     if (st.position === "middle") overlay.classList.add("pos-middle");
-    const px = Math.round(st.size * ($("#videoStage").clientHeight / 480));
     overlayText.style.fontSize = Math.max(10, px) + "px";
     overlayText.style.fontFamily = st.font;
     overlayText.style.color = st.color;

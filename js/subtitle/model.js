@@ -68,10 +68,11 @@ SSP.model = (() => {
   }
 
   /* ---------------- CRUD ---------------- */
-  function add({ start, end, text = "" }, opts = {}) {
+  function add({ start, end, text = "", note = "" }, opts = {}) {
     start = Math.max(0, +start || 0);
     end = Math.max(start + 0.001, +end || start + 2);
     const sub = { id: SSP.uid(), start, end, text: String(text) };
+    if (note) sub.note = String(note);
     record({ type: "add", sub: { ...sub } }, { type: "remove", id: sub.id });
     if (!opts.silent) emitChange();
     if (opts.select !== false) select(sub.id);
@@ -82,7 +83,8 @@ SSP.model = (() => {
     const i = byId(id); if (i < 0) return null;
     const s = subs[i];
     const before = {}; const after = {};
-    for (const k of ["start", "end", "text"]) {
+    for (const k of ["start", "end", "text", "note"]) {
+      if (k === "note" && (fields.note || "") === (s.note || "")) continue;
       if (k in fields && fields[k] !== s[k]) { before[k] = s[k]; after[k] = fields[k]; }
     }
     if (!Object.keys(after).length) return s;
@@ -131,7 +133,7 @@ SSP.model = (() => {
     const i = byId(id); if (i < 0 || i >= subs.length - 1) return;
     const a = subs[i], b = subs[i + 1];
     beginBatch();
-    update(a.id, { end: Math.max(a.end, b.end), text: (a.text + "\n" + b.text).trim() }, { silent: true });
+    update(a.id, { end: Math.max(a.end, b.end), text: (a.text + "\n" + b.text).trim(), note: [a.note, b.note].filter(Boolean).join("; ") }, { silent: true });
     remove(b.id, { silent: true });
     endBatch();
     select(a.id, false);
@@ -182,7 +184,7 @@ SSP.model = (() => {
   function replaceAll(newSubs, label) {
     beginBatch();
     for (const s of [...subs]) remove(s.id, { silent: true });
-    for (const s of newSubs) add({ start: s.start, end: s.end, text: s.text }, { silent: true, select: false });
+    for (const s of newSubs) add({ start: s.start, end: s.end, text: s.text, note: s.note }, { silent: true, select: false });
     endBatch();
     select(null, false);
     emitChange();
@@ -234,11 +236,11 @@ SSP.model = (() => {
     isDirty: () => dirty, markClean: () => { dirty = false; },
     /** Load raw array without polluting undo history (project open) */
     load(arr) {
-      subs = arr.map(s => ({ id: SSP.uid(), start: +s.start, end: +s.end, text: String(s.text ?? "") }))
+      subs = arr.map(s => ({ id: SSP.uid(), start: +s.start, end: +s.end, text: String(s.text ?? ""), ...(s.note ? { note: String(s.note) } : {}) }))
                 .sort(cmp);
       undoStack = []; redoStack = []; selectedId = null; dirty = false;
       SSP.bus.emit("model:change"); SSP.bus.emit("model:select", null, false);
     },
-    serializeState: () => subs.map(s => ({ id: s.id, start: s.start, end: s.end, text: s.text }))
+    serializeState: () => subs.map(s => ({ id: s.id, start: s.start, end: s.end, text: s.text, ...(s.note ? { note: s.note } : {}) }))
   };
 })();
