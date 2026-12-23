@@ -1,6 +1,6 @@
 /* Subtitle Studio Pro — service worker (PWA offline cache).
    Registered only over http(s); file:// already works offline by nature. */
-const CACHE = "ssp-v1";
+const CACHE = "ssp-v2";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest", "./assets/icon.svg",
   "./styles/main.css",
@@ -11,6 +11,7 @@ const ASSETS = [
   "./js/timeline/waveform.js", "./js/timeline/timeline.js",
   "./js/components/search.js", "./js/export/export.js",
   "./js/utils/hanzi.js", "./js/components/hanzi-tool.js", "./js/components/sync-tool.js",
+  "./js/components/auto-sync.js", "./js/components/url-fix.js",
   "./js/asr/asr.js",
   "./js/shortcuts.js", "./js/app.js"
 ];
@@ -20,7 +21,8 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+    // caches are shared by every site on this origin: only remove our own old versions
+    Promise.all(keys.filter(k => k.startsWith("ssp-") && k !== CACHE).map(k => caches.delete(k)))
   ).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
@@ -28,10 +30,10 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;   // never intercept video URLs / CDNs
   e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+    caches.open(CACHE).then(c => c.match(e.request)).then(hit => hit || fetch(e.request).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match("./index.html")))
+    }).catch(() => caches.open(CACHE).then(c => c.match("./index.html"))))
   );
 });
