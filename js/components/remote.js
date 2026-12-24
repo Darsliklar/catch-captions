@@ -15,19 +15,28 @@ SSP.remote = (() => {
     { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478", "turn:eu-0.turn.peerjs.com:3478?transport=tcp", "turn:us-0.turn.peerjs.com:3478?transport=tcp"], username: "peerjs", credential: "peerjsp" }
   ] } };
 
+  /* What the big screen shows. Outside lesson mode that is the usual subtitle: characters and translation. */
+  const shown = () => { const v = SSP.cueText.view; return v.on ? { zh: v.zh, py: v.py, tr: v.tr } : { zh: true, py: false, tr: true }; };
+  /** Show or hide one part; this needs lesson mode, so it is switched on when it is off. */
+  function flip(k) {
+    const now = shown(); now[k] = !now[k];
+    Object.assign(SSP.cueText.view, now);
+    if (SSP.cueText.view.on) SSP.lesson.set(k, now[k]); else SSP.lesson.toggle(true);
+  }
+
   const COMMANDS = {
     play: () => SSP.player.playPause(), prev: () => SSP.lesson.step(-1), again: () => SSP.lesson.go(SSP.lesson.current()), next: () => SSP.lesson.step(1),
-    zh: () => SSP.lesson.set("zh", !SSP.cueText.view.zh), py: () => SSP.lesson.set("py", !SSP.cueText.view.py), tr: () => SSP.lesson.set("tr", !SSP.cueText.view.tr),
+    zh: () => flip("zh"), py: () => flip("py"), tr: () => flip("tr"),
     show: () => SSP.lesson.solve(false), back: () => SSP.player.jump(-5), fwd: () => SSP.player.jump(5)
   };
 
   function snapshot() {
-    const s = SSP.lesson.current(), v = SSP.cueText.view;
+    const s = SSP.lesson.current();
     return {
       zh: s ? SSP.cueText.part(s.text, "zh") : "", tr: s ? SSP.cueText.part(s.text, "tr") : "",
       py: s ? SSP.cueText.pinyinLine(SSP.cueText.part(s.text, "zh")) : "",
       n: s ? SSP.model.index(s.id) + 1 : 0, total: SSP.model.count(), playing: SSP.player.hasVideo && !SSP.player.video.paused,
-      view: { zh: v.zh, py: v.py, tr: v.tr }, mode: SSP.lesson.mode
+      view: shown(), mode: SSP.lesson.mode
     };
   }
   let last = "";
