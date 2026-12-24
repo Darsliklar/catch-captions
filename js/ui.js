@@ -67,7 +67,7 @@ SSP.ui = (() => {
       ["ch_title", ICON.diff, () => SSP.changes.open(), () => SSP.model.changed().length], ["pick_word", ICON.table, () => SSP.wordTable.open()],
       ["notes_title", ICON.note, () => SSP.notes.open(), () => SSP.notes.noted().length]]],
     ["tm_class", [["lesson_hint", ICON.lesson, () => document.body.classList.contains("phone") ? tab("lesson") : SSP.lesson.toggle(true)], ["vc_title", ICON.book, () => SSP.vocab.open(), () => SSP.vocab.size], ["rm_title", ICON.phone, () => SSP.remote.open()]]],
-    ["tm_subs", [["search", "#btnSearch"], ["qc", "#btnQC"], ["hanzi", "#btnHanzi"], ["sync", "#btnSync"], ["asr", "#btnAsr"], ["cut", "#btnCut"], ["vo_title", ICON.mic, () => SSP.voice.open(), () => SSP.voice.size]]],
+    ["tm_subs", [["fv_title", ICON.star, () => SSP.favs.open(), () => SSP.favs.size], ["search", "#btnSearch"], ["qc", "#btnQC"], ["hanzi", "#btnHanzi"], ["sync", "#btnSync"], ["asr", "#btnAsr"], ["cut", "#btnCut"], ["vo_title", ICON.mic, () => SSP.voice.open(), () => SSP.voice.size]]],
     ["tm_project", [["hs_title", ICON.clock, () => SSP.history.open(), () => SSP.model.history().done.length], ["projects", "#btnProjects"], ["open_video", "#btnOpenVideo"], ["open_subs", "#btnOpenSubs"], ["new_subs", "#btnNewSubs"], ["save", "#btnSave"], ["export", "#btnExport"], ["theme", "#btnTheme"], ["settings", "#btnSettings"]]]
   ];
   function openTools() {

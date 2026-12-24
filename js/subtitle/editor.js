@@ -120,7 +120,8 @@ SSP.editor = (() => {
             SSP.dom.el("span")
           ]), SSP.dom.el("span", { class: "t" }),
           SSP.dom.el("span", { class: "t" }), SSP.dom.el("span", { class: "txt" }),
-          SSP.dom.el("span", { class: "cps" })
+          SSP.dom.el("span", { class: "cps" }),
+          SSP.dom.el("button", { class: "star", tabindex: "-1", onclick: e => { e.stopPropagation(); SSP.favs.toggle(+row.dataset.id); }, ondblclick: e => e.stopPropagation() })
         ]);
         row.addEventListener("click", () => {
           const id = +row.dataset.id;
@@ -145,6 +146,9 @@ SSP.editor = (() => {
       const cps = SSP.model.cps(s);
       c[4].textContent = isFinite(cps) ? cps.toFixed(0) : "—";
       c[4].className = "cps" + (cps > 21 ? " bad" : cps > 17 ? " warnc" : "");
+      const fav = SSP.favs.has(s.id);
+      c[5].textContent = fav ? "★" : "☆"; c[5].classList.toggle("on", fav);
+      c[5].title = SSP.i18n.t(fav ? "fv_off" : "fv_on"); c[5].setAttribute("aria-label", c[5].title); c[5].setAttribute("aria-pressed", fav);
     }
     // hide unused pool rows
     for (; pi < pool.length; pi++) pool[pi].style.top = "-9999px";
@@ -209,6 +213,8 @@ SSP.editor = (() => {
       renderList();
     });
     SSP.bus.on("picks:change", renderList);
+    SSP.bus.on("favs:change", renderList);
+    SSP.bus.on("i18n:change", renderList);
     SSP.bus.on("cuetext:change", renderList);
 
     updateCaptureStrip();

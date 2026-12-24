@@ -4,6 +4,11 @@
 SSP.i18n = (() => {
   const dicts = {
     en: {
+      fv_title: "Favourites", fv_hint: "Only the starred lines play, one after another by time code. The video is not cut or changed.", fv_on: "Add to favourites [B]", fv_off: "Remove from favourites",
+      fv_play: "▶ Favourites", fv_play_hint: "Play only the starred lines", fv_playall: "▶ Play all", fv_play1: "Play this line",
+      fv_nocut: "▶ Play without cutting", fv_pad: "Before and after", fv_loop: "Repeat", fv_stop: "Stop",
+      fv_sum: "{n} lines, {t}", fv_tocut: "To the cutting list", fv_copy: "Copy the time codes", fv_empty: "Nothing yet. Click ☆ next to a line, or select it and press B.",
+      fv_none: "The starred lines are outside this video",
       re_title: "Register of realia", re_hint: "Enter each unit once; the app finds every line with it. The “3×” button shows the lines, untick those that do not count.", re_add: "Add", re_add_ph: "Chinese unit, e.g. 风水",
       re_import: "Open a list (CSV)", re_empty: "No units yet. Type a word above or open a list.", re_dup: "Already in the list", re_total: "Total",
       re_units: "Units", re_uses: "Uses", re_unit: "Unit", re_time: "Time code",
@@ -159,6 +164,11 @@ SSP.i18n = (() => {
       close: "Close", cancel: "Cancel", ok: "OK", name: "Name", updated: "Updated"
     },
     zh: {
+      fv_title: "收藏", fv_hint: "只按时间码依次播放已收藏的字幕，视频不会被剪切或改动。", fv_on: "收藏 [B]", fv_off: "取消收藏",
+      fv_play: "▶ 收藏", fv_play_hint: "只播放收藏", fv_playall: "▶ 全部播放", fv_play1: "播放此行",
+      fv_nocut: "▶ 不剪切直接播放", fv_pad: "前后留", fv_loop: "循环", fv_stop: "停止",
+      fv_sum: "{n} 行，{t}", fv_tocut: "加入剪切列表", fv_copy: "复制时间码", fv_empty: "还没有收藏。点击字幕旁的 ☆ 或按 B。",
+      fv_none: "收藏的字幕不在此视频范围内",
       re_title: "文化负载词登记表", re_hint: "每个词只需输入一次，程序会找出所有例句。点“3×”查看，取消不算的。", re_add: "添加", re_add_ph: "中文词，如：风水",
       re_import: "导入列表 (CSV)", re_empty: "还没有词条。", re_dup: "已在列表中", re_total: "合计",
       re_units: "词数", re_uses: "次数", re_unit: "词语", re_time: "时间码",
@@ -314,6 +324,11 @@ SSP.i18n = (() => {
       close: "关闭", cancel: "取消", ok: "确定", name: "名称", updated: "更新时间"
     },
     ru: {
+      fv_title: "Избранное", fv_hint: "Подряд по тайм-коду играют только отмеченные строки. Видео не режется и не меняется.", fv_on: "В избранное [B]", fv_off: "Убрать из избранного",
+      fv_play: "▶ Избранное", fv_play_hint: "Проиграть только отмеченное", fv_playall: "▶ Проиграть всё", fv_play1: "Проиграть строку",
+      fv_nocut: "▶ Смотреть без обрезки", fv_pad: "До и после", fv_loop: "Повтор", fv_stop: "Стоп",
+      fv_sum: "строк: {n}, {t}", fv_tocut: "В список обрезки", fv_copy: "Копировать тайм-коды", fv_empty: "Пока пусто. Нажмите ☆ у строки или клавишу B.",
+      fv_none: "Отмеченные строки вне этого видео",
       re_title: "Реестр реалий", re_hint: "Введите единицу один раз, приложение само найдёт все строки. Кнопка «3×» показывает строки, лишние снимите.", re_add: "Добавить", re_add_ph: "Китайская единица, напр. 风水",
       re_import: "Открыть список (CSV)", re_empty: "Пока пусто. Введите слово или откройте список.", re_dup: "Уже есть в списке", re_total: "Всего",
       re_units: "Единиц", re_uses: "Употреблений", re_unit: "Единица", re_time: "Тайм-код",
@@ -469,6 +484,11 @@ SSP.i18n = (() => {
       close: "Закрыть", cancel: "Отмена", ok: "ОК", name: "Название", updated: "Обновлён"
     },
     uz: {
+      fv_title: "Sevimlilar", fv_hint: "Faqat yulduzchali qatorlar vaqt kodi boʻyicha ketma-ket ijro etiladi. Video kesilmaydi va oʻzgarmaydi.", fv_on: "Sevimlilarga qoʻshish [B]", fv_off: "Sevimlilardan olish",
+      fv_play: "▶ Sevimlilar", fv_play_hint: "Faqat belgilangan qatorlarni ijro etish", fv_playall: "▶ Hammasini ijro etish", fv_play1: "Shu qatorni ijro etish",
+      fv_nocut: "▶ Kesmasdan koʻrish", fv_pad: "Oldi va keyiga", fv_loop: "Takrorlash", fv_stop: "Toʻxtatish",
+      fv_sum: "{n} ta qator, {t}", fv_tocut: "Kesish roʻyxatiga", fv_copy: "Vaqt kodlarini nusxalash", fv_empty: "Hali belgilanmagan. Qator yonidagi ☆ ni bosing yoki qatorni tanlab B tugmasini bosing.",
+      fv_none: "Belgilangan qatorlar bu videoga toʻgʻri kelmadi",
       re_title: "Realiyalar reestri", re_hint: "Birlikni bir marta kiritasiz, film ichidagi barcha qatorlarni ilova oʻzi topadi. «3×» tugmasi qatorlarni koʻrsatadi, keraksizini belgidan chiqaring.", re_add: "Qoʻshish", re_add_ph: "Xitoycha birlik, masalan 风水",
       re_import: "Roʻyxat ochish (CSV)", re_empty: "Hali birlik yoʻq. Yuqoriga soʻz yozing yoki tayyor roʻyxatni oching.", re_dup: "Bu birlik roʻyxatda bor", re_total: "Jami",
       re_units: "Birlik", re_uses: "Qoʻllanish", re_unit: "Birlik", re_time: "Vaqt kodi",

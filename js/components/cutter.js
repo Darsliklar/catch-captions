@@ -156,6 +156,7 @@ SSP.cutter = (() => {
     $("#cutBusy").classList.toggle("hidden", !job);
     $("#btnCutAdd").disabled = !valid();
     $("#btnCutAll").disabled = !!job || !(SSP.player.duration > 0);
+    $("#btnCutPlay").disabled = !(SSP.player.duration > 0);
     $("#btnCut").classList.toggle("primary", isOpen());
     $("#cutVoiceBox").classList.toggle("hidden", !SSP.voice.size); if (!SSP.voice.size) $("#cutVoice").checked = false;
     SSP.bus.emit("cut:change");
@@ -307,6 +308,12 @@ SSP.cutter = (() => {
     open() { if (!isOpen()) toggle(); },
     get isOpen() { return isOpen(); },
     get clips() { return clips.map(c => ({ ...c })); },
+    /** Ranges for the list; those already there are skipped. */
+    addClips(list) {
+      const fresh = list.filter(r => !clips.some(c => Math.abs(c.start - r.start) < 0.05 && Math.abs(c.end - r.end) < 0.05));
+      clips.push(...fresh.map(r => ({ name: "", start: r.start, end: r.end }))); clips.sort((x, y) => x.start - y.start);
+      keep(); renderClips(); return fresh.length;
+    },
     loadClips(list) { clips = (list || []).map(c => ({ name: c.name || "", start: +c.start, end: +c.end })); renderClips(); },
     /** Marked range for the timeline, or null while the cutter is closed. */
     get range() { return isOpen() && valid() ? { start, end } : null; }

@@ -246,7 +246,7 @@ SSP.player = (() => {
 
   return {
     init, loadFile, loadURL, playPause, seek, jump, frameStep, screenshot,
-    fullscreen, toggleLoopSelection,
+    fullscreen, toggleLoopSelection, stopLoop() { loop = null; },
     get video() { return video; },
     get time() { return video ? video.currentTime : 0; },
     get duration() { return video && isFinite(video.duration) ? video.duration : 0; },

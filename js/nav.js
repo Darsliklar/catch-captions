@@ -18,7 +18,7 @@ SSP.nav = (() => {
     return out;
   }
   /* Windows whose content must be drawn again; the others are simply shown */
-  const FRESH = { exModal: () => SSP.examples.open(), chModal: () => SSP.changes.open(), vcModal: () => SSP.vocab.open(), notesModal: () => SSP.notes.open(), hsModal: () => SSP.history.open(), adModal: () => SSP.address.open(), reModal: () => SSP.realia.open(), spModal: () => SSP.speakers.open(), voModal: () => SSP.voice.open(), toolsModal: () => SSP.ui.openTools() };
+  const FRESH = { exModal: () => SSP.examples.open(), chModal: () => SSP.changes.open(), vcModal: () => SSP.vocab.open(), notesModal: () => SSP.notes.open(), hsModal: () => SSP.history.open(), fvModal: () => SSP.favs.open(), adModal: () => SSP.address.open(), reModal: () => SSP.realia.open(), spModal: () => SSP.speakers.open(), voModal: () => SSP.voice.open(), toolsModal: () => SSP.ui.openTools() };
 
   function show(want) {
     const phone = document.body.classList.contains("phone");

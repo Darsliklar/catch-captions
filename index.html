@@ -91,6 +91,13 @@
         <input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
         <button id="btnFullscreen" class="btn icon" data-i18n-title="fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>
       </div>
+      <div id="favBar" class="hidden" role="toolbar" aria-label="Favourites">
+        <b id="fvAt" class="mono"></b><span id="fvTime" class="mono"></span>
+        <span class="grow"></span>
+        <button id="fvPrev" class="btn icon outline" data-i18n-title="ls_prev">⏮</button><button id="fvNext" class="btn icon outline" data-i18n-title="ls_next">⏭</button>
+        <label class="check"><input id="fvLoop" type="checkbox"><span data-i18n="fv_loop"></span></label>
+        <button id="fvStop" class="btn outline" data-i18n="fv_stop"></button>
+      </div>
       <div id="lessonBar" class="hidden" role="toolbar" aria-label="Lesson mode">
         <label class="check"><input id="lsZh" type="checkbox"><span data-i18n="ls_zh">Characters [H]</span></label>
         <label class="check"><input id="lsPy" type="checkbox"><span data-i18n="ls_py">Pinyin [P]</span></label>
@@ -149,6 +156,7 @@
         <div id="cutClips" class="hidden">
           <div id="cutList"></div>
           <button id="btnCutAll" class="btn primary">Cut all</button>
+          <button id="btnCutPlay" class="btn outline" data-i18n="fv_nocut"></button>
         </div>
         <div id="cutBusy" class="cut-row hidden">
           <progress id="cutProgress" max="100" value="0"></progress><span id="cutPct" class="mono">0%</span>
@@ -207,7 +215,7 @@
         </div>
       </div>
       <div id="listPane">
-        <div class="panel-title" style="padding:8px 12px 0"><span data-i18n="list">Subtitles</span><span id="listCount" class="mono muted"></span><span class="flex"></span><button id="btnNotes" class="btn outline hidden"></button></div>
+        <div class="panel-title" style="padding:8px 12px 0"><span data-i18n="list">Subtitles</span><span id="listCount" class="mono muted"></span><span class="flex"></span><button id="btnFavPlay" class="btn primary hidden" data-i18n="fv_play" data-i18n-title="fv_play_hint"></button><button id="btnFavs" class="btn outline hidden" data-i18n-title="fv_title"></button><button id="btnNotes" class="btn outline hidden"></button></div>
         <div id="pickBar" class="hidden">
           <span id="pickCount"></span>
           <button id="btnPickWord" class="btn outline" data-i18n="pick_word">Word table</button>
@@ -215,7 +223,7 @@
           <span class="pick-sp"><input id="pickSpeaker" class="inp" list="speakerNames" type="text" data-i18n-ph="speaker"><button id="btnPickSpeaker" class="btn outline" data-i18n="pick_assign"></button></span>
           <button id="btnPickClear" class="btn" data-i18n="pick_clear">Clear</button>
         </div>
-        <div id="listHeader" aria-hidden="true"><span>#</span><span data-i18n="start">Start</span><span data-i18n="end">End</span><span data-i18n="text">Text</span><span data-i18n="cps">CPS</span></div>
+        <div id="listHeader" aria-hidden="true"><span>#</span><span data-i18n="start">Start</span><span data-i18n="end">End</span><span data-i18n="text">Text</span><span data-i18n="cps">CPS</span><span>★</span></div>
         <div id="subListScroll" role="list" aria-label="Subtitle list" tabindex="0">
           <p id="emptyListMsg" class="muted" style="padding:20px" data-i18n="no_subs">No subtitles yet.</p>
           <div id="subListSizer"></div>
@@ -356,6 +364,25 @@
       <button id="btnVoImport" class="btn primary" data-i18n="vo_import"></button>
       <button id="btnVoPlay" class="btn outline" data-i18n="vo_play"></button>
       <button id="btnVoCopy" class="btn outline" data-i18n="vo_copy"></button>
+    </div>
+  </div>
+</div>
+
+<div id="fvModal" class="modal-backdrop hidden">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="fvModalT">
+    <h2 id="fvModalT"><span data-i18n="fv_title"></span><button id="fvClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
+    <p class="hint" data-i18n="fv_hint"></p>
+    <div class="row">
+      <label class="check"><span data-i18n="fv_pad"></span><select id="fvPad"><option value="0">0 s</option><option value="0.3">0.3 s</option><option value="1">1 s</option><option value="2">2 s</option><option value="5">5 s</option></select></label>
+      <label class="check"><input id="fvAgain" type="checkbox"><span data-i18n="fv_loop"></span></label>
+      <span id="fvSum" class="muted"></span>
+    </div>
+    <div id="fvList" class="list tall" role="list"></div>
+    <div class="row foot">
+      <button id="btnFvPlay" class="btn primary" data-i18n="fv_playall"></button>
+      <button id="btnFvCut" class="btn outline" data-i18n="fv_tocut"></button>
+      <button id="btnFvCopy" class="btn outline" data-i18n="fv_copy"></button>
+      <button id="btnFvPick" class="btn outline" data-i18n="cc_pick"></button>
     </div>
   </div>
 </div>
@@ -674,7 +701,7 @@
       <span class="kbd">←</span>/<span class="kbd">→</span> Frame &nbsp; <span class="kbd">Shift+←/→</span> ±5s &nbsp; <span class="kbd">Ctrl+←/→</span> ±10s &nbsp; <span class="kbd">Alt+←/→</span> ±30s<br>
       <span class="kbd">Ctrl+Z</span>/<span class="kbd">Y</span> Undo/Redo &nbsp; <span class="kbd">Ctrl+C</span>/<span class="kbd">V</span> Copy/Paste &nbsp; <span class="kbd">Ctrl+D</span> Duplicate &nbsp; <span class="kbd">Ctrl+S</span> Save<br>
       <span class="kbd">S</span> Split &nbsp; <span class="kbd">M</span> Merge &nbsp; <span class="kbd">L</span> Loop &nbsp; <span class="kbd">F</span> Fullscreen &nbsp; <span class="kbd">Ctrl+F</span> Search &nbsp; <span class="kbd">+/−</span> Zoom<br>
-      <span class="kbd">N</span> Note &nbsp; <span class="kbd">E</span> Example &nbsp; <span class="kbd">R</span> <span class="kbd">,</span> <span class="kbd">.</span> <span class="kbd">H</span> <span class="kbd">P</span> <span class="kbd">T</span> Lesson
+      <span class="kbd">N</span> Note &nbsp; <span class="kbd">B</span> ★ &nbsp; <span class="kbd">E</span> Example &nbsp; <span class="kbd">R</span> <span class="kbd">,</span> <span class="kbd">.</span> <span class="kbd">H</span> <span class="kbd">P</span> <span class="kbd">T</span> Lesson
     </p>
   </div>
 </div>
@@ -718,6 +745,7 @@
 <script src="js/components/speakers.js"></script>
 <script src="js/components/slides.js"></script>
 <script src="js/components/voice.js"></script>
+<script src="js/components/favs.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/history.js"></script>
 <script src="js/nav.js"></script>
