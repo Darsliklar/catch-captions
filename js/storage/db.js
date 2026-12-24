@@ -19,14 +19,30 @@ SSP.db = (() => {
         if (!db.objectStoreNames.contains("kv"))
           db.createObjectStore("kv", { keyPath: "k" });
       };
-      req.onsuccess = () => res(req.result);
+      req.onsuccess = () => {
+        const db = req.result, lost = () => { if (dbp === mine) dbp = null; };
+        db.onclose = lost;                                    // the browser dropped the connection
+        db.onversionchange = () => { db.close(); lost(); };
+        res(db);
+      };
       req.onerror = () => rej(req.error);
     });
+    const mine = dbp;
+    mine.catch(() => { if (dbp === mine) dbp = null; });      // the next call tries again
     return dbp;
   }
 
-  function tx(store, mode, fn) {
-    return open().then(db => new Promise((res, rej) => {
+  async function tx(store, mode, fn) {
+    const used = open();
+    try { return await run(await used, store, mode, fn); }
+    catch (e) {
+      if (e?.name !== "InvalidStateError") throw e;           // "The database connection is closing": connect again, once
+      if (dbp === used) dbp = null;
+      return run(await open(), store, mode, fn);
+    }
+  }
+  function run(db, store, mode, fn) {
+    return new Promise((res, rej) => {
       const t = db.transaction(store, mode);
       const s = t.objectStore(store);
       let out;
@@ -34,8 +50,8 @@ SSP.db = (() => {
       t.oncomplete = () => {
         if (out && "result" in out) res(out.result); else res(out);
       };
-      t.onerror = () => rej(t.error);
-    }));
+      t.onerror = t.onabort = () => rej(t.error || new DOMException("aborted", "AbortError"));     // a full disk aborts
+    });
   }
 
   const reqAll = s => s.getAll();

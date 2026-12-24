@@ -272,7 +272,7 @@ SSP.model = (() => {
     cps, qc,
     get selectedId() { return selectedId; },
     get selected() { return get(selectedId); },
-    isDirty: () => dirty, markClean: () => { dirty = false; },
+    isDirty: () => dirty, markClean: () => { dirty = false; }, markDirty: () => { dirty = true; },
     /** Load raw array without polluting undo history (project open) */
     load(arr) {
       const ids = new Set();

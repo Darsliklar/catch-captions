@@ -24,8 +24,7 @@
       const subs = SSP.parsers.detectAndParse(file.name, raw);
       if (!subs.length) throw new Error("No cues found");
       SSP.model.replaceAll(subs, `${SSP.i18n.t("imported")}: ${subs.length}`);
-      await SSP.db.addRecent({ key: "s:" + file.name, kind: "subtitle", name: file.name });
-      SSP.bus.emit("recents:changed");
+      SSP.db.addRecent({ key: "s:" + file.name, kind: "subtitle", name: file.name }).then(() => SSP.bus.emit("recents:changed"), () => {});
     } catch (e) {
       SSP.toast("Import: " + e.message, "err", 4000);
     }

@@ -4,6 +4,7 @@
 SSP.i18n = (() => {
   const dicts = {
     en: {
+      save_failed: "Your work could not be saved in the browser", save_file: "Save to a file",
       sc_title: "Scenes", sc_scene: "Scene {n}", sc_name: "Scene name", sc_hint: "The film is divided at long pauses between lines, as a first guess. Then name the scenes, join the extra ones or divide at a line.",
       sc_gap: "Pause", sc_gapopt: "{s} seconds, {n} scenes", sc_auto: "Divide into scenes", sc_again: "Divide again",
       sc_here: "New scene at the selected line", sc_made: "Divided into scenes", sc_divided: "Scene added", sc_joined: "Scenes joined",
@@ -176,6 +177,7 @@ SSP.i18n = (() => {
       close: "Close", cancel: "Cancel", ok: "OK", name: "Name", updated: "Updated"
     },
     zh: {
+      save_failed: "无法保存到浏览器", save_file: "保存为文件",
       sc_title: "场景", sc_scene: "场景 {n}", sc_name: "场景名称", sc_hint: "按台词间的长停顿初步划分，之后可命名、合并或在某行拆分。",
       sc_gap: "停顿", sc_gapopt: "{s} 秒，{n} 个场景", sc_auto: "划分场景", sc_again: "重新划分",
       sc_here: "从所选行开始新场景", sc_made: "已划分", sc_divided: "已新增场景", sc_joined: "已合并",
@@ -348,6 +350,7 @@ SSP.i18n = (() => {
       close: "关闭", cancel: "取消", ok: "确定", name: "名称", updated: "更新时间"
     },
     ru: {
+      save_failed: "Не удалось сохранить работу в браузере", save_file: "Сохранить в файл",
       sc_title: "Сцены", sc_scene: "Сцена {n}", sc_name: "Название сцены", sc_hint: "Фильм делится по длинным паузам между репликами, это черновой вариант. Затем назовите сцены, объедините лишние или разделите в нужной строке.",
       sc_gap: "Пауза", sc_gapopt: "{s} с, сцен: {n}", sc_auto: "Разделить на сцены", sc_again: "Разделить заново",
       sc_here: "Новая сцена с выбранной строки", sc_made: "Разделено на сцены", sc_divided: "Сцена добавлена", sc_joined: "Сцены объединены",
@@ -520,6 +523,7 @@ SSP.i18n = (() => {
       close: "Закрыть", cancel: "Отмена", ok: "ОК", name: "Название", updated: "Обновлён"
     },
     uz: {
+      save_failed: "Ishingiz brauzerga saqlanmadi", save_file: "Faylga saqlash",
       sc_title: "Sahnalar", sc_scene: "{n}-sahna", sc_name: "Sahna nomi", sc_hint: "Ilova filmni gaplar orasidagi uzun pauzalar boʻyicha boʻladi, bu taxminiy boshlanish. Keyin nom berasiz, ortiqchasini birlashtirasiz yoki kerakli qatordan boʻlasiz.",
       sc_gap: "Pauza", sc_gapopt: "{s} soniya, {n} sahna", sc_auto: "Sahnalarga boʻlish", sc_again: "Qaytadan boʻlish",
       sc_here: "Tanlangan qatordan yangi sahna", sc_made: "Sahnalarga boʻlindi", sc_divided: "Yangi sahna qoʻshildi", sc_joined: "Sahnalar birlashtirildi",

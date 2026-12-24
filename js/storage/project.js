@@ -29,26 +29,31 @@ SSP.project = (() => {
     };
   }
 
+  let warned = false;
   async function saveNow(toastIt = true) {
     if (!cur) return;
-    await store();
+    if (!await store()) return;
     if (toastIt) SSP.toast(SSP.i18n.t("saved"), "ok", 1200);
   }
 
-  /** Project and its undo history, stamped alike so they can never be mismatched. */
+  /** Project and its undo history, stamped alike so they can never be mismatched. False when it could not be written. */
   async function store() {
     cur = snapshot();
     const h = SSP.model.history();
     const history = { at: cur.updatedAt, done: h.done, undone: h.undone };
     SSP.model.markClean();
     const id = cur.id;
-    await Promise.all([SSP.db.saveProject(cur), SSP.db.kvSet("hist:" + id, history), SSP.db.kvSet("lastProjectId", id), SSP.db.kvDel("dirtyFlag")]);
+    try { await Promise.all([SSP.db.saveProject(cur), SSP.db.kvSet("hist:" + id, history), SSP.db.kvSet("lastProjectId", id), SSP.db.kvDel("dirtyFlag")]); warned = false; return true; }
+    catch (e) {
+      console.error("save:", e); SSP.model.markDirty();                    // the next autosave tries again
+      if (!warned) { warned = true; SSP.toastAction(`${SSP.i18n.t("save_failed")} (${e.name})`, SSP.i18n.t("save_file"), () => document.querySelector("#btnBackup").click(), 60000); }
+      return false;
+    }
   }
 
   const autosave = async quiet => {
     if (!cur || !SSP.model.isDirty()) return;
-    await store();
-    if (quiet) return;
+    if (!await store() || quiet) return;
     SSP.bus.emit("status", SSP.i18n.t("autosaved") + " · " + new Date().toLocaleTimeString());
     setTimeout(() => SSP.bus.emit("status", ""), 2500);
   };
@@ -74,7 +79,7 @@ SSP.project = (() => {
       if (h && h.at === p.updatedAt && cur?.id === p.id && !SSP.model.history().done.length) SSP.model.loadHistory(h);
     }).catch(() => {});
     SSP.bus.emit("project:open", p);
-    SSP.db.kvSet("lastProjectId", p.id);
+    SSP.db.kvSet("lastProjectId", p.id).catch(() => {});
   }
 
   function newProject(name) {
@@ -154,7 +159,7 @@ SSP.project = (() => {
     $("#projectName").addEventListener("keydown", e => e.stopPropagation());
 
     // Crash-recovery flag: set while dirty, cleared on save + on clean unload
-    SSP.bus.on("model:change", SSP.debounce(() => SSP.db.kvSet("dirtyFlag", 1), 500));
+    SSP.bus.on("model:change", SSP.debounce(() => { if (SSP.model.isDirty()) SSP.db.kvSet("dirtyFlag", 1).catch(() => {}); }, 500));
     // every change reaches the disk within seconds; closing the tab loses nothing
     SSP.bus.on("model:change", SSP.debounce(() => autosave(true), 2000));
     window.addEventListener("pagehide", () => autosave(true));
