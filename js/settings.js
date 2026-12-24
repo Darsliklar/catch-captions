@@ -8,6 +8,7 @@ SSP.settings = (() => {
     theme: "dark",
     lang: "en",
     contrast: "normal",
+    uiScale: 1,                       // multiplies the automatic interface size
     autosaveSec: 30,
     style: {
       font: "-apple-system, 'Segoe UI', Arial, sans-serif",
@@ -50,6 +51,7 @@ SSP.settings = (() => {
     $("#setLang").value = cfg.lang;
     $("#setContrast").checked = cfg.contrast === "high";
     $("#setAutosave").value = cfg.autosaveSec;
+    $("#setScale").value = String(cfg.uiScale);
     const s = cfg.style;
     $("#stFont").value = s.font;
     $("#stSize").value = s.size;
@@ -68,6 +70,7 @@ SSP.settings = (() => {
   function readForm() {
     cfg.theme = $("#setTheme").value;
     cfg.contrast = $("#setContrast").checked ? "high" : "normal";
+    cfg.uiScale = +$("#setScale").value || 1;
     cfg.autosaveSec = SSP.time.clamp(+$("#setAutosave").value || 30, 5, 600);
     if (cfg.lang !== $("#setLang").value) { cfg.lang = $("#setLang").value; SSP.i18n.setLang(cfg.lang); }
     const s = cfg.style;

@@ -13,58 +13,25 @@ SSP.wordTable = (() => {
     return SSP.model.all();
   }
 
-  /** Builds the document. opts: { caption, size, cols: Set, extra } */
+  /** Subtitle rows → Word. opts: { caption, size, cols: Set, extra } */
   async function build(subs, opts) {
-    const D = await SSP.loadLib("js/vendor/docx.min.js", "docx");
     if (opts.cols.has("py")) await SSP.cueText.loadPinyin();
     const hms = x => SSP.time.fmt(x).slice(0, 8);
-    const cols = [
-      ["num", "№", 0.55, s => String(SSP.model.index(s.id) + 1)],
-      ["time", t("col_time"), 1.05, s => `${hms(s.start)} – ${hms(s.end)}`],
-      ["zh", t("col_zh"), 2, s => SSP.cueText.part(s.text, "zh")],
-      ["py", t("col_py"), 2, s => SSP.cueText.pinyinLine(SSP.cueText.part(s.text, "zh"))],
-      ["tr", t("col_tr"), 2.4, s => SSP.cueText.part(s.text, "tr")],
-      ["note", t("note"), 1.6, s => s.note || ""],
-      ["extra", opts.extra, 1.8, () => ""]
-    ].filter(c => opts.cols.has(c[0]));
-
-    const wide = cols.length >= 6;
-    const page = wide ? 16838 - 1134 * 2 : 11906 - 1701 - 850;
-    const sum = cols.reduce((a, c) => a + c[2], 0);
-    const widths = cols.map(c => Math.floor(page * c[2] / sum));
-    const font = { ascii: "Times New Roman", hAnsi: "Times New Roman", cs: "Times New Roman", eastAsia: "SimSun" };
-    const para = (text, o = {}) => new D.Paragraph({
-      alignment: o.align || D.AlignmentType.LEFT, keepNext: !!o.keepNext, spacing: { before: o.before || 0, after: o.after || 0, line: 240 },
-      children: [new D.TextRun({ text, font, size: (o.size || opts.size) * 2, bold: !!o.bold, italics: !!o.italics })]
-    });
-    const cell = (text, i, head) => new D.TableCell({
-      width: { size: widths[i], type: D.WidthType.DXA },
-      margins: { top: 40, bottom: 40, left: 80, right: 80 },
-      verticalAlign: head ? D.VerticalAlign.CENTER : D.VerticalAlign.TOP,
-      shading: head ? { type: D.ShadingType.CLEAR, color: "auto", fill: "D9D9D9" } : undefined,
-      children: [para(text, { bold: head, align: head || cols[i][0] === "num" || cols[i][0] === "time" ? D.AlignmentType.CENTER : undefined })]
-    });
-    const table = new D.Table({
-      width: { size: widths.reduce((a, b) => a + b, 0), type: D.WidthType.DXA }, columnWidths: widths, layout: D.TableLayoutType.FIXED,
-      rows: [
-        new D.TableRow({ tableHeader: true, cantSplit: true, children: cols.map((c, i) => cell(c[1], i, true)) }),
-        ...subs.map(s => new D.TableRow({ cantSplit: true, children: cols.map((c, i) => cell(c[3](s), i, false)) }))
-      ]
-    });
-    const doc = new D.Document({
-      styles: { default: { document: { run: { font, size: 24 } } } },
-      sections: [{
-        properties: { page: {
-          size: { width: 11906, height: 16838, orientation: wide ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT },
-          margin: wide ? { top: 1701, bottom: 850, left: 1134, right: 1134 } : { top: 1134, bottom: 1134, left: 1701, right: 850 }
-        } },
-        children: [
-          ...(opts.caption ? [para(opts.caption, { italics: true, size: 12, align: D.AlignmentType.RIGHT, before: 180, after: 80, keepNext: true })] : []),
-          table, para("")
-        ]
-      }]
-    });
-    return D.Packer.toBlob(doc);
+    const V = k => s => s.variants?.[k] || "";
+    const columns = [
+      ["num", { title: "№", weight: 0.55, center: true, get: s => String(SSP.model.index(s.id) + 1) }],
+      ["time", { title: t("col_time"), weight: 1.05, center: true, get: s => `${hms(s.start)} – ${hms(s.end)}` }],
+      ["speaker", { title: t("speaker"), weight: 1.1, get: s => s.speaker || "" }],
+      ["zh", { title: t("col_zh"), weight: 2, get: s => SSP.cueText.part(s.text, "zh") }],
+      ["py", { title: t("col_py"), weight: 2, get: s => SSP.cueText.pinyinLine(SSP.cueText.part(s.text, "zh")) }],
+      ["lit", { title: t("var_lit"), weight: 2, get: V("lit") }],
+      ["ada", { title: t("var_ada"), weight: 2, get: V("ada") }],
+      ["tr", { title: opts.cols.has("lit") || opts.cols.has("ada") ? t("var_final") : t("col_tr"), weight: 2.4, get: s => SSP.cueText.part(s.text, "tr") }],
+      ["why", { title: t("var_why"), weight: 1.8, get: V("why") }],
+      ["note", { title: t("note"), weight: 1.6, get: s => s.note || "" }],
+      ["extra", { title: opts.extra, weight: 1.8, get: () => "" }]
+    ].filter(c => opts.cols.has(c[0])).map(c => c[1]);
+    return SSP.wordDoc.table(subs, { caption: opts.caption, size: opts.size, columns });
   }
 
   function refresh() {

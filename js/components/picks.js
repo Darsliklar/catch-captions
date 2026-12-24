@@ -15,6 +15,14 @@ SSP.picks = (() => {
     anchor = id;
     changed();
   }
+  function set(list) { ids.clear(); list.forEach(i => ids.add(i)); anchor = null; changed(); }
+  /** Name the speaker of every ticked row in one undo step. */
+  function speaker(name) {
+    if (!ids.size) return;
+    SSP.model.batch(() => { for (const id of ids) SSP.model.update(id, { speaker: name }, { silent: true }); });
+    SSP.toast(`${name || "—"} · ${ids.size}`, "ok");
+    clear();
+  }
   function clear() { ids.clear(); anchor = null; changed(); }
   function changed() { render(); SSP.bus.emit("picks:change"); }
   const subs = () => ids.size ? SSP.model.all().filter(s => ids.has(s.id)) : [];
@@ -26,6 +34,9 @@ SSP.picks = (() => {
 
   function init() {
     $("#btnPickClear").addEventListener("click", clear);
+    const sp = $("#pickSpeaker");
+    sp.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") { speaker(sp.value.trim()); sp.value = ""; sp.blur(); } });
+    $("#btnPickSpeaker").addEventListener("click", () => { speaker(sp.value.trim()); sp.value = ""; });
     $("#btnPickClip").addEventListener("click", () => {
       const s = subs(); if (!s.length) return;
       SSP.cutter.setRange(s[0].start, Math.max(...s.map(x => x.end)));
@@ -40,5 +51,5 @@ SSP.picks = (() => {
     });
     SSP.bus.on("i18n:change", render);
   }
-  return { init, toggle, clear, subs, has: id => ids.has(id), get size() { return ids.size; } };
+  return { init, toggle, set, clear, subs, has: id => ids.has(id), get size() { return ids.size; } };
 })();

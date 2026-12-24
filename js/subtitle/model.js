@@ -9,6 +9,16 @@ SSP.model = (() => {
   let batchOps = null;           // when non-null, ops accumulate into one undo step
   let dirty = false;
 
+  /* Optional per-cue data. `orig` is the text before the first edit since the
+     baseline ("" for cues created later); absent = never changed. */
+  const META = ["note", "speaker", "variants", "orig"];
+  const meta = s => {
+    const m = {};
+    for (const k of META) if (s[k] !== undefined && (k === "orig" || s[k])) m[k] = s[k];
+    return m;
+  };
+  const same = (a, b) => a === b || JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
+
   const byId = id => subs.findIndex(s => s.id === id);
   const cmp = (a, b) => (a.start - b.start) || (a.end - b.end) || (a.id - b.id);
 
@@ -68,11 +78,11 @@ SSP.model = (() => {
   }
 
   /* ---------------- CRUD ---------------- */
-  function add({ start, end, text = "", note = "" }, opts = {}) {
+  function add({ start, end, text = "", ...extra }, opts = {}) {
     start = Math.max(0, +start || 0);
     end = Math.max(start + 0.001, +end || start + 2);
     const sub = { id: SSP.uid(), start, end, text: String(text) };
-    if (note) sub.note = String(note);
+    Object.assign(sub, opts.imported ? {} : { orig: "" }, meta(extra));
     record({ type: "add", sub: { ...sub } }, { type: "remove", id: sub.id });
     if (!opts.silent) emitChange();
     if (opts.select !== false) select(sub.id);
@@ -83,10 +93,9 @@ SSP.model = (() => {
     const i = byId(id); if (i < 0) return null;
     const s = subs[i];
     const before = {}; const after = {};
-    for (const k of ["start", "end", "text", "note"]) {
-      if (k === "note" && (fields.note || "") === (s.note || "")) continue;
-      if (k in fields && fields[k] !== s[k]) { before[k] = s[k]; after[k] = fields[k]; }
-    }
+    for (const k of ["start", "end", "text", ...META])
+      if (k in fields && !same(fields[k], s[k])) { before[k] = s[k]; after[k] = fields[k]; }
+    if ("text" in after && s.orig === undefined && !("orig" in fields)) { before.orig = undefined; after.orig = s.text; }
     if (!Object.keys(after).length) return s;
     if ("start" in after) after.start = Math.max(0, +after.start);
     if ("end" in after) after.end = +after.end;
@@ -124,7 +133,7 @@ SSP.model = (() => {
     const t1 = lines.slice(0, half).join("\n"), t2 = lines.slice(half).join("\n");
     beginBatch();
     update(id, { end: t, text: t1 }, { silent: true });
-    add({ start: t, end: s.end, text: t2 }, { silent: true, select: false });
+    add({ start: t, end: s.end, text: t2, speaker: s.speaker }, { silent: true, select: false });
     endBatch();
     emitChange();
   }
@@ -133,7 +142,7 @@ SSP.model = (() => {
     const i = byId(id); if (i < 0 || i >= subs.length - 1) return;
     const a = subs[i], b = subs[i + 1];
     beginBatch();
-    update(a.id, { end: Math.max(a.end, b.end), text: (a.text + "\n" + b.text).trim(), note: [a.note, b.note].filter(Boolean).join("; ") }, { silent: true });
+    update(a.id, { end: Math.max(a.end, b.end), text: (a.text + "\n" + b.text).trim(), note: [a.note, b.note].filter(Boolean).join("; "), orig: [a.orig ?? a.text, b.orig ?? b.text].join("\n").trim() }, { silent: true });
     remove(b.id, { silent: true });
     endBatch();
     select(a.id, false);
@@ -184,7 +193,7 @@ SSP.model = (() => {
   function replaceAll(newSubs, label) {
     beginBatch();
     for (const s of [...subs]) remove(s.id, { silent: true });
-    for (const s of newSubs) add({ start: s.start, end: s.end, text: s.text, note: s.note }, { silent: true, select: false });
+    for (const s of newSubs) add({ start: s.start, end: s.end, text: s.text, ...meta(s) }, { silent: true, select: false, imported: true });
     endBatch();
     select(null, false);
     emitChange();
@@ -236,11 +245,16 @@ SSP.model = (() => {
     isDirty: () => dirty, markClean: () => { dirty = false; },
     /** Load raw array without polluting undo history (project open) */
     load(arr) {
-      subs = arr.map(s => ({ id: SSP.uid(), start: +s.start, end: +s.end, text: String(s.text ?? ""), ...(s.note ? { note: String(s.note) } : {}) }))
+      subs = arr.map(s => ({ id: SSP.uid(), start: +s.start, end: +s.end, text: String(s.text ?? ""), ...meta(s) }))
                 .sort(cmp);
       undoStack = []; redoStack = []; selectedId = null; dirty = false;
       SSP.bus.emit("model:change"); SSP.bus.emit("model:select", null, false);
     },
-    serializeState: () => subs.map(s => ({ id: s.id, start: s.start, end: s.end, text: s.text, ...(s.note ? { note: s.note } : {}) }))
+    serializeState: () => subs.map(s => ({ id: s.id, start: s.start, end: s.end, text: s.text, ...meta(s) })),
+    /** Cues whose text differs from the baseline. */
+    changed: () => subs.filter(s => s.orig !== undefined && s.orig !== s.text),
+    /** Take the current text as the new baseline. */
+    resetBaseline() { subs.forEach(s => { delete s.orig; }); undoStack = []; redoStack = []; emitChange(); },
+    speakers: () => [...new Set(subs.map(s => s.speaker).filter(Boolean))].sort()
   };
 })();

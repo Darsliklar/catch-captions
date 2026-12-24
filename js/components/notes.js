@@ -65,5 +65,5 @@ SSP.notes = (() => {
     ["model:select", "model:change", "i18n:change"].forEach(ev => SSP.bus.on(ev, sync));
     sync();
   }
-  return { init, report, noted };
+  return { init, open, report, noted };
 })();

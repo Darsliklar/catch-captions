@@ -11,12 +11,13 @@ SSP.timeline = (() => {
   let follow = true;
   let dpr = 1;
   let W = 0, H = 0;                     // css px
-  const RULER_H = 26;
+  let K = 1;                            // interface scale
+  let RULER_H = 26;
   let waveH = 0, blockY = 0, blockH = 0;
 
   // interaction state
   let drag = null;   // {mode:'move'|'resizeL'|'resizeR'|'scrub'|'pan', id, grabOffset, startX, startViewStart, orig}
-  const EDGE = 6;
+  let EDGE = 6;                         // px around a block edge that grab it
 
   const mins = new Float32Array(4096), maxs = new Float32Array(4096);
 
@@ -39,6 +40,8 @@ SSP.timeline = (() => {
     W = wrap.clientWidth; H = wrap.clientHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    K = SSP.ui.scale(); RULER_H = Math.round(26 * K);
+    EDGE = matchMedia("(pointer: coarse)").matches ? 14 : 6 * K;
     waveH = Math.max(30, Math.round((H - RULER_H) * 0.42));
     blockY = RULER_H + waveH + 4;
     blockH = H - blockY - 6;
@@ -47,14 +50,14 @@ SSP.timeline = (() => {
 
   /* ---------------- Drawing ---------------- */
   function niceStep() {
-    const target = 90 / pxPerSec;      // ~90px between labels
+    const target = 90 * K / pxPerSec;      // ~90px between labels
     const steps = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800, 3600];
     for (const s of steps) if (s >= target) return s;
     return 3600;
   }
 
   function draw() {
-    if (!ctx) return;
+    if (!ctx || H < RULER_H + 40) return;           // hidden or folded away
     refreshColors();
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = C.bg;
@@ -68,7 +71,7 @@ SSP.timeline = (() => {
     const step = niceStep();
     const first = Math.floor(t0 / step) * step;
     ctx.strokeStyle = C.line; ctx.fillStyle = C.tx3;
-    ctx.font = "10px " + getComputedStyle(document.body).getPropertyValue("--font-mono");
+    ctx.font = 10 * K + "px " + getComputedStyle(document.body).getPropertyValue("--font-mono");
     ctx.textBaseline = "middle";
     ctx.beginPath();
     for (let t = first; t <= t1 + step; t += step) {
@@ -114,7 +117,7 @@ SSP.timeline = (() => {
     const subs = SSP.model.inRange(t0 - 60, t1 + 60);   // small pad so labels don't pop
     const selId = SSP.model.selectedId;
     ctx.textBaseline = "middle";
-    ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+    ctx.font = 11 * K + "px " + getComputedStyle(document.body).fontFamily;
     for (const s of subs) {
       const x = t2x(s.start), w = Math.max(2, (s.end - s.start) * pxPerSec);
       if (x > W || x + w < 0) continue;
@@ -346,6 +349,7 @@ SSP.timeline = (() => {
     SSP.bus.on("theme:change", redraw);
     SSP.bus.on("cut:change", redraw);
     SSP.bus.on("cuetext:change", redraw);
+    SSP.bus.on("ui:change", resize);
     SSP.bus.on("player:time", t => {
       if (follow && !drag) {
         const t1 = viewStart + W / pxPerSec;

@@ -4,7 +4,7 @@
 "use strict";
 SSP.editor = (() => {
   const $ = SSP.dom.$;
-  const ROW_H = 56;
+  let ROW_H = 56;                // px; follows --row-h (interface size, phone layout)
   let scrollEl, sizerEl;
   let pendingStart = null;      // "[" pressed, waiting for "]"
   let editingId = null;
@@ -202,6 +202,12 @@ SSP.editor = (() => {
       if (focus && id != null) setTimeout(() => { $("#edText").focus(); $("#edText").select(); }, 0);
     });
     SSP.bus.on("i18n:change", updateCaptureStrip);
+    SSP.bus.on("ui:change", () => {
+      const css = parseFloat(getComputedStyle(document.body).getPropertyValue("--row-h")) || 3.5;
+      ROW_H = Math.round(css * 16 * SSP.ui.scale());
+      sizerEl.style.setProperty("--row-px", ROW_H + "px");
+      renderList();
+    });
     SSP.bus.on("picks:change", renderList);
     SSP.bus.on("cuetext:change", renderList);
 

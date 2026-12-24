@@ -411,7 +411,7 @@ SSP.asr = (() => {
       const clean = sanitize(cues, duration);
       if (clean.length) {
         SSP.model.batch(() => {
-          for (const c of clean) SSP.model.add(c, { silent: true, select: false });
+          for (const c of clean) SSP.model.add(c, { silent: true, select: false, imported: true });
         });
       }
       setBar(1);

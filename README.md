@@ -37,7 +37,28 @@ in one go. Burned-in text looks exactly like the live overlay.
   repeat `R`, previous `,`, next `.`; play each line N times; stop after each line.
   Pinyin is generated automatically, so check characters with several readings.
 
-Bundled libraries (`js/vendor/`): Mediabunny (MPL-2.0), pinyin-pro (MIT), docx (MIT).
+## Research and classroom tools (Tools menu)
+
+- **Find a phrase**: all cues with a word next to their translations, plus a guess
+  at how it was translated (words over-represented in those cues; check by clicking).
+- **Example bank** (`E`): frame, time, both languages, variants, strategy, analysis;
+  exports to Word with a table counting the strategies. Stored in the project.
+- **Translation variants**: literal, adapted and the reason, per cue.
+- **Before and after**: changes since the file was opened, or against an older file.
+- **Dictionary**: click a Chinese word on the picture. Uzbek meanings and HSK levels
+  from `js/dict/hsk-uz.json` (the author's own word list), other words in English from
+  [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) (CC BY-SA 4.0,
+  `js/dict/cedict-en.txt`, shortened).
+- **Exercises** in lesson mode: fill the blank, play a role (name the speakers first),
+  repeat and record. Recordings stay in memory.
+- **Phone remote** (`remote.html`): WebRTC between the phone and the page; the public
+  PeerJS server is used only to introduce them, so both need internet.
+
+The interface grows with the window, has a size setting, and turns into a tabbed
+layout on phones.
+
+Bundled libraries (`js/vendor/`): Mediabunny (MPL-2.0), pinyin-pro (MIT), docx (MIT),
+PeerJS (MIT), qrcode-generator (MIT).
 
 ## Features
 

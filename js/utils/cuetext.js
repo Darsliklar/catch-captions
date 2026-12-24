@@ -6,11 +6,12 @@
 "use strict";
 SSP.cueText = (() => {
   const HAN = /[\u3400-\u9fff\uf900-\ufaff]|[\ud840-\ud88d][\udc00-\udfff]/g;
+  const HAN_ANY = /[\u3400-\u9fff]/;
   const TOKENS = /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]|[\ud840-\ud88d][\udc00-\udfff]|[^\s\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\ud840-\ud88d]+|\s+/g;
   const CLOSING = /^[，。！？、；：）》」』…]$/;
 
   /* What the lesson mode shows; ignored while `on` is false */
-  const view = { on: false, zh: true, py: true, tr: false };
+  const view = { on: false, zh: true, py: true, tr: false, mask: null };   // mask(text) → text with blanks, or null
 
   /* ---------------- Languages ---------------- */
   function kindOf(line) {
@@ -53,10 +54,21 @@ SSP.cueText = (() => {
     return out.trim();
   }
 
+  /* ---------------- Words ---------------- */
+  const segmenter = window.Intl?.Segmenter ? new Intl.Segmenter("zh", { granularity: "word" }) : null;
+  const isHan = c => (HAN.lastIndex = 0, HAN.test(c));
+  /** [{ t, at, han }] — `at` counts characters, like readings(). */
+  function segment(text) {
+    let at = 0;
+    const parts = segmenter ? [...segmenter.segment(text)].map(x => x.segment) : Array.from(text);
+    return parts.map(t => { const w = { t, at, han: Array.from(t).every(isHan) }; at += Array.from(t).length; return w; });
+  }
+
   /* ---------------- What to show ---------------- */
   function visible(text) {
     const st = SSP.settings.get().style;
-    const all = lines(text);
+    let all = lines(text);
+    if (view.on && view.mask) all = all.map(l => l.kind === "zh" ? { ...l, text: view.mask(l.text) ?? l.text } : l);
     const both = all.some(l => l.kind === "zh") && all.some(l => l.kind === "tr");
     const out = [];
     for (const l of all) {
@@ -90,10 +102,14 @@ SSP.cueText = (() => {
     node.replaceChildren(...rows.map(l => {
       const row = SSP.dom.el("div");
       if (l.small) { row.style.fontSize = (st.size2 / st.size) + "em"; row.style.color = st.color2; }
-      if (!l.ruby) { row.textContent = l.text; return row; }
-      for (const k of tokens(l)) {
-        if (!k.py) { row.append(k.t); continue; }
-        row.append(SSP.dom.el("ruby", {}, [document.createTextNode(k.t), SSP.dom.el("rt", { text: k.py })]));
+      if (l.kind !== "zh" || !HAN_ANY.test(l.text)) { row.textContent = l.text; return row; }
+      for (const w of segment(l.text)) {             // words are clickable: dictionary
+        const box = w.han ? SSP.dom.el("span", { class: "w", "data-w": w.t }) : row;
+        Array.from(w.t).forEach((c, i) => {
+          const p = l.ruby?.[w.at + i];
+          box.append(p ? SSP.dom.el("ruby", {}, [document.createTextNode(c), SSP.dom.el("rt", { text: p })]) : c);
+        });
+        if (box !== row) row.append(box);
       }
       return row;
     }));
@@ -176,5 +192,5 @@ SSP.cueText = (() => {
     return ls.map(l => (l.kind === "tr" ? `{\\fs${st.size2 * 2}\\c&H${bgr.toUpperCase()}&}` : "{\\r}") + l.text).join("\n");
   }
 
-  return { view, lines, part, loadPinyin, pinyinLine, visible, listText, renderInto, draw, assText };
+  return { view, lines, part, segment, readings, loadPinyin, pinyinLine, visible, listText, renderInto, draw, assText };
 })();
