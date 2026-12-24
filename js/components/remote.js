@@ -9,6 +9,12 @@ SSP.remote = (() => {
   let peer = null, id = null;
   const phones = new Set();
 
+  const OPTIONS = { config: { iceServers: [
+    { urls: "stun:stun.l.google.com:19302" },
+    // PeerJS' public relays; the TCP addresses help on networks that block UDP
+    { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478", "turn:eu-0.turn.peerjs.com:3478?transport=tcp", "turn:us-0.turn.peerjs.com:3478?transport=tcp"], username: "peerjs", credential: "peerjsp" }
+  ] } };
+
   const COMMANDS = {
     play: () => SSP.player.playPause(), prev: () => SSP.lesson.step(-1), again: () => SSP.lesson.go(SSP.lesson.current()), next: () => SSP.lesson.step(1),
     zh: () => SSP.lesson.set("zh", !SSP.cueText.view.zh), py: () => SSP.lesson.set("py", !SSP.cueText.view.py), tr: () => SSP.lesson.set("tr", !SSP.cueText.view.tr),
@@ -43,7 +49,7 @@ SSP.remote = (() => {
     const P = await SSP.loadLib("js/vendor/peerjs.min.js", "Peer");
     // unguessable, and stable while this tab lives so a phone can come back
     id = id || "ssp-" + [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, "0")).join("");
-    peer = new P(id);
+    peer = new P(id, OPTIONS);
     peer.on("open", () => { draw(); status(); });
     peer.on("disconnected", () => { status(); setTimeout(() => { if (peer && !peer.destroyed && peer.disconnected) peer.reconnect(); }, 3000); });
     peer.on("error", e => { if (!phones.size) { $("#rmState").textContent = t("rm_fail"); console.warn("remote:", e.type); } });

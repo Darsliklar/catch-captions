@@ -44,18 +44,23 @@
   const $ = id => document.getElementById(id);
   const [id, lang] = location.hash.slice(1).split(".");
   const T = {
-    uz: { wait: "Ulanmoqda…", on: "Ulandi", off: "Aloqa uzildi, qayta ulanmoqda…", bad: "Kompyuterdagi QR kodni qayta skanerlang", prev: "◀ Oldingi", again: "↻ Qaytadan", next: "Keyingi ▶", tr: "Tarjima", show: "Javobni koʻrsatish", none: "Kompyuterda subtitr oching" },
-    ru: { wait: "Подключение…", on: "Подключено", off: "Связь прервана, подключаемся…", bad: "Отсканируйте QR-код на компьютере ещё раз", prev: "◀ Назад", again: "↻ Ещё раз", next: "Далее ▶", tr: "Перевод", show: "Показать ответ", none: "Откройте субтитры на компьютере" },
-    zh: { wait: "正在连接…", on: "已连接", off: "连接中断，正在重连…", bad: "请重新扫描电脑上的二维码", prev: "◀ 上一句", again: "↻ 重复", next: "下一句 ▶", tr: "译文", show: "显示答案", none: "请在电脑上打开字幕" },
-    en: { wait: "Connecting…", on: "Connected", off: "Connection lost, reconnecting…", bad: "Scan the QR code on the computer again", prev: "◀ Previous", again: "↻ Again", next: "Next ▶", tr: "Translation", show: "Show the answer", none: "Open subtitles on the computer" }
+    uz: { wait: "Ulanmoqda…", on: "Ulandi", off: "Aloqa uzildi, qayta ulanmoqda…", net: "Aloqa oʻtmayapti. Telefon va kompyuterni bitta Wi‑Fi yoki telefon internetiga ulang", bad: "Kompyuterdagi QR kodni qayta skanerlang", prev: "◀ Oldingi", again: "↻ Qaytadan", next: "Keyingi ▶", tr: "Tarjima", show: "Javobni koʻrsatish", none: "Kompyuterda subtitr oching" },
+    ru: { wait: "Подключение…", on: "Подключено", off: "Связь прервана, подключаемся…", net: "Связь не проходит. Подключите телефон и компьютер к одной сети Wi‑Fi", bad: "Отсканируйте QR-код на компьютере ещё раз", prev: "◀ Назад", again: "↻ Ещё раз", next: "Далее ▶", tr: "Перевод", show: "Показать ответ", none: "Откройте субтитры на компьютере" },
+    zh: { wait: "正在连接…", on: "已连接", off: "连接中断，正在重连…", net: "无法直连。请将手机和电脑连接到同一个 Wi‑Fi", bad: "请重新扫描电脑上的二维码", prev: "◀ 上一句", again: "↻ 重复", next: "下一句 ▶", tr: "译文", show: "显示答案", none: "请在电脑上打开字幕" },
+    en: { wait: "Connecting…", on: "Connected", off: "Connection lost, reconnecting…", net: "No connection. Put the phone and the computer on the same Wi‑Fi", bad: "Scan the QR code on the computer again", prev: "◀ Previous", again: "↻ Again", next: "Next ▶", tr: "Translation", show: "Show the answer", none: "Open subtitles on the computer" }
   }[lang] || null;
-  const L = T || { wait: "Connecting…", on: "Connected", off: "Reconnecting…", bad: "Scan the QR code again", prev: "◀", again: "↻", next: "▶", tr: "Translation", show: "Show", none: "" };
+  const L = T || { wait: "Connecting…", on: "Connected", off: "Reconnecting…", net: "Use the same Wi‑Fi", bad: "Scan the QR code again", prev: "◀", again: "↻", next: "▶", tr: "Translation", show: "Show", none: "" };
   document.documentElement.lang = T ? lang : "en";
   document.querySelectorAll("[data-t]").forEach(b => { b.textContent = L[b.dataset.t]; });
   const say = (k, on) => { $("state").textContent = L[k]; document.body.classList.toggle("on", !!on); };
   say("wait");
   if (!/^ssp-[0-9a-f]{20}$/.test(id || "")) { say("bad"); return; }
 
+  const OPTIONS = { config: { iceServers: [
+    { urls: "stun:stun.l.google.com:19302" },
+    // PeerJS' public relays; the TCP addresses help on networks that block UDP
+    { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478", "turn:eu-0.turn.peerjs.com:3478?transport=tcp", "turn:us-0.turn.peerjs.com:3478?transport=tcp"], username: "peerjs", credential: "peerjsp" }
+  ] } };
   let peer, conn, timer, tries = 0;
   function draw(s) {
     $("num").textContent = s.total ? `${s.n} / ${s.total}` : "";
@@ -67,7 +72,7 @@
   function again(k) { clearTimeout(timer); say(k); if (++tries > 40) return say("bad"); timer = setTimeout(link, 2500); }
   function link() {
     if (!peer || peer.destroyed) {
-      peer = new Peer();
+      peer = new Peer(OPTIONS);
       peer.on("open", dial);
       peer.on("error", e => again(e.type === "peer-unavailable" ? "bad" : "off"));
       peer.on("disconnected", () => { if (!conn?.open) again("off"); });
@@ -75,9 +80,11 @@
   }
   function dial() {
     conn?.close(); const c = conn = peer.connect(id, { reliable: true });
+    // no direct path between the two networks: say so instead of waiting forever
+    clearTimeout(timer); timer = setTimeout(() => { if (!c.open) { c.close(); again("net"); } }, 12000);
     c.on("open", () => { tries = 0; clearTimeout(timer); say("on", true); });
     c.on("data", m => { try { draw(JSON.parse(m)); } catch (_) {} });
-    c.on("close", () => { if (c === conn) again("off"); });
+    c.on("close", () => { if (c === conn && document.body.classList.contains("on")) again("off"); });
   }
   document.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { if (conn?.open) { conn.send(b.dataset.c); navigator.vibrate?.(12); } }));
   const awake = () => navigator.wakeLock?.request("screen").catch(() => {});
