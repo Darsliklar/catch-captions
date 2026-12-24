@@ -78,6 +78,10 @@ PeerJS (MIT), qrcode-generator (MIT).
   They can also be sent to the cutting list. Folders with their own colour keep them apart; a line may be in several.
 - **Scenes**: guessed from the long pauses, then named, joined or divided by hand. `PgUp` / `PgDn` move between them;
   a scene can be played alone, cut, ticked or listed in Word.
+- **Phone remote**: the previous and next line, the whole list with search, scenes, folders, word meanings on the big
+  screen, speed, a light dot and the projector view, all from the teacher's phone. The code holds a key.
+- **Class**: students join with a separate code that cannot control the film. Live four-option quiz made from the lines
+  (results to Word) and an "I did not understand" mark. Names and answers stay in the open tab only.
 - **HSK level**: estimates how hard each line is from the word list in `js/dict/hsk-uz.json`, picks the lines that fit
   a group (with none, one or two new words), adds them to a folder and exports the new words to Word.
 - **Uzbek voice**: one recording per line from an audio file, the microphone, or ElevenLabs with your own API key

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0f12">
+<title>Subtitle Studio — talaba</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/phone.css">
+<style>
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); overflow: auto; }
+  form { margin: auto 0; display: flex; flex-direction: column; gap: 12px; } form label { font-size: 18px; font-weight: 600; } form input { font-size: 20px; min-height: 56px; }
+  #lines { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+  .ln { display: grid; grid-template-columns: minmax(0,1fr) 52px; align-items: center; gap: 8px; text-align: left; font-weight: 400; padding: 12px; border-radius: 14px; } .ln b { display: block; font-size: 19px; font-weight: 600; } .ln span { color: #ffd866; } .ln i { font-style: normal; font-size: 26px; text-align: center; color: #4a5361; }
+  .ln:last-child b { font-size: 25px; } .ln.hm { border-color: #ffb35c; background: rgba(255,179,92,.14); } .ln.hm i { color: #ffb35c; }
+  #q { font-size: 26px; font-weight: 600; text-align: center; margin: auto 0 4px; } #hint { text-align: center; }
+  #opts { display: grid; gap: 10px; margin-bottom: auto; } .op { display: grid; grid-template-columns: 34px minmax(0,1fr); text-align: left; font-size: 18px; min-height: 64px; align-items: center; border-width: 2px; opacity: 1 !important; }
+  .op b { font-size: 20px; } .q0 b { color: #ff8d86; } .q1 b { color: #7fb2ff; } .q2 b { color: #ffd866; } .q3 b { color: #7fdc9c; }
+  .op.mine { border-color: #17b8a6; background: rgba(23,184,166,.16); } .op.right { border-color: #46b06a; background: rgba(70,176,106,.24); } .op.miss { border-color: #e0574f; background: rgba(224,87,79,.18); } .dim { opacity: .45 !important; }
+  .center { margin: auto; text-align: center; } .score { font-size: 64px; font-weight: 700; color: #17b8a6; line-height: 1.1; }
+  body:not(.on) #body { opacity: .5; pointer-events: none; }
+</style>
+</head>
+<body>
+<header><span><span id="dot"></span><span id="state"></span></span><span id="num"></span></header>
+<main id="body"></main>
+<script src="js/vendor/peerjs.min.js"></script>
+<script src="js/phone-link.js"></script>
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const [id, lang] = location.hash.slice(1).split(".");
+  const T = {
+    uz: { wait: "Ulanmoqda…", on: "Ulandi", off: "Aloqa uzildi, qayta ulanmoqda…", net: "Aloqa oʻtmayapti. Sinf Wi‑Fi tarmogʻiga ulaning", bad: "QR kodni qayta skanerlang", name: "Ismingiz", join: "Kirish", hm: "Tushunmagan qatoringizni bosing", soon: "Test hozir boshlanadi", none: "Film boshlanishini kuting", ok: "Toʻgʻri!", no: "Notoʻgʻri", late: "Javob berilmadi", sent: "Javobingiz qabul qilindi", place: "{p}-oʻrin, {n} kishidan", kinds: { tr: "Tarjimasini toping", zh: "Xitoychasini toping", gap: "Tushib qolgan soʻzni toping", listen: "Eshiting va tarjimasini toping" } },
+    ru: { wait: "Подключение…", on: "Подключено", off: "Связь прервана, подключаемся…", net: "Связь не проходит. Подключитесь к Wi‑Fi класса", bad: "Отсканируйте QR-код ещё раз", name: "Ваше имя", join: "Войти", hm: "Нажмите на строку, которую не поняли", soon: "Тест сейчас начнётся", none: "Подождите начала фильма", ok: "Верно!", no: "Неверно", late: "Нет ответа", sent: "Ответ принят", place: "{p}-е место из {n}", kinds: { tr: "Найдите перевод", zh: "Найдите китайскую фразу", gap: "Найдите пропущенное слово", listen: "Послушайте и найдите перевод" } },
+    zh: { wait: "正在连接…", on: "已连接", off: "连接中断，正在重连…", net: "无法连接。请加入教室 Wi‑Fi", bad: "请重新扫描二维码", name: "你的名字", join: "进入", hm: "点一下没听懂的句子", soon: "测验马上开始", none: "请等待影片开始", ok: "正确！", no: "错误", late: "未作答", sent: "已提交", place: "第 {p} 名，共 {n} 人", kinds: { tr: "选择翻译", zh: "选择中文", gap: "选择缺少的词", listen: "听后选择翻译" } },
+    en: { wait: "Connecting…", on: "Connected", off: "Connection lost, reconnecting…", net: "No connection. Join the classroom Wi‑Fi", bad: "Scan the QR code again", name: "Your name", join: "Join", hm: "Tap the line you did not understand", soon: "The quiz starts now", none: "Wait for the film to start", ok: "Right!", no: "Wrong", late: "No answer", sent: "Your answer was received", place: "Place {p} of {n}", kinds: { tr: "Find the translation", zh: "Find the Chinese", gap: "Find the missing word", listen: "Listen and find the translation" } }
+  };
+  const L = T[lang] || T.en; document.documentElement.lang = T[lang] ? lang : "en";
+  const el = (tag, cls, s, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; if (s != null) n.textContent = s; n.append(...kids); return n; };
+  const body = $("body"), say = k => { $("state").textContent = L[k]; document.body.classList.toggle("on", k === "on"); };
+  if (!/^ssp-[0-9a-f]{20}$/.test(id || "")) { say("bad"); return; }
+  const mem = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : sessionStorage.setItem(k, v); } catch (_) { return null; } };
+  let sid = mem("ssp-sid"); if (!sid) mem("ssp-sid", sid = [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, "0")).join(""));
+  let link = null;
+
+  function start(name) {
+    mem("ssp-name", name); say("wait"); $("num").textContent = name;
+    link = window.phoneLink({ id, metadata: () => ({ role: "student", sid, name }), onState: say, onData: show });
+  }
+  function show(m) {
+    if (m.t === "now") {
+      const list = el("div"); list.id = "lines";
+      for (const [lid, zh, tr] of m.lines) {
+        const hm = m.marked.includes(lid), b = el("button", "ln" + (hm ? " hm" : ""), null, el("div", "", null, ...(zh ? [el("b", "", zh)] : []), el("span", "", tr)), el("i", "", "?"));
+        b.setAttribute("aria-pressed", hm); b.onclick = () => { navigator.vibrate?.(12); link.send({ c: "hm", id: lid, on: !hm }); }; list.append(b);
+      }
+      body.replaceChildren(...(m.lines.length ? [list, el("p", "muted", L.hm)] : [el("p", "center muted", L.none)])); body.lastChild.style.textAlign = "center";
+    } else if (m.t === "wait") body.replaceChildren(el("p", "center", L.soon));
+    else if (m.t === "q") question(m);
+    else if (m.t === "end") body.replaceChildren(el("div", "center", null, el("div", "score", `${m.got} / ${m.n}`), el("p", "", L.place.replace("{p}", m.place).replace("{n}", m.of))));
+  }
+  function question(m) {
+    const done = m.right != null, q = el("div", "", m.kind === "listen" && !m.text ? "🔊" : m.text), box = el("div"); q.id = "q"; box.id = "opts";
+    const msg = el("p", "muted", done ? m.mine == null ? L.late : m.mine === m.right ? L.ok : L.no : m.mine != null ? L.sent : L.kinds[m.kind]); msg.style.cssText = "text-align:center;margin:0";
+    if (done) { msg.style.color = m.mine === m.right ? "#7fdc9c" : "#ff8d86"; msg.style.fontSize = "20px"; }
+    m.options.forEach((o, i) => {
+      const b = el("button", `op q${i}` + (done ? i === m.right ? " right" : i === m.mine ? " miss" : " dim" : i === m.mine ? " mine" : m.mine != null ? " dim" : ""), null, el("b", "", "ABCD"[i]), el("span", "", o));
+      b.disabled = done || m.mine != null; b.onclick = () => { if (link.send({ c: "ans", k: m.k, o: i })) { navigator.vibrate?.(15); question({ ...m, mine: i }); } }; box.append(b);
+    });
+    const top = el("p", "muted", `${m.k + 1} / ${m.n} · ✓ ${m.got}`); top.style.cssText = "text-align:center;margin:0";
+    const hint = el("p", "muted", m.hint); hint.id = "hint"; hint.style.margin = 0;
+    body.replaceChildren(top, q, ...(m.hint ? [hint] : []), msg, box);
+  }
+
+  const known = mem("ssp-name");
+  if (known) { start(known); return; }
+  const f = el("form"), i = el("input"), lab = el("label", "", L.name), go = el("button", "main", L.join); i.maxLength = 24; i.autocomplete = "name"; i.required = true; i.id = "nm"; lab.htmlFor = "nm"; $("state").textContent = "";
+  f.append(lab, i, go); f.onsubmit = e => { e.preventDefault(); const v = i.value.trim(); if (v) { body.replaceChildren(el("p", "center muted", L.wait)); start(v); } };
+  document.body.classList.add("on"); body.replaceChildren(f); i.focus();
+})();
+</script>
+</body>
+</html>

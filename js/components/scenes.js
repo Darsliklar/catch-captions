@@ -73,8 +73,8 @@ SSP.scenes = (() => {
   const label = n => marks[n].name || nth(n);
 
   /* ---------------- Going there ---------------- */
-  function at() {
-    const x = SSP.player.duration ? SSP.player.time : SSP.model.selected?.start ?? 0;
+  const at = () => of(SSP.player.duration ? SSP.player.time : SSP.model.selected?.start ?? 0);
+  function of(x) {
     let n = 0; while (n + 1 < marks.length && marks[n + 1].start <= x + 0.05) n++;
     return n;
   }
@@ -147,7 +147,7 @@ SSP.scenes = (() => {
     bar();
   }
   return {
-    init, open, go, divide, guess, list, all: copy, label,
+    init, open, go, of, divide, guess, list, all: copy, label,
     load(l) { marks = (l || []).filter(m => isFinite(m.start)).map(m => ({ id: m.id, start: +m.start, name: m.name || "" })); index(); now = -1; follow(); bar(); render(); SSP.bus.emit("scenes:change"); },
     /** Name of the scene that begins with this line, or "". */
     begins: id => first.has(id) ? label(first.get(id)) : "",

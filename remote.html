@@ -7,93 +7,189 @@
 <meta name="theme-color" content="#0d0f12">
 <title>Subtitle Studio — pult</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/phone.css">
 <style>
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body { font: 16px/1.4 -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif; background: #0d0f12; color: #e8ebf0;
-    display: flex; flex-direction: column; gap: 12px; height: 100dvh; padding: max(12px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); }
-  header { display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: #9aa4b2; }
-  #dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #e8a13c; margin-right: 8px; }
-  .on #dot { background: #46b06a; }
-  #line { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 8px;
-    background: #14171c; border: 1px solid #2b323d; border-radius: 16px; padding: 16px; }
-  #py { color: #9aa4b2; font-size: 17px; } #zh { font-size: 30px; font-weight: 600; line-height: 1.3; } #tr { color: #ffd866; font-size: 19px; }
-  .row { display: grid; gap: 10px; grid-auto-flow: column; grid-auto-columns: 1fr; }
-  button { font: inherit; font-weight: 600; color: inherit; background: #1b1f26; border: 1px solid #2b323d; border-radius: 14px; min-height: 56px; padding: 6px;
-    touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
-  button:active { background: #242a33; transform: scale(.98); }
-  .big button { min-height: 92px; font-size: 19px; }
-  .main { background: #17b8a6; color: #06251f; border-color: #17b8a6; } .main:active { background: #129889; }
-  #line > div { transition: opacity .15s; } #line > .off { opacity: .28; }
-  .cap { font-size: 13px; color: #9aa4b2; margin: 0 2px -6px; }
-  .tog button.sel { border-color: #17b8a6; color: #17b8a6; background: rgba(23,184,166,.14); }
-  body:not(.on) .ctl { opacity: .4; pointer-events: none; }
-  [hidden] { display: none !important; }
-  @media (max-height: 480px) { body { gap: 8px; } .big button { min-height: 60px; } button { min-height: 44px; } #zh { font-size: 22px; } }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  #line { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; background: #14171c; border: 1px solid #2b323d; border-radius: 16px; position: relative; }
+  .near { flex: none; font-weight: 400; background: none; border: 0; border-radius: 0; min-height: 52px; padding: 6px 14px; text-align: center; color: #8b95a4; font-size: 14px; line-height: 1.3; }
+  .near b { display: block; font-weight: 500; font-size: 16px; color: #b5bdc9; } .near span { display: block; } .near b, .near span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #prev { border-bottom: 1px solid #232933; } #next { border-top: 1px solid #232933; }
+  #cur { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 10px 12px; }
+  #py { color: #9aa4b2; font-size: 16px; } #zh { font-size: 28px; font-weight: 600; line-height: 1.35; } #tr { color: #ffd866; font-size: 18px; }
+  #zh u { text-decoration: none; border-bottom: 1px dashed #4a5361; margin: 0 1px; } #zh u.sel { border-radius: 6px; } .off { opacity: .28; }
+  #star { position: absolute; right: 4px; top: 56px; background: none; border: 0; font-size: 24px; color: #6c7686; } #star.on { color: #f2b632; }
+  #hard { position: absolute; left: 10px; top: 62px; font-size: 13px; color: #ffb35c; }
+  #word { background: #14332f; border: 1px solid #17b8a6; border-radius: 14px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; } #word div { flex: 1; min-width: 0; }
+  #pad { flex: 1; min-height: 0; border: 2px dashed #17b8a6; border-radius: 16px; display: grid; place-items: center; text-align: center; color: #9aa4b2; touch-action: none; padding: 20px; user-select: none; -webkit-user-select: none; }
+  .big button { min-height: 72px; font-size: 17px; }
+  body:not(.on) main, body:not(.on) nav { opacity: .45; pointer-events: none; }
+  .scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid #2b323d; border-radius: 14px; background: #14171c; }
+  .it { display: grid; grid-template-columns: 58px minmax(0,1fr) auto; gap: 8px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #1f242c; border-radius: 0; background: none; font-weight: 400; padding: 9px 10px; align-items: center;
+    content-visibility: auto; contain-intrinsic-size: auto 66px; }
+  .it small { color: #6c7686; font-size: 12px; line-height: 1.3; } .it b { display: block; font-weight: 500; font-size: 17px; } .it span { color: #9aa4b2; font-size: 14px; } .it i { font-style: normal; color: #f2b632; }
+  .it.cur { background: rgba(23,184,166,.18); box-shadow: inset 3px 0 0 #17b8a6; }
+  nav { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); margin: 0 -12px; border-top: 1px solid #2b323d; background: #14171c; padding-bottom: env(safe-area-inset-bottom); }
+  nav button { background: none; border: 0; border-radius: 0; color: #9aa4b2; font-size: 13px; font-weight: 500; min-height: 54px; padding: 4px 2px; overflow: hidden; text-overflow: ellipsis; } nav button.sel { color: #17b8a6; background: none; box-shadow: inset 0 2px 0 #17b8a6; }
+  .card { background: #14171c; border: 1px solid #2b323d; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; } .card h2 { margin: 0; font-size: 16px; }
+  label.f { display: grid; grid-template-columns: 7.5em minmax(0,1fr); gap: 8px; align-items: center; color: #9aa4b2; font-size: 14px; } select { width: 100%; }
+  .huge { font-size: 28px; font-weight: 700; } #v-class { overflow: auto; }
+  @media (max-height: 620px) { .big button { min-height: 54px; } button { min-height: 42px; } #zh { font-size: 22px; } .near { min-height: 42px; } #star { top: 44px; } #hard { top: 48px; } }
 </style>
 </head>
 <body>
 <header><span><span id="dot"></span><span id="state">…</span></span><span id="num"></span></header>
-<div id="line"><div id="py"></div><div id="zh"></div><div id="tr"></div></div>
-<div class="cap" data-t="cap"></div>
-<div class="row ctl tog"><button data-c="zh">汉字</button><button data-c="py">Pinyin</button><button data-c="tr" data-t="tr"></button></div>
-<div class="row ctl"><button data-c="back">−5</button><button data-c="play" id="play">▶</button><button data-c="fwd">+5</button></div>
-<div class="row ctl" id="showRow" hidden><button data-c="show" data-t="show"></button></div>
-<div class="row ctl big"><button data-c="prev" data-t="prev"></button><button data-c="again" data-t="again"></button><button class="main" data-c="next" data-t="next"></button></div>
+<main>
+  <section id="v-now" style="display:contents">
+    <div id="line">
+      <button class="near" id="prev"></button>
+      <div id="cur"><div id="py"></div><div id="zh"></div><div id="tr"></div></div>
+      <button class="near" id="next"></button>
+      <button id="star" aria-label="★">☆</button><span id="hard"></span>
+    </div>
+    <div id="pad" hidden></div>
+    <div id="word" hidden><div><b></b> <span class="muted"></span><br><span></span></div><button data-c="unword">✕</button></div>
+    <div id="runRow" class="row" hidden><span id="runT" class="muted" style="align-self:center"></span><button data-c="stopfav" data-t="stop"></button></div>
+    <div class="cap" data-t="cap"></div>
+    <div class="row tog"><button data-c="zh">汉字</button><button data-c="py">Pinyin</button><button data-c="tr" data-t="tr"></button></div>
+    <div class="row"><button data-c="back">−5</button><button data-c="play" id="play">▶</button><button data-c="fwd">+5</button><button id="rate">1×</button><button data-c="x3">↻3</button></div>
+    <div class="row" id="showRow" hidden><button data-c="show" data-t="show"></button></div>
+    <div class="row"><button data-c="theater" id="theater" data-t="theater"></button><button id="ptr" data-t="ptr"></button></div>
+    <div class="row big"><button data-c="prev" data-t="prev"></button><button data-c="again" data-t="again"></button><button class="main" data-c="next" data-t="next"></button></div>
+  </section>
+  <section id="v-list" hidden style="display:contents"><div class="row" style="grid-template-columns:minmax(0,1fr) auto"><input id="find" type="search" autocomplete="off"><button id="toCur">◎</button></div><div id="rows" class="scroll"></div></section>
+  <section id="v-scenes" hidden style="display:contents"><div id="scenes" class="scroll"></div></section>
+  <section id="v-favs" hidden style="display:contents"><div id="folders" class="scroll"></div></section>
+  <section id="v-class" hidden>
+    <div class="card"><h2 data-t="students"></h2><div><span id="people" class="huge">0</span> <span class="muted" data-t="joined"></span></div><button data-c="join" id="join" data-t="join"></button></div>
+    <div class="card" id="qzSet" style="margin-top:10px"><h2 data-t="quiz"></h2>
+      <label class="f"><span data-t="from"></span><select id="qSrc"><option value="scene" data-t="s_scene"></option><option value="fav" data-t="s_fav"></option><option value="all" data-t="s_all"></option></select></label>
+      <label class="f"><span data-t="kind"></span><select id="qKind"><option value="mix" data-t="k_mix"></option><option value="tr" data-t="k_tr"></option><option value="zh" data-t="k_zh"></option><option value="gap" data-t="k_gap"></option><option value="listen" data-t="k_listen"></option></select></label>
+      <label class="f"><span data-t="count"></span><select id="qN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+      <button class="main" id="qStart" data-t="start"></button></div>
+    <div class="card" id="qzRun" style="margin-top:10px" hidden><h2 id="qzT"></h2><div id="qzQ"></div><div id="qzR" class="muted"></div><div class="huge" id="qzN"></div>
+      <div class="row"><button data-c="qhear" id="qzH">🔊</button><button data-c="qstop" class="danger" data-t="stop"></button></div><button class="main" data-c="qnext" id="qzNext"></button></div>
+    <p class="muted" id="hardAll" style="margin:12px 4px"></p>
+  </section>
+</main>
+<nav><button data-v="now" data-t="v_now"></button><button data-v="list" data-t="v_list"></button><button data-v="scenes" data-t="v_scenes"></button><button data-v="favs" data-t="v_favs"></button><button data-v="class" data-t="v_class"></button></nav>
 <script src="js/vendor/peerjs.min.js"></script>
+<script src="js/phone-link.js"></script>
 <script>
 "use strict";
 (() => {
-  const $ = id => document.getElementById(id);
-  const [id, lang] = location.hash.slice(1).split(".");
+  const $ = id => document.getElementById(id), $$ = q => document.querySelectorAll(q);
+  const [id, key, lang] = location.hash.slice(1).split(".");
   const T = {
-    uz: { cap: "Katta ekranda koʻrinsin:", wait: "Ulanmoqda…", on: "Ulandi", off: "Aloqa uzildi, qayta ulanmoqda…", net: "Aloqa oʻtmayapti. Telefon va kompyuterni bitta Wi‑Fi yoki telefon internetiga ulang", bad: "Kompyuterdagi QR kodni qayta skanerlang", prev: "◀ Oldingi", again: "↻ Qaytadan", next: "Keyingi ▶", tr: "Tarjima", show: "Javobni koʻrsatish", none: "Kompyuterda subtitr oching" },
-    ru: { cap: "Показывать на экране:", wait: "Подключение…", on: "Подключено", off: "Связь прервана, подключаемся…", net: "Связь не проходит. Подключите телефон и компьютер к одной сети Wi‑Fi", bad: "Отсканируйте QR-код на компьютере ещё раз", prev: "◀ Назад", again: "↻ Ещё раз", next: "Далее ▶", tr: "Перевод", show: "Показать ответ", none: "Откройте субтитры на компьютере" },
-    zh: { cap: "大屏幕显示：", wait: "正在连接…", on: "已连接", off: "连接中断，正在重连…", net: "无法直连。请将手机和电脑连接到同一个 Wi‑Fi", bad: "请重新扫描电脑上的二维码", prev: "◀ 上一句", again: "↻ 重复", next: "下一句 ▶", tr: "译文", show: "显示答案", none: "请在电脑上打开字幕" },
-    en: { cap: "Show on the big screen:", wait: "Connecting…", on: "Connected", off: "Connection lost, reconnecting…", net: "No connection. Put the phone and the computer on the same Wi‑Fi", bad: "Scan the QR code on the computer again", prev: "◀ Previous", again: "↻ Again", next: "Next ▶", tr: "Translation", show: "Show the answer", none: "Open subtitles on the computer" }
-  }[lang] || null;
-  const L = T || { cap: "", wait: "Connecting…", on: "Connected", off: "Reconnecting…", net: "Use the same Wi‑Fi", bad: "Scan the QR code again", prev: "◀", again: "↻", next: "▶", tr: "Translation", show: "Show", none: "" };
-  document.documentElement.lang = T ? lang : "en";
-  document.querySelectorAll("[data-t]").forEach(b => { b.textContent = L[b.dataset.t]; });
-  const say = (k, on) => { $("state").textContent = L[k]; document.body.classList.toggle("on", !!on); };
+    uz: { wait: "Ulanmoqda…", on: "Ulandi", off: "Aloqa uzildi, qayta ulanmoqda…", net: "Aloqa oʻtmayapti. Telefon va kompyuterni bitta Wi‑Fi ga ulang", bad: "Kompyuterdagi QR kodni qayta skanerlang", cap: "Katta ekranda koʻrinsin:", tr: "Tarjima", prev: "◀ Oldingi", again: "↻ Qaytadan", next: "Keyingi ▶", show: "Javobni koʻrsatish", none: "Subtitr hali ochilmagan",
+      theater: "Proyektor", ptr: "Koʻrsatkich", pad: "Barmogʻingizni shu yerda yurgizing, katta ekranda yorugʻ nuqta yuradi", stop: "Toʻxtatish", find: "Roʻyxatdan qidirish", v_now: "Pult", v_list: "Roʻyxat", v_scenes: "Sahnalar", v_favs: "Papkalar", v_class: "Talabalar", noscene: "Sahnalar hali boʻlinmagan. Kompyuterda: Asboblar → Sahnalar.", nofav: "Papkalar boʻsh. Qator yonidagi ☆ ni bosing.", lines: "qator", all: "Hammasi",
+      students: "Talabalar", joined: "kishi ulangan", join: "QR kodni katta ekranga chiqarish", quiz: "Jonli test", from: "Qatorlar", s_scene: "Shu sahna", s_fav: "Tanlangan papka", s_all: "Butun film", kind: "Savol turi", k_mix: "Aralash", k_tr: "Tarjimasini top", k_zh: "Xitoychasini top", k_gap: "Tushgan soʻzni top", k_listen: "Eshitib top", count: "Savollar", start: "Testni boshlash", qnext: "Keyingi savol ▶", qres: "Natijalar", qshow: "Javobni koʻrsatish", qend: "Yakunlash", answered: "javob berdi", hard: "kishi tushunmadi", hardAll: "Tushunilmagan qatorlar:" },
+    ru: { wait: "Подключение…", on: "Подключено", off: "Связь прервана, подключаемся…", net: "Связь не проходит. Подключите телефон и компьютер к одной сети Wi‑Fi", bad: "Отсканируйте QR-код на компьютере ещё раз", cap: "Показывать на экране:", tr: "Перевод", prev: "◀ Назад", again: "↻ Ещё раз", next: "Дальше ▶", show: "Показать ответ", none: "Субтитры ещё не открыты",
+      theater: "Проектор", ptr: "Указка", pad: "Водите пальцем здесь: на большом экране движется световая точка", stop: "Стоп", find: "Поиск по списку", v_now: "Пульт", v_list: "Список", v_scenes: "Сцены", v_favs: "Папки", v_class: "Класс", noscene: "Фильм ещё не разделён на сцены. На компьютере: Инструменты → Сцены.", nofav: "Папки пусты. Нажмите ☆ у строки.", lines: "строк", all: "Все",
+      students: "Студенты", joined: "подключено", join: "Показать QR на большом экране", quiz: "Живой тест", from: "Строки", s_scene: "Эта сцена", s_fav: "Выбранная папка", s_all: "Весь фильм", kind: "Вопросы", k_mix: "Разные", k_tr: "Найти перевод", k_zh: "Найти китайскую фразу", k_gap: "Пропущенное слово", k_listen: "На слух", count: "Сколько", start: "Начать тест", qnext: "Следующий вопрос ▶", qres: "Результаты", qshow: "Показать ответ", qend: "Закончить", answered: "ответили", hard: "не поняли", hardAll: "Непонятых строк:" },
+    zh: { wait: "正在连接…", on: "已连接", off: "连接中断，正在重连…", net: "无法直连。请将手机和电脑连接到同一个 Wi‑Fi", bad: "请重新扫描电脑上的二维码", cap: "大屏幕显示：", tr: "翻译", prev: "◀ 上一句", again: "↻ 重复", next: "下一句 ▶", show: "显示答案", none: "尚未打开字幕",
+      theater: "投影模式", ptr: "指示点", pad: "手指在此滑动，大屏幕上的光点随之移动", stop: "停止", find: "搜索", v_now: "遥控", v_list: "列表", v_scenes: "场景", v_favs: "收藏", v_class: "学生", noscene: "尚未划分场景。请在电脑上：工具 → 场景。", nofav: "收藏为空，请点字幕旁的 ☆。", lines: "行", all: "全部",
+      students: "学生", joined: "人已加入", join: "在大屏幕显示二维码", quiz: "现场测验", from: "范围", s_scene: "当前场景", s_fav: "所选收藏夹", s_all: "整部影片", kind: "题型", k_mix: "混合", k_tr: "选翻译", k_zh: "选中文", k_gap: "填空", k_listen: "听力", count: "题数", start: "开始测验", qnext: "下一题 ▶", qres: "成绩", qshow: "显示答案", qend: "结束", answered: "人已作答", hard: "人没听懂", hardAll: "没听懂的句子：" },
+    en: { wait: "Connecting…", on: "Connected", off: "Connection lost, reconnecting…", net: "No connection. Put the phone and the computer on the same Wi‑Fi", bad: "Scan the QR code on the computer again", cap: "Show on the big screen:", tr: "Translation", prev: "◀ Previous", again: "↻ Again", next: "Next ▶", show: "Show the answer", none: "No subtitles are open yet",
+      theater: "Projector", ptr: "Pointer", pad: "Move your finger here: a light dot moves on the big screen", stop: "Stop", find: "Search the list", v_now: "Remote", v_list: "List", v_scenes: "Scenes", v_favs: "Folders", v_class: "Class", noscene: "No scenes yet. On the computer: Tools → Scenes.", nofav: "The folders are empty. Tap ☆ next to a line.", lines: "lines", all: "All",
+      students: "Students", joined: "joined", join: "Show the QR code on the big screen", quiz: "Live quiz", from: "Lines", s_scene: "This scene", s_fav: "Chosen folder", s_all: "Whole film", kind: "Questions", k_mix: "Mixed", k_tr: "Find the translation", k_zh: "Find the Chinese", k_gap: "Missing word", k_listen: "By ear", count: "How many", start: "Start the quiz", qnext: "Next question ▶", qres: "Results", qshow: "Show the answer", qend: "Finish", answered: "answered", hard: "did not understand", hardAll: "Lines not understood:" }
+  };
+  const L = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : "en";
+  $$("[data-t]").forEach(b => { b.textContent = L[b.dataset.t]; });
+  $("find").placeholder = L.find; $("pad").textContent = L.pad;
+  const say = k => { $("state").textContent = L[k]; document.body.classList.toggle("on", k === "on"); };
   say("wait");
-  if (!/^ssp-[0-9a-f]{20}$/.test(id || "")) { say("bad"); return; }
+  if (!/^ssp-[0-9a-f]{20}$/.test(id || "") || !/^[0-9a-f]{16}$/.test(key || "")) { say("bad"); return; }
 
-  const OPTIONS = { config: { iceServers: [
-    { urls: "stun:stun.l.google.com:19302" },
-    // PeerJS' public relays; the TCP addresses help on networks that block UDP
-    { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478", "turn:eu-0.turn.peerjs.com:3478?transport=tcp", "turn:us-0.turn.peerjs.com:3478?transport=tcp"], username: "peerjs", credential: "peerjsp" }
-  ] } };
-  let peer, conn, timer, tries = 0;
-  function draw(s) {
-    $("num").textContent = s.total ? `${s.n} / ${s.total}` : "";
-    $("zh").textContent = s.zh || (s.total ? "" : L.none); $("py").textContent = s.py; $("tr").textContent = s.tr;
-    $("play").textContent = s.playing ? "❚❚" : "▶";
-    $("showRow").hidden = s.mode !== "cloze";
-    document.querySelectorAll(".tog button").forEach(b => { const on = !!s.view[b.dataset.c]; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); $(b.dataset.c).classList.toggle("off", !on); });
+  let now = { id: null }, rows = [], nodes = new Map(), parts = { scenes: [], folders: [], stars: [], view: "" }, stars = new Set(), view = "now", touched = 0, pad = false;
+  const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  const text = (tag, s) => { const n = document.createElement(tag); n.textContent = s; return n; };
+  const mmss = s => `${s >= 3600 ? Math.floor(s / 3600) + ":" : ""}${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+  const link = window.phoneLink({ id, metadata: () => ({ key }), onState: say, onData(m) {
+    if (m.t === "now") { now = m; draw(); }
+    else if (m.t === "list") { if (!m.k) rows = []; rows.push(...m.rows); if (m.k === m.of - 1) drawList(); }
+    else if (m.t === "parts") { parts = m; stars = new Set(m.stars); drawParts(); }
+  } });
+  const send = m => { if (link.send(m)) navigator.vibrate?.(12); };
+
+  /* ---------------- Now ---------------- */
+  function near(n, x) { n.replaceChildren(...(x ? [...(x.zh ? [text("b", x.zh)] : []), text("span", x.tr)] : [])); n.disabled = !x; }
+  function draw() {
+    const s = now;
+    $("num").textContent = s.total ? `${s.scene ? `${s.scene[1]} · ` : ""}${s.n} / ${s.total}` : "";
+    near($("prev"), s.prev); near($("next"), s.next);
+    $("zh").replaceChildren(...(s.words || []).map(([w, han]) => { const u = document.createElement(han ? "u" : "span"); u.textContent = w; if (han) { u.dataset.w = w; if (s.word?.w === w) u.className = "sel"; } return u; }));
+    if (!s.total) $("zh").textContent = L.none;
+    $("py").textContent = s.py; $("tr").textContent = s.tr;
+    $("play").textContent = s.playing ? "❚❚" : "▶"; $("rate").textContent = String(s.rate) + "×"; $("rate").classList.toggle("sel", s.rate !== 1);
+    $("showRow").hidden = s.mode !== "cloze"; $("theater").classList.toggle("sel", s.theater); $("theater").setAttribute("aria-pressed", s.theater);
+    $("star").textContent = s.fav ? "★" : "☆"; $("star").classList.toggle("on", s.fav); $("star").hidden = !s.id;
+    $("hard").textContent = s.hard ? `${s.hard} ${L.hard}` : "";
+    $$(".tog button").forEach(b => { const on = !!s.view[b.dataset.c]; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); $(b.dataset.c).classList.toggle("off", !on); });
+    $("word").hidden = !s.word; if (s.word) { const [a, b, , c] = $("word").firstElementChild.childNodes; a.textContent = s.word.w; $("word").querySelectorAll("span")[0].textContent = s.word.py; $("word").querySelectorAll("span")[1].textContent = s.word.mean || "—"; }
+    $("runRow").hidden = !s.run; if (s.run) $("runT").textContent = (s.run[0] === "folder" ? "★ " : "↻ ") + `${s.run[1]} / ${s.run[2]}`;
+    mark(); drawClass();
   }
-  function again(k) { clearTimeout(timer); say(k); if (++tries > 40) return say("bad"); timer = setTimeout(link, 2500); }
-  function link() {
-    if (!peer || peer.destroyed) {
-      peer = new Peer(OPTIONS);
-      peer.on("open", dial);
-      peer.on("error", e => again(e.type === "peer-unavailable" ? "bad" : "off"));
-      peer.on("disconnected", () => { if (!conn?.open) again("off"); });
-    } else if (peer.disconnected) { peer.destroy(); link(); } else dial();
+
+  /* ---------------- List ---------------- */
+  function drawList() {
+    nodes = new Map();
+    $("rows").replaceChildren(...rows.map(([rid, sec, zh, tr], i) => {
+      const n = el("button", "it", text("small", `${i + 1}\n${mmss(sec)}`), el("div", "", ...(zh ? [text("b", zh)] : []), text("span", tr)), text("i", stars.has(rid) ? "★" : ""));
+      n.firstChild.style.whiteSpace = "pre"; n.dataset.id = rid; nodes.set(rid, n); return n;
+    }));
+    find(); mark(true);
   }
-  function dial() {
-    conn?.close(); const c = conn = peer.connect(id, { reliable: true });
-    // no direct path between the two networks: say so instead of waiting forever
-    clearTimeout(timer); timer = setTimeout(() => { if (!c.open) { c.close(); again("net"); } }, 12000);
-    c.on("open", () => { tries = 0; clearTimeout(timer); say("on", true); });
-    c.on("data", m => { try { draw(JSON.parse(m)); } catch (_) {} });
-    c.on("close", () => { if (c === conn && document.body.classList.contains("on")) again("off"); });
+  let marked = null;
+  function mark(force) {
+    const n = nodes.get(now.id); if (n === marked && !force) return;
+    marked?.classList.remove("cur"); marked = n; n?.classList.add("cur");
+    if (view === "list" && n && (force || Date.now() - touched > 4000)) { n.scrollIntoView({ block: "center" }); requestAnimationFrame(() => n.scrollIntoView({ block: "center" })); }
   }
-  document.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { if (conn?.open) { conn.send(b.dataset.c); navigator.vibrate?.(12); } }));
-  const awake = () => navigator.wakeLock?.request("screen").catch(() => {});
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { awake(); if (!conn?.open) link(); } });
-  document.addEventListener("click", awake, { once: true });
-  link();
+  const flat = s => s.toLowerCase().replace(/[ʻʼ‘’`´']/g, "");
+  function find() { const q = flat($("find").value.trim()); rows.forEach(([rid, , zh, tr]) => { nodes.get(rid).hidden = !!q && !flat(zh + " " + tr).includes(q); }); }
+  $("find").addEventListener("input", find);
+  $("toCur").addEventListener("click", () => { $("find").value = ""; find(); mark(true); });
+  for (const e of ["touchstart", "wheel"]) $("rows").addEventListener(e, () => { touched = Date.now(); }, { passive: true });
+  $("rows").addEventListener("scroll", () => { if (Date.now() - touched < 4000) touched = Date.now(); }, { passive: true });
+  $("rows").addEventListener("click", e => { const n = e.target.closest(".it"); if (n) { touched = 0; send({ c: "go", id: +n.dataset.id }); } });
+
+  /* ---------------- Scenes and folders ---------------- */
+  function drawParts() {
+    $("scenes").replaceChildren(...(parts.scenes.length ? parts.scenes.map(([name, n, sec], i) => { const b = el("button", "it", text("small", `${i + 1}\n${mmss(sec)}`), el("div", "", text("b", name), text("span", `${n} ${L.lines}`)), text("i", "▶")); b.firstChild.style.whiteSpace = "pre"; b.onclick = () => send({ c: "scene", n: i }); return b; }) : [note(L.noscene)]));
+    const f = parts.folders.filter(x => x[3]);
+    $("folders").replaceChildren(...(f.length ? f.map(([fid, name, color, n]) => { const d = text("small", "●"); d.style.cssText = `color:${color};font-size:22px;text-align:center`; const b = el("button", "it", d, el("div", "", text("b", name), text("span", `${n} ${L.lines}`)), text("i", "▶")); b.onclick = () => { send({ c: "folder", id: fid }); go("now"); }; return b; }) : [note(L.nofav)]));
+    for (const [rid, n] of nodes) n.lastChild.textContent = stars.has(rid) ? "★" : "";
+  }
+  const note = s => { const p = text("p", s); p.className = "muted"; p.style.cssText = "padding:18px;margin:0;text-align:center"; return p; };
+
+  /* ---------------- Class ---------------- */
+  function drawClass() {
+    const c = now.cl; if (!c) return; const q = c.quiz;
+    $("people").textContent = c.people; $("join").classList.toggle("sel", c.join); $("join").disabled = !!q;
+    $("qzSet").hidden = !!q; $("qzRun").hidden = !q; $("hardAll").textContent = c.hard ? `${L.hardAll} ${c.hard}` : "";
+    if (!q) return;
+    $("qzT").textContent = q.end ? L.qres : `${q.i + 1} / ${q.n} · ${L["k_" + q.kind]}`; $("qzQ").textContent = q.text; $("qzR").textContent = q.end ? "" : "✓ " + q.right;
+    $("qzN").textContent = q.end ? q.top.map(([n, g], i) => `${i + 1}. ${n} — ${g}`).join("\n") : `${q.answered} / ${Math.max(c.people, q.answered)} ${L.answered}`; $("qzN").style.cssText = "white-space:pre-line;font-size:" + (q.end ? 18 : 24) + "px";
+    $("qzH").hidden = q.end || q.kind === "zh"; $("qzNext").textContent = q.end ? L.qend : q.open ? L.qshow : q.i + 1 < q.n ? L.qnext : L.qres; $("qzNext").dataset.c = q.end ? "qstop" : "qnext";
+  }
+  $("qStart").addEventListener("click", () => send({ c: "quiz", src: $("qSrc").value, kind: $("qKind").value, n: +$("qN").value }));
+
+  /* ---------------- Buttons ---------------- */
+  function go(v) { view = v; $$("nav button").forEach(b => b.classList.toggle("sel", b.dataset.v === v)); $$("main > section").forEach(s => { s.hidden = s.id !== "v-" + v; }); if (v === "list") mark(true); }
+  $$("nav button").forEach(b => b.addEventListener("click", () => go(b.dataset.v)));
+  document.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) send(b.dataset.c); });
+  $("prev").addEventListener("click", () => now.prev && send({ c: "go", id: now.prev.id })); $("next").addEventListener("click", () => now.next && send({ c: "go", id: now.next.id }));
+  $("star").addEventListener("click", () => send({ c: "star", id: now.id }));
+  $("zh").addEventListener("click", e => { const w = e.target.dataset?.w; if (w) send(now.word?.w === w ? "unword" : { c: "word", w }); });
+  $("rate").addEventListener("click", () => { const r = [1, 0.75, 0.5, 1.25]; now.rate = r[(r.indexOf(now.rate) + 1) % r.length]; $("rate").textContent = now.rate + "×"; send({ c: "rate", v: now.rate }); });
+  $("ptr").addEventListener("click", () => { pad = !pad; $("ptr").classList.toggle("sel", pad); $("pad").hidden = !pad; $("line").hidden = pad; if (!pad) link.send({ c: "ptr" }); });
+  let sent = 0;
+  const point = e => { if (Date.now() - sent < 30) return; sent = Date.now(); const r = $("pad").getBoundingClientRect(); link.send({ c: "ptr", x: +((e.clientX - r.left) / r.width).toFixed(3), y: +((e.clientY - r.top) / r.height).toFixed(3) }); };
+  $("pad").addEventListener("pointerdown", e => { $("pad").setPointerCapture(e.pointerId); sent = 0; point(e); }); $("pad").addEventListener("pointermove", e => { if (e.buttons || e.pointerType === "touch") point(e); });
+  for (const ev of ["pointerup", "pointercancel"]) $("pad").addEventListener(ev, () => link.send({ c: "ptr" }));
+  go("now");
 })();
 </script>
 </body>

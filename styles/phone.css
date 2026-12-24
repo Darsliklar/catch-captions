@@ -1,0 +1,16 @@
+/* Subtitle Studio Pro — phone pages (teacher's remote, student) */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 16px/1.4 -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif; background: #0d0f12; color: #e8ebf0; height: 100dvh;
+  display: flex; flex-direction: column; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 12px 0; overscroll-behavior: none; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: #9aa4b2; min-height: 36px; }
+header > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #e8a13c; margin-right: 8px; } .on #dot { background: #46b06a; }
+button, select, input { font: inherit; color: inherit; background: #1b1f26; border: 1px solid #2b323d; border-radius: 12px; min-height: 48px; padding: 6px 10px; min-width: 0; }
+button { font-weight: 600; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+button:active { background: #242a33; } button:disabled { opacity: .4; }
+.main { background: #17b8a6; color: #06251f; border-color: #17b8a6; } .main:active { background: #129889; }
+.sel { border-color: #17b8a6; color: #17b8a6; background: rgba(23,184,166,.14); }
+.row { display: grid; gap: 8px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.cap { font-size: 13px; color: #9aa4b2; margin: 0 2px -4px; } .muted { color: #9aa4b2; } .danger { color: #ff8d86; }
+[hidden] { display: none !important; }

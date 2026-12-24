@@ -93,11 +93,11 @@ SSP.favs = (() => {
     }
     return out;
   }
-  function play(list, any = false) {
+  function play(list, any = false, tag = "") {
     if (!SSP.player.duration) { SSP.toast(t("asr_no_video"), "err"); return; }
     if (!list.length) { SSP.toast(t("fv_none"), "err"); return; }
     SSP.player.stopLoop();
-    run = { parts: list, i: -1, any };
+    run = { parts: list, i: -1, any, tag };
     go(0);
   }
   function go(i) {
@@ -109,7 +109,10 @@ SSP.favs = (() => {
     SSP.player.seek(p.start); SSP.player.video.play().catch(() => {});
     bar();
   }
-  function stop() { run = null; bar(); }
+  function stop() { if (!run) return; run = null; bar(); }
+  /** Next or previous part of what is being played. */
+  const skip = d => { if (run) go(SSP.time.clamp(run.i + d, 0, run.parts.length - 1)); };
+  function playFolder(id) { if (id && !folder(id)) return; view = id; changed(); play(parts(subs()), false, "folder"); }
   function step(x) {
     if (!run) return;
     const p = run.parts[run.i];
@@ -123,6 +126,7 @@ SSP.favs = (() => {
   }
   function bar() {
     $("#favBar").classList.toggle("hidden", !run);
+    SSP.bus.emit("favs:run");
     if (!run) return;
     const p = run.parts[run.i];
     $("#fvAt").textContent = `★ ${run.i + 1} / ${run.parts.length}`;
@@ -199,9 +203,9 @@ SSP.favs = (() => {
     render();
   }
   return {
-    init, open, toggle, look, subs, parts, play, stop, addTo, data, folders: () => folders.map(f => ({ id: f.id, name: nameOf(f) })),
+    init, open, toggle, look, subs, parts, play, stop, skip, playFolder, addTo, data, folders: () => folders.map(f => ({ id: f.id, name: nameOf(f) })),
     has: id => stars.has(id), inside, watch,
     load(d) { stop(); restore(d); render(); SSP.bus.emit("favs:change"); },
-    get size() { return subs("").length; }, get state() { return run && { i: run.i, n: run.parts.length, ...run.parts[run.i] }; }
+    get size() { return subs("").length; }, get state() { return run && { tag: run.tag, i: run.i, n: run.parts.length, ...run.parts[run.i] }; }
   };
 })();

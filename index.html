@@ -54,6 +54,10 @@
         <div id="subOverlay" aria-hidden="true"><span id="subOverlayText"></span></div>
         <div id="turnTag" data-i18n="ls_turn">Your turn</div>
         <div id="wordPop" class="hidden" role="dialog" aria-label="Dictionary"></div>
+        <div id="bigWord" class="hidden" aria-live="polite"></div>
+        <div id="quizScreen" class="hidden" aria-live="polite"></div>
+        <div id="laser" class="hidden" aria-hidden="true"></div>
+        <button id="thExit" class="btn outline" data-i18n="th_exit"></button>
         <div id="dropHint">
           <div>
             <h2 data-i18n="drop_title">Drop a video here</h2>
@@ -428,6 +432,31 @@
   </div>
 </div>
 
+<div id="clModal" class="modal-backdrop hidden">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="clModalT">
+    <h2 id="clModalT"><span data-i18n="cl_title"></span><button id="clClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
+    <p class="hint" data-i18n="cl_hint"></p>
+    <div class="cl-top">
+      <div id="clQr" aria-label="QR"></div>
+      <div>
+        <p><a id="clLink" target="_blank" rel="noopener"></a></p>
+        <p id="clNames"></p>
+        <button id="btnClJoin" class="btn outline" data-i18n="cl_join"></button>
+        <h3 data-i18n="cl_quiz"></h3>
+        <div class="row">
+          <label class="check"><span data-i18n="wt_source"></span><select id="clSrc"><option value="all" data-i18n="cl_all"></option><option value="scene" data-i18n="cl_scene"></option><option value="fav" data-i18n="cl_fav"></option></select></label>
+          <label class="check"><span data-i18n="cl_kind"></span><select id="clKind"><option value="mix" data-i18n="cl_k_mix"></option><option value="tr" data-i18n="cl_k_tr"></option><option value="zh" data-i18n="cl_k_zh"></option><option value="gap" data-i18n="cl_k_gap"></option><option value="listen" data-i18n="cl_k_listen"></option></select></label>
+          <label class="check"><span data-i18n="cl_count"></span><select id="clCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+          <button id="btnClStart" class="btn primary" data-i18n="cl_start"></button>
+        </div>
+      </div>
+    </div>
+    <h3 data-i18n="cl_hard"></h3>
+    <div id="clHard" class="list" role="list"></div>
+    <div class="row foot"><button id="btnClFav" class="btn primary" data-i18n="cl_tofav"></button><button id="btnClWord" class="btn outline" data-i18n="pick_word"></button></div>
+  </div>
+</div>
+
 <div id="chModal" class="modal-backdrop hidden">
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="chModalT">
     <h2 id="chModalT"><span data-i18n="ch_title"></span><button id="chClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
@@ -706,6 +735,7 @@
       <label class="field grow"><span data-i18n="autosave_interval">Autosave interval (seconds)</span>
         <input id="setAutosave" type="number" min="5" max="600" step="5"></label>
     </div>
+    <div class="row"><label class="check"><input id="setBackup" type="checkbox"><span data-i18n="bk_daily"></span></label></div>
     <div class="row"><label class="check"><input id="setContrast" type="checkbox"><span data-i18n="high_contrast">High contrast</span></label></div>
 
     <h2 style="margin-top:16px"><span data-i18n="sub_style">Subtitle style</span></h2>
@@ -790,6 +820,9 @@
 <script src="js/components/favs.js"></script>
 <script src="js/components/hsk.js"></script>
 <script src="js/components/scenes.js"></script>
+<script src="js/components/screen.js"></script>
+<script src="js/utils/quizmake.js"></script>
+<script src="js/components/classroom.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/history.js"></script>
 <script src="js/nav.js"></script>

@@ -4,6 +4,16 @@
 SSP.i18n = (() => {
   const dicts = {
     en: {
+      th_title: "Projector view", th_exit: "✕ Normal view [Esc]", bk_ask: "Save a backup of today’s work to a file?", bk_daily: "Remind me of a backup every day",
+      cl_title: "Students", cl_hint: "Students join with this code and enter a name. They cannot control the film: they only answer the quiz and mark lines they did not understand. Names and answers are sent nowhere and vanish when the page is closed.", cl_join: "Show the code on the big screen", cl_scan: "Scan with your phone",
+      cl_nobody: "Nobody has joined yet", cl_quiz: "Live quiz", cl_all: "Whole film", cl_scene: "Current scene",
+      cl_fav: "Chosen folder", cl_kind: "Questions", cl_k_mix: "Mixed", cl_k_tr: "Find the translation",
+      cl_k_zh: "Find the Chinese", cl_k_gap: "Missing word", cl_k_listen: "By ear", cl_count: "Questions",
+      cl_start: "Start", cl_noq: "No question could be made. The lines need Chinese and a translation", cl_answered: "{n} / {m} answered", cl_reveal: "Show the answer",
+      cl_next: "Next question ▶", cl_results: "Results", cl_stop: "Stop the quiz", cl_file: "quiz_results",
+      cl_place: "Place", cl_name: "Name", cl_right: "Right", cl_byq: "By question",
+      cl_question: "Question", cl_answer: "Answer", cl_hard: "Lines not understood", cl_nohard: "No lines marked yet",
+      cl_tofav: "Add to a folder", cl_hardfile: "not_understood", cl_people: "People",
       save_failed: "Your work could not be saved in the browser", save_file: "Save to a file",
       sc_title: "Scenes", sc_scene: "Scene {n}", sc_name: "Scene name", sc_hint: "The film is divided at long pauses between lines, as a first guess. Then name the scenes, join the extra ones or divide at a line.",
       sc_gap: "Pause", sc_gapopt: "{s} seconds, {n} scenes", sc_auto: "Divide into scenes", sc_again: "Divide again",
@@ -177,6 +187,16 @@ SSP.i18n = (() => {
       close: "Close", cancel: "Cancel", ok: "OK", name: "Name", updated: "Updated"
     },
     zh: {
+      th_title: "投影模式", th_exit: "✕ 退出 [Esc]", bk_ask: "要把今天的工作备份到文件吗？", bk_daily: "每天提醒备份",
+      cl_title: "学生", cl_hint: "学生扫此码并填写名字。他们不能控制影片，只能答题和标记没听懂的句子。名字和答案不会上传，关闭页面即消失。", cl_join: "大屏幕显示二维码", cl_scan: "请用手机扫码",
+      cl_nobody: "还没有人加入", cl_quiz: "现场测验", cl_all: "整部影片", cl_scene: "当前场景",
+      cl_fav: "所选收藏夹", cl_kind: "题型", cl_k_mix: "混合", cl_k_tr: "选择翻译",
+      cl_k_zh: "选择中文", cl_k_gap: "选词填空", cl_k_listen: "听力", cl_count: "题数",
+      cl_start: "开始", cl_noq: "无法出题，字幕需含中文和翻译", cl_answered: "{n} / {m} 已作答", cl_reveal: "显示答案",
+      cl_next: "下一题 ▶", cl_results: "成绩", cl_stop: "停止测验", cl_file: "ceyan_chengji",
+      cl_place: "名次", cl_name: "姓名", cl_right: "正确", cl_byq: "按题统计",
+      cl_question: "题目", cl_answer: "答案", cl_hard: "没听懂的句子", cl_nohard: "暂无标记",
+      cl_tofav: "加入收藏夹", cl_hardfile: "meitingdong", cl_people: "人数",
       save_failed: "无法保存到浏览器", save_file: "保存为文件",
       sc_title: "场景", sc_scene: "场景 {n}", sc_name: "场景名称", sc_hint: "按台词间的长停顿初步划分，之后可命名、合并或在某行拆分。",
       sc_gap: "停顿", sc_gapopt: "{s} 秒，{n} 个场景", sc_auto: "划分场景", sc_again: "重新划分",
@@ -350,6 +370,16 @@ SSP.i18n = (() => {
       close: "关闭", cancel: "取消", ok: "确定", name: "名称", updated: "更新时间"
     },
     ru: {
+      th_title: "Режим проектора", th_exit: "✕ Обычный вид [Esc]", bk_ask: "Сохранить резервную копию сегодняшней работы в файл?", bk_daily: "Напоминать о резервной копии каждый день",
+      cl_title: "Студенты", cl_hint: "Студенты входят по этому коду и пишут имя. Управлять фильмом они не могут: только отвечают на тест и отмечают непонятные строки. Имена и ответы никуда не отправляются и исчезают при закрытии страницы.", cl_join: "Показать код на большом экране", cl_scan: "Отсканируйте телефоном",
+      cl_nobody: "Пока никто не подключился", cl_quiz: "Живой тест", cl_all: "Весь фильм", cl_scene: "Текущая сцена",
+      cl_fav: "Выбранная папка", cl_kind: "Вопросы", cl_k_mix: "Разные", cl_k_tr: "Найдите перевод",
+      cl_k_zh: "Найдите китайскую фразу", cl_k_gap: "Пропущенное слово", cl_k_listen: "На слух", cl_count: "Вопросов",
+      cl_start: "Начать", cl_noq: "Не удалось составить вопросы. Нужны китайский текст и перевод", cl_answered: "Ответили {n} / {m}", cl_reveal: "Показать ответ",
+      cl_next: "Следующий вопрос ▶", cl_results: "Результаты", cl_stop: "Остановить тест", cl_file: "rezultaty_testa",
+      cl_place: "Место", cl_name: "Имя", cl_right: "Верно", cl_byq: "По вопросам",
+      cl_question: "Вопрос", cl_answer: "Ответ", cl_hard: "Непонятые строки", cl_nohard: "Пока нет отметок",
+      cl_tofav: "В папку", cl_hardfile: "neponyatoe", cl_people: "Человек",
       save_failed: "Не удалось сохранить работу в браузере", save_file: "Сохранить в файл",
       sc_title: "Сцены", sc_scene: "Сцена {n}", sc_name: "Название сцены", sc_hint: "Фильм делится по длинным паузам между репликами, это черновой вариант. Затем назовите сцены, объедините лишние или разделите в нужной строке.",
       sc_gap: "Пауза", sc_gapopt: "{s} с, сцен: {n}", sc_auto: "Разделить на сцены", sc_again: "Разделить заново",
@@ -523,6 +553,16 @@ SSP.i18n = (() => {
       close: "Закрыть", cancel: "Отмена", ok: "ОК", name: "Название", updated: "Обновлён"
     },
     uz: {
+      th_title: "Proyektor koʻrinishi", th_exit: "✕ Oddiy koʻrinish [Esc]", bk_ask: "Bugungi ishingizning zaxira nusxasini faylga saqlaysizmi?", bk_daily: "Har kuni zaxira nusxani eslatish",
+      cl_title: "Talabalar", cl_hint: "Talabalar shu kod bilan kiradi, ismini yozadi. Ular filmni boshqara olmaydi: faqat testga javob beradi va tushunmagan qatorini belgilaydi. Ismlar va javoblar hech qayerga yuborilmaydi, sahifa yopilsa oʻchadi.", cl_join: "QR kodni katta ekranga chiqarish", cl_scan: "Telefoningiz bilan skanerlang",
+      cl_nobody: "Hali hech kim ulanmagan", cl_quiz: "Jonli test", cl_all: "Butun film", cl_scene: "Hozirgi sahna",
+      cl_fav: "Tanlangan papka", cl_kind: "Savol turi", cl_k_mix: "Aralash", cl_k_tr: "Tarjimasini toping",
+      cl_k_zh: "Xitoychasini toping", cl_k_gap: "Tushib qolgan soʻz", cl_k_listen: "Eshitib toping", cl_count: "Savollar",
+      cl_start: "Boshlash", cl_noq: "Bu qatorlardan savol tuzib boʻlmadi. Qatorda xitoycha va tarjima boʻlishi kerak", cl_answered: "{n} / {m} javob berdi", cl_reveal: "Javobni koʻrsatish",
+      cl_next: "Keyingi savol ▶", cl_results: "Natijalar", cl_stop: "Testni toʻxtatish", cl_file: "test_natijalari",
+      cl_place: "Oʻrin", cl_name: "Ism", cl_right: "Toʻgʻri", cl_byq: "Savollar boʻyicha",
+      cl_question: "Savol", cl_answer: "Javob", cl_hard: "Tushunilmagan qatorlar", cl_nohard: "Hali belgilangan qator yoʻq",
+      cl_tofav: "Papkaga qoʻshish", cl_hardfile: "tushunilmagan", cl_people: "Kishi",
       save_failed: "Ishingiz brauzerga saqlanmadi", save_file: "Faylga saqlash",
       sc_title: "Sahnalar", sc_scene: "{n}-sahna", sc_name: "Sahna nomi", sc_hint: "Ilova filmni gaplar orasidagi uzun pauzalar boʻyicha boʻladi, bu taxminiy boshlanish. Keyin nom berasiz, ortiqchasini birlashtirasiz yoki kerakli qatordan boʻlasiz.",
       sc_gap: "Pauza", sc_gapopt: "{s} soniya, {n} sahna", sc_auto: "Sahnalarga boʻlish", sc_again: "Qaytadan boʻlish",

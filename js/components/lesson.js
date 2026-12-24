@@ -39,7 +39,14 @@ SSP.lesson = (() => {
     apply();
   }
 
-  function current() { return SSP.model.atTime(SSP.player.time) || SSP.model.selected; }
+  /** The line at this moment; between two lines, the one that was just said. */
+  function current() {
+    const x = SSP.player.time, now = SSP.model.atTime(x); if (now) return now;
+    const all = SSP.model.all(); if (!SSP.player.duration || !all.length || x < all[0].start) return SSP.model.selected;
+    let a = 0, b = all.length - 1;
+    while (a < b) { const m = (a + b + 1) >> 1; all[m].start <= x ? a = m : b = m - 1; }
+    return all[a];
+  }
   function go(s, play = true) {
     if (!s) return;
     cur = done = null;

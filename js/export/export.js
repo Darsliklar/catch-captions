@@ -32,6 +32,22 @@ SSP.exporter = (() => {
       JSON.stringify(payload, null, 2), "application/json"
     );
     SSP.toast(SSP.i18n.t("exported"), "ok");
+    remember({ at: Date.now(), mark: mark(), asked: Date.now() });
+  }
+
+  /* ---------------- Daily reminder ---------------- */
+  const KEY = "ssp-backup", DAY = 20 * 3600e3;
+  const recall = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const remember = o => { try { localStorage.setItem(KEY, JSON.stringify({ ...recall(), ...o })); } catch (_) {} };
+  /** Short fingerprint of the work, so an unchanged project is not asked about again. */
+  function mark() { const p = SSP.project.snapshot(); delete p.updatedAt; const s = JSON.stringify(p); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return s.length + ":" + h; }
+  function remind() {
+    const r = recall();
+    if (r.off || !SSP.model.count() || Date.now() - (r.at || 0) < DAY || Date.now() - (r.asked || 0) < DAY) return;
+    if (SSP.screen.on || SSP.cueText.view.on || !SSP.player.video.paused) return;          // not in the middle of a class
+    if (r.mark === mark()) return;
+    remember({ asked: Date.now() });
+    SSP.toastAction(SSP.i18n.t("bk_ask"), SSP.i18n.t("save_file"), exportBackup, 30000);
   }
 
   async function restoreBackup() {
@@ -60,7 +76,10 @@ SSP.exporter = (() => {
       b.addEventListener("click", () => exportSubs(b.dataset.fmt)));
     $("#btnBackup").addEventListener("click", exportBackup);
     $("#btnRestore").addEventListener("click", restoreBackup);
+    $("#setBackup").checked = !recall().off;
+    $("#setBackup").addEventListener("change", e => remember({ off: !e.target.checked }));
+    setTimeout(remind, 180e3); setInterval(remind, 600e3);
   }
 
-  return { init, exportSubs, exportBackup, restoreBackup };
+  return { init, exportSubs, exportBackup, restoreBackup, remind };
 })();
