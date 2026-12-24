@@ -623,3 +623,4 @@ body { --row-h: 3.5; }
 .sub-row .t, #listHeader span { overflow: hidden; }
 .phone #topbar #projectName { min-width: 3rem; }
 .phone #tlToolbar { flex-wrap: wrap; gap: .25rem; }
+#capMsg { min-width: 12rem; }
