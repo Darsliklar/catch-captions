@@ -1,6 +1,6 @@
 /* Subtitle Studio Pro — service worker (PWA offline cache).
    Registered only over http(s); file:// already works offline by nature. */
-const CACHE = "ssp-v8";
+const CACHE = "ssp-v9";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest", "./assets/icon.svg",
   "./styles/main.css",

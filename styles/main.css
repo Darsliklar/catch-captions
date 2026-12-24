@@ -645,7 +645,7 @@ body { --row-h: 3.5; }
 /* ---------------- Register, sen/siz, speakers, voice ---------------- */
 #reList, #spList { display: flex; flex-direction: column; gap: .5rem; max-height: 56vh; overflow: auto; margin-top: .625rem; }
 .re { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.1fr) auto auto; gap: .375rem; align-items: center; }
-.re .inp, .re select { min-width: 0; width: 100%; }
+.modal .re input.inp, .modal .re select { min-width: 0; width: 100%; }
 .re-open { background: var(--bg-2); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: .5rem; }
 .re-lines { max-height: 14rem; overflow: auto; margin-top: .5rem; }
 .re-line { display: flex; gap: .5rem; align-items: baseline; padding: .125rem 0; }
