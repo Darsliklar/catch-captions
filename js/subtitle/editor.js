@@ -146,9 +146,11 @@ SSP.editor = (() => {
       const cps = SSP.model.cps(s);
       c[4].textContent = isFinite(cps) ? cps.toFixed(0) : "—";
       c[4].className = "cps" + (cps > 21 ? " bad" : cps > 17 ? " warnc" : "");
-      const fav = SSP.favs.has(s.id);
-      c[5].textContent = fav ? "★" : "☆"; c[5].classList.toggle("on", fav);
-      c[5].title = SSP.i18n.t(fav ? "fv_off" : "fv_on"); c[5].setAttribute("aria-label", c[5].title); c[5].setAttribute("aria-pressed", fav);
+      const fav = SSP.favs.look(s.id);
+      c[5].textContent = fav.on ? "★" : "☆"; c[5].style.color = fav.color; c[5].classList.toggle("faint", !!fav.faint);
+      c[5].title = fav.title; c[5].setAttribute("aria-label", fav.title); c[5].setAttribute("aria-pressed", fav.on);
+      const hsk = SSP.hsk.badge(s);
+      if (hsk) c[3].append(SSP.dom.el("span", { class: "hk hk" + hsk.level, text: hsk.text, title: hsk.title }));
     }
     // hide unused pool rows
     for (; pi < pool.length; pi++) pool[pi].style.top = "-9999px";
@@ -214,6 +216,7 @@ SSP.editor = (() => {
     });
     SSP.bus.on("picks:change", renderList);
     SSP.bus.on("favs:change", renderList);
+    SSP.bus.on("hsk:change", renderList);
     SSP.bus.on("i18n:change", renderList);
     SSP.bus.on("cuetext:change", renderList);
 

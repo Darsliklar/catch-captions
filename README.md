@@ -75,7 +75,9 @@ PeerJS (MIT), qrcode-generator (MIT).
 - **PowerPoint** (example bank): one slide per example, optionally with the video clip, plus a chart of strategies.
 - **Character speech**: lines, time, pace, sen/siz and typical words per speaker. Keys `1`-`9` name the speaker.
 - **Favourites**: a star next to every line (`B`); the starred lines play one after another by time code, nothing is cut.
-  They can also be sent to the cutting list.
+  They can also be sent to the cutting list. Folders with their own colour keep them apart; a line may be in several.
+- **HSK level**: estimates how hard each line is from the word list in `js/dict/hsk-uz.json`, picks the lines that fit
+  a group (with none, one or two new words), adds them to a folder and exports the new words to Word.
 - **Uzbek voice**: one recording per line from an audio file, the microphone, or ElevenLabs with your own API key
   (kept in your browser, sent to api.elevenlabs.io only). One long file is cut at its longest pauses. The cutter can
   mix the voice into a clip. Recordings are stored in this browser and are not part of the project backup.

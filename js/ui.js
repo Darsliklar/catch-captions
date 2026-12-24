@@ -56,6 +56,7 @@ SSP.ui = (() => {
     book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
     clock: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4M12 8v4l3 2"/>',
     you: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-4 2.5-6 5.500-6s5.500 2 5.500 6M15 14.500c3 0 6 1.500 6 5.500"/>', list: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    level: '<path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V4h-4z"/>',
     bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
   };
@@ -66,7 +67,7 @@ SSP.ui = (() => {
       ["ad_title", ICON.you, () => SSP.address.open()], ["sp_title", ICON.bars, () => SSP.speakers.open()],
       ["ch_title", ICON.diff, () => SSP.changes.open(), () => SSP.model.changed().length], ["pick_word", ICON.table, () => SSP.wordTable.open()],
       ["notes_title", ICON.note, () => SSP.notes.open(), () => SSP.notes.noted().length]]],
-    ["tm_class", [["lesson_hint", ICON.lesson, () => document.body.classList.contains("phone") ? tab("lesson") : SSP.lesson.toggle(true)], ["vc_title", ICON.book, () => SSP.vocab.open(), () => SSP.vocab.size], ["rm_title", ICON.phone, () => SSP.remote.open()]]],
+    ["tm_class", [["lesson_hint", ICON.lesson, () => document.body.classList.contains("phone") ? tab("lesson") : SSP.lesson.toggle(true)], ["hk_title", ICON.level, () => SSP.hsk.open()], ["vc_title", ICON.book, () => SSP.vocab.open(), () => SSP.vocab.size], ["rm_title", ICON.phone, () => SSP.remote.open()]]],
     ["tm_subs", [["fv_title", ICON.star, () => SSP.favs.open(), () => SSP.favs.size], ["search", "#btnSearch"], ["qc", "#btnQC"], ["hanzi", "#btnHanzi"], ["sync", "#btnSync"], ["asr", "#btnAsr"], ["cut", "#btnCut"], ["vo_title", ICON.mic, () => SSP.voice.open(), () => SSP.voice.size]]],
     ["tm_project", [["hs_title", ICON.clock, () => SSP.history.open(), () => SSP.model.history().done.length], ["projects", "#btnProjects"], ["open_video", "#btnOpenVideo"], ["open_subs", "#btnOpenSubs"], ["new_subs", "#btnNewSubs"], ["save", "#btnSave"], ["export", "#btnExport"], ["theme", "#btnTheme"], ["settings", "#btnSettings"]]]
   ];

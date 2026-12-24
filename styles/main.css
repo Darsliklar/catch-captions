@@ -680,3 +680,17 @@ body { --row-h: 3.5; }
 #favBar.hidden { display: none; } #fvAt { color: #f2b632; }
 .modal .list .item.fv .grow { white-space: normal; cursor: pointer; }
 #cutClips #btnCutPlay { margin-left: .5rem; }
+
+/* ---------------- Folders of favourites, HSK level ---------------- */
+.dot { width: 1rem; height: 1rem; flex: none; border-radius: 50%; border: 2px solid var(--c); background: transparent; padding: 0; opacity: .55; display: inline-block; vertical-align: -.125rem; }
+.dot.on { background: var(--c); opacity: 1; } button.dot { cursor: pointer; } .dot.big { width: 1.375rem; height: 1.375rem; background: var(--c); } .dot.big.on { box-shadow: 0 0 0 2px var(--bg-1), 0 0 0 4px var(--tx-1); }
+.fv-in { display: inline-flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.phone button.dot { width: 1.75rem; height: 1.75rem; }
+#fvEdit { margin-top: .5rem; align-items: center; } #fvEdit.hidden { display: none; } #fvEdit #fvName { flex: 0 1 14rem; }
+.star.faint { opacity: .45; } #btnFavs, .fv .star.on { color: var(--fav, #f2b632); }
+#btnFavPlay:not(.hidden) { display: block; max-width: 13rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .phone #btnFavPlay { max-width: 9rem; }
+#listPane > .panel-title .btn { text-transform: none; letter-spacing: 0; }
+.hk { margin-left: .5rem; font-size: .625rem; font-weight: 700; padding: .0625rem .375rem; border-radius: 99px; white-space: nowrap; background: var(--bg-3); color: var(--tx-2); vertical-align: .0625rem; }
+.hk1, .hk2 { color: var(--ok); } .hk3, .hk4 { color: var(--warn); } .hk5, .hk6 { color: var(--danger); }
+#hkList .zh { font-size: 1.0625rem; } #hkList .zh span { cursor: pointer; border-radius: 3px; } #hkList .zh mark { background: rgba(232,161,60,.28); color: inherit; border-radius: 3px; padding: 0 .125rem; }
+.modal .list .item.hkr { cursor: default; } .modal .list .item.hkr .grow { white-space: normal; }

@@ -87,6 +87,7 @@ SSP.toastAction = (msg, label, fn, ms = 7000) => {
     SSP.dom.el("span", { text: msg }), SSP.dom.el("button", { class: "btn", text: label, onclick: () => { n.remove(); fn(); } })]);
   document.getElementById("toasts").append(n);
   setTimeout(() => n.remove(), ms);
+  return n;
 };
 
 /* ---------------- Downloads / file pickers ---------------- */

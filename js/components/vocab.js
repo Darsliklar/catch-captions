@@ -116,5 +116,5 @@ SSP.vocab = (() => {
     SSP.bus.on("player:playstate", p => { if (p) hide(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
   }
-  return { init, open, show, hide, explain, tone, get size() { return list.length; } };
+  return { init, open, show, hide, explain, tone, data: () => Promise.all([loadHsk(), loadCedict()]), get size() { return list.length; } };
 })();

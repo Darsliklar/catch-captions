@@ -215,12 +215,13 @@
         </div>
       </div>
       <div id="listPane">
-        <div class="panel-title" style="padding:8px 12px 0"><span data-i18n="list">Subtitles</span><span id="listCount" class="mono muted"></span><span class="flex"></span><button id="btnFavPlay" class="btn primary hidden" data-i18n="fv_play" data-i18n-title="fv_play_hint"></button><button id="btnFavs" class="btn outline hidden" data-i18n-title="fv_title"></button><button id="btnNotes" class="btn outline hidden"></button></div>
+        <div class="panel-title" style="padding:8px 12px 0"><span data-i18n="list">Subtitles</span><span id="listCount" class="mono muted"></span><span class="flex"></span><button id="btnFavPlay" class="btn primary hidden" data-i18n-title="fv_play_hint"></button><button id="btnFavs" class="btn outline hidden" data-i18n-title="fv_title"></button><button id="btnNotes" class="btn outline hidden"></button></div>
         <div id="pickBar" class="hidden">
           <span id="pickCount"></span>
           <button id="btnPickWord" class="btn outline" data-i18n="pick_word">Word table</button>
           <button id="btnPickClip" class="btn outline" data-i18n="pick_clip">Make a clip</button>
           <span class="pick-sp"><input id="pickSpeaker" class="inp" list="speakerNames" type="text" data-i18n-ph="speaker"><button id="btnPickSpeaker" class="btn outline" data-i18n="pick_assign"></button></span>
+          <button id="btnPickFav" class="btn outline" data-i18n-title="fv_on">★</button>
           <button id="btnPickClear" class="btn" data-i18n="pick_clear">Clear</button>
         </div>
         <div id="listHeader" aria-hidden="true"><span>#</span><span data-i18n="start">Start</span><span data-i18n="end">End</span><span data-i18n="text">Text</span><span data-i18n="cps">CPS</span><span>★</span></div>
@@ -372,6 +373,8 @@
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="fvModalT">
     <h2 id="fvModalT"><span data-i18n="fv_title"></span><button id="fvClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
     <p class="hint" data-i18n="fv_hint"></p>
+    <div id="fvFolders" class="tags" role="group"></div>
+    <div id="fvEdit" class="row"><input id="fvName" class="inp" type="text" maxlength="40" data-i18n-ph="fv_folder"><span id="fvColors" class="fv-in"></span><button id="fvDrop" class="btn danger" data-i18n="fv_drop"></button></div>
     <div class="row">
       <label class="check"><span data-i18n="fv_pad"></span><select id="fvPad"><option value="0">0 s</option><option value="0.3">0.3 s</option><option value="1">1 s</option><option value="2">2 s</option><option value="5">5 s</option></select></label>
       <label class="check"><input id="fvAgain" type="checkbox"><span data-i18n="fv_loop"></span></label>
@@ -383,6 +386,27 @@
       <button id="btnFvCut" class="btn outline" data-i18n="fv_tocut"></button>
       <button id="btnFvCopy" class="btn outline" data-i18n="fv_copy"></button>
       <button id="btnFvPick" class="btn outline" data-i18n="cc_pick"></button>
+    </div>
+  </div>
+</div>
+
+<div id="hkModal" class="modal-backdrop hidden">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="hkModalT">
+    <h2 id="hkModalT"><span data-i18n="hk_title"></span><button id="hkClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
+    <p class="hint" data-i18n="hk_hint"></p>
+    <div class="row">
+      <label class="check"><span data-i18n="hk_group"></span><select id="hkLevel"><option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option><option value="4">HSK 4</option><option value="5">HSK 5</option><option value="6">HSK 6</option></select></label>
+      <label class="check"><span data-i18n="hk_new"></span><select id="hkNew"><option value="0" data-i18n="hk_n0"></option><option value="=1" data-i18n="hk_e1"></option><option value="1" data-i18n="hk_n1"></option><option value="2" data-i18n="hk_n2"></option></select></label>
+      <label class="check"><span data-i18n="hk_min"></span><select id="hkMin"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label class="check"><input id="hkShow" type="checkbox"><span data-i18n="hk_show"></span></label>
+    </div>
+    <p id="hkSum" class="hint" role="status"></p>
+    <div id="hkList" class="list tall" role="list"></div>
+    <div class="row foot">
+      <label class="check"><span>★</span><select id="hkFolder" data-i18n-title="fv_folder"></select></label>
+      <button id="btnHkAdd" class="btn primary" data-i18n="hk_add"></button>
+      <button id="btnHkPlay" class="btn outline" data-i18n="fv_playall"></button>
+      <button id="btnHkWord" class="btn outline" data-i18n="hk_words"></button>
     </div>
   </div>
 </div>
@@ -745,7 +769,9 @@
 <script src="js/components/speakers.js"></script>
 <script src="js/components/slides.js"></script>
 <script src="js/components/voice.js"></script>
+<script src="js/utils/hsklevel.js"></script>
 <script src="js/components/favs.js"></script>
+<script src="js/components/hsk.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/history.js"></script>
 <script src="js/nav.js"></script>

@@ -23,7 +23,7 @@ SSP.project = (() => {
       clips: SSP.cutter.clips,
       examples: SSP.examples.all(),
       realia: SSP.realia.all(),
-      favs: SSP.favs.all(),
+      favs: SSP.favs.data(),
       videoName: SSP.player.sourceName || cur.videoName
     };
   }

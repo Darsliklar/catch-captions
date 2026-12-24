@@ -195,7 +195,7 @@
     SSP.notes.init();
     SSP.lesson.init();
     SSP.wordTable.init();
-    ["details", "examples", "concord", "changes", "vocab", "shadow", "remote", "ui", "history", "nav","address","realia","speakers","voice", "favs"].forEach(k => SSP[k].init());
+    ["details", "examples", "concord", "changes", "vocab", "shadow", "remote", "ui", "history", "nav","address","realia","speakers","voice", "favs", "hsk"].forEach(k => SSP[k].init());
     SSP.asr.init();
     SSP.shortcuts.init();
     SSP.project.init();

@@ -4,6 +4,12 @@
 SSP.i18n = (() => {
   const dicts = {
     en: {
+      fv_all: "All", fv_folder: "Folder", fv_drop: "Delete the folder", fv_color: "Colour",
+      hk_title: "Sort by HSK level", hk_hint: "The level is an estimate from your HSK word list; grammar is not counted. Words the group has not learned are yellow. Names in group A of the register are not counted as new.", hk_group: "Group", hk_new: "New words",
+      hk_n0: "none", hk_e1: "exactly 1", hk_n1: "up to 1", hk_n2: "up to 2",
+      hk_min: "At least words", hk_show: "Show the level in the list", hk_sum: "{n} lines fit, of {m} Chinese lines.", hk_first: "The first {n} are shown.",
+      hk_add: "Add to the folder ({n})", hk_words: "Table of new words", hk_file: "new_words", hk_out: "Not in the list",
+      hk_none: "No line fits. Allow more new words.", hk_plus: "{n} words outside the list",
       fv_title: "Favourites", fv_hint: "Only the starred lines play, one after another by time code. The video is not cut or changed.", fv_on: "Add to favourites [B]", fv_off: "Remove from favourites",
       fv_play: "▶ Favourites", fv_play_hint: "Play only the starred lines", fv_playall: "▶ Play all", fv_play1: "Play this line",
       fv_nocut: "▶ Play without cutting", fv_pad: "Before and after", fv_loop: "Repeat", fv_stop: "Stop",
@@ -164,6 +170,12 @@ SSP.i18n = (() => {
       close: "Close", cancel: "Cancel", ok: "OK", name: "Name", updated: "Updated"
     },
     zh: {
+      fv_all: "全部", fv_folder: "文件夹", fv_drop: "删除文件夹", fv_color: "颜色",
+      hk_title: "按 HSK 等级筛选", hk_hint: "等级按您的 HSK 词表估算，不含语法。未学过的词标黄，登记表 A 类专名不算生词。", hk_group: "班级", hk_new: "生词",
+      hk_n0: "无", hk_e1: "恰好 1 个", hk_n1: "最多 1 个", hk_n2: "最多 2 个",
+      hk_min: "最少词数", hk_show: "在列表显示等级", hk_sum: "符合 {n} 行，共 {m} 行中文。", hk_first: "显示前 {n} 行。",
+      hk_add: "加入文件夹 ({n})", hk_words: "生词表", hk_file: "shengci", hk_out: "表外",
+      hk_none: "没有符合的行，请放宽生词数。", hk_plus: "{n} 个表外词",
       fv_title: "收藏", fv_hint: "只按时间码依次播放已收藏的字幕，视频不会被剪切或改动。", fv_on: "收藏 [B]", fv_off: "取消收藏",
       fv_play: "▶ 收藏", fv_play_hint: "只播放收藏", fv_playall: "▶ 全部播放", fv_play1: "播放此行",
       fv_nocut: "▶ 不剪切直接播放", fv_pad: "前后留", fv_loop: "循环", fv_stop: "停止",
@@ -324,6 +336,12 @@ SSP.i18n = (() => {
       close: "关闭", cancel: "取消", ok: "确定", name: "名称", updated: "更新时间"
     },
     ru: {
+      fv_all: "Все", fv_folder: "Папка", fv_drop: "Удалить папку", fv_color: "Цвет",
+      hk_title: "Отбор по уровню HSK", hk_hint: "Уровень оценивается по вашему списку слов HSK, грамматика не учитывается. Неизученные слова жёлтые. Имена из группы A реестра новыми не считаются.", hk_group: "Группа", hk_new: "Новых слов",
+      hk_n0: "нет", hk_e1: "ровно 1", hk_n1: "до 1", hk_n2: "до 2",
+      hk_min: "Минимум слов", hk_show: "Показывать уровень в списке", hk_sum: "Подходит строк: {n} из {m}.", hk_first: "Показаны первые {n}.",
+      hk_add: "В папку ({n})", hk_words: "Таблица новых слов", hk_file: "novye_slova", hk_out: "Нет в списке",
+      hk_none: "Ничего не найдено. Разрешите больше новых слов.", hk_plus: "слов вне списка: {n}",
       fv_title: "Избранное", fv_hint: "Подряд по тайм-коду играют только отмеченные строки. Видео не режется и не меняется.", fv_on: "В избранное [B]", fv_off: "Убрать из избранного",
       fv_play: "▶ Избранное", fv_play_hint: "Проиграть только отмеченное", fv_playall: "▶ Проиграть всё", fv_play1: "Проиграть строку",
       fv_nocut: "▶ Смотреть без обрезки", fv_pad: "До и после", fv_loop: "Повтор", fv_stop: "Стоп",
@@ -484,6 +502,12 @@ SSP.i18n = (() => {
       close: "Закрыть", cancel: "Отмена", ok: "ОК", name: "Название", updated: "Обновлён"
     },
     uz: {
+      fv_all: "Hammasi", fv_folder: "Papka", fv_drop: "Papkani oʻchirish", fv_color: "Rang",
+      hk_title: "HSK boʻyicha saralash", hk_hint: "Daraja sizning HSK soʻz roʻyxatingiz boʻyicha taxminan hisoblanadi, grammatika hisobga olinmaydi. Guruh hali oʻrganmagan soʻzlar sariq. Realiyalar reestridagi A guruh nomlari yangi soʻz sanalmaydi.", hk_group: "Guruh", hk_new: "Yangi soʻz",
+      hk_n0: "yoʻq", hk_e1: "aynan 1 ta", hk_n1: "1 tagacha", hk_n2: "2 tagacha",
+      hk_min: "Kamida soʻz", hk_show: "Roʻyxatda daraja koʻrinsin", hk_sum: "Mos qatorlar: {n}, jami {m} xitoycha qatordan.", hk_first: "Birinchi {n} tasi koʻrsatildi.",
+      hk_add: "Papkaga qoʻshish ({n})", hk_words: "Yangi soʻzlar jadvali", hk_file: "yangi_sozlar", hk_out: "Roʻyxatda yoʻq",
+      hk_none: "Mos qator topilmadi. Yangi soʻzlar sonini oshirib koʻring.", hk_plus: "{n} ta roʻyxatda yoʻq soʻz",
       fv_title: "Sevimlilar", fv_hint: "Faqat yulduzchali qatorlar vaqt kodi boʻyicha ketma-ket ijro etiladi. Video kesilmaydi va oʻzgarmaydi.", fv_on: "Sevimlilarga qoʻshish [B]", fv_off: "Sevimlilardan olish",
       fv_play: "▶ Sevimlilar", fv_play_hint: "Faqat belgilangan qatorlarni ijro etish", fv_playall: "▶ Hammasini ijro etish", fv_play1: "Shu qatorni ijro etish",
       fv_nocut: "▶ Kesmasdan koʻrish", fv_pad: "Oldi va keyiga", fv_loop: "Takrorlash", fv_stop: "Toʻxtatish",
