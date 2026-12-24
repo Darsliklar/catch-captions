@@ -78,6 +78,9 @@ PeerJS (MIT), qrcode-generator (MIT).
   They can also be sent to the cutting list. Folders with their own colour keep them apart; a line may be in several.
 - **Scenes**: guessed from the long pauses, then named, joined or divided by hand. `PgUp` / `PgDn` move between them;
   a scene can be played alone, cut, ticked or listed in Word.
+- **Dissertation mode**: an analysis card for every use of a culture-bound unit (source, function, strategy, three
+  criteria; the grade follows from them), a second subtitle file matched by time, statistics, a map of scenes and all
+  tables in Word. The researcher judges; the app counts.
 - **Phone remote**: the previous and next line, the whole list with search, scenes, folders, word meanings on the big
   screen, speed, a light dot and the projector view, all from the teacher's phone. The code holds a key.
 - **Class**: students join with a separate code that cannot control the film. Live four-option quiz made from the lines

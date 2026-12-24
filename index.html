@@ -37,6 +37,7 @@
       <button id="btnHanzi" class="btn icon" data-i18n-title="hanzi" title="简体/繁体"><span class="mono" style="font-weight:600">简/繁</span></button>
       <button id="btnTools" class="btn outline" data-i18n-title="tools"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span data-i18n="tools">Tools</span></button>
       <button id="btnLesson" class="btn" data-i18n-title="lesson_hint" title="Lesson mode"><span data-i18n="lesson">Lesson</span></button>
+      <button id="btnThesis" class="btn icon" data-i18n-title="th_mode"><svg viewBox="0 0 24 24"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg></button>
       <button id="btnSync" class="btn icon" data-i18n-title="sync" title="Sync timing"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15,14"/></svg></button>
       <button id="btnAsr" class="btn" data-i18n-title="asr"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg><span data-i18n="asr">Auto subs</span></button>
       <button id="btnExport" class="btn primary" data-i18n-title="export"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span data-i18n="export">Export</span></button>
@@ -217,6 +218,15 @@
           <button id="btnMerge" class="btn outline" disabled data-i18n="merge">Merge with next</button>
           <button id="btnDup" class="btn outline" disabled data-i18n="duplicate">Duplicate</button>
         </div>
+      </div>
+      <div id="thesisPane" aria-label="Dissertation">
+        <div class="panel-title"><span data-i18n="th_mode"></span><span id="thCount" class="mono muted"></span><span class="flex"></span>
+          <span id="thTabs"><button class="btn" data-tab="card" data-i18n="th_card"></button><button class="btn" data-tab="res" data-i18n="cl_results"></button></span>
+          <button id="thClose" class="btn icon" data-i18n-title="close" aria-label="Close">✕</button></div>
+        <div id="thNav" class="row"><button id="thPrev" class="btn outline" data-i18n="ls_prev"></button><button id="thNext" class="btn primary" data-i18n="ls_next"></button>
+          <select id="thOnly" data-i18n-title="th_only"><option value="all" data-i18n="th_o_all"></option><option value="open" data-i18n="th_o_open"></option><option value="cards" data-i18n="th_o_cards"></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+        <div id="thBody"></div>
+        <datalist id="thFuncs"></datalist>
       </div>
       <div id="listPane">
         <div class="panel-title" style="padding:8px 12px 0"><span data-i18n="list">Subtitles</span><span id="listCount" class="mono muted"></span><span class="flex"></span><button id="btnFavPlay" class="btn primary hidden" data-i18n-title="fv_play_hint"></button><button id="btnFavs" class="btn outline hidden" data-i18n-title="fv_title"></button><button id="btnNotes" class="btn outline hidden"></button></div>
@@ -823,6 +833,8 @@
 <script src="js/components/screen.js"></script>
 <script src="js/utils/quizmake.js"></script>
 <script src="js/components/classroom.js"></script>
+<script src="js/utils/cards.js"></script>
+<script src="js/components/thesis.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/history.js"></script>
 <script src="js/nav.js"></script>

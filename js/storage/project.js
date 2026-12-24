@@ -11,7 +11,7 @@ SSP.project = (() => {
       id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       name: name || "Untitled project",
       createdAt: Date.now(), updatedAt: Date.now(),
-      subtitles: [], clips: [], examples: [], realia: [], favs: [], scenes: [], videoName: null
+      subtitles: [], clips: [], examples: [], realia: [], favs: [], scenes: [], thesis: null, videoName: null
     };
   }
 
@@ -25,6 +25,7 @@ SSP.project = (() => {
       realia: SSP.realia.all(),
       favs: SSP.favs.data(),
       scenes: SSP.scenes.all(),
+      thesis: SSP.thesis.all(),
       videoName: SSP.player.sourceName || cur.videoName
     };
   }
@@ -74,6 +75,7 @@ SSP.project = (() => {
     SSP.realia.load(p.realia);
     SSP.favs.load(p.favs);
     SSP.scenes.load(p.scenes);
+    SSP.thesis.load(p.thesis);
     SSP.bus.emit("history:change");
     SSP.db.kvGet("hist:" + p.id).then(h => {
       if (h && h.at === p.updatedAt && cur?.id === p.id && !SSP.model.history().done.length) SSP.model.loadHistory(h);
@@ -95,6 +97,7 @@ SSP.project = (() => {
     p.realia = proj.realia || [];
     p.favs = proj.favs || [];
     p.scenes = proj.scenes || [];
+    p.thesis = proj.thesis || null;
     p.videoName = proj.videoName || null;
     await SSP.db.saveProject(p);
     openProject(p);

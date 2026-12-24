@@ -159,5 +159,7 @@ SSP.examples = (() => {
       if (SSP.model.selected) addSelected();
     });
   }
-  return { init, open, build, picture, all: () => list.map(x => ({ ...x })), load(l) { list = (l || []).map(x => ({ ...x })); count(); }, get size() { return list.length; } };
+  /** Fill in strategy and analysis of the example at this cue, without touching what is already written. */
+  function note(s, o) { const x = list.find(q => near(q, s)); if (!x) return; for (const k of ["strategy", "analysis"]) if (!x[k] && o[k]) x[k] = o[k]; keep(); }
+  return { init, open, build, picture, addSelected, note, all: () => list.map(x => ({ ...x })), load(l) { list = (l || []).map(x => ({ ...x })); count(); }, get size() { return list.length; } };
 })();
