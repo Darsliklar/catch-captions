@@ -81,6 +81,14 @@ SSP.toast = (msg, type = "", ms = 2600) => {
   setTimeout(() => { t.style.opacity = "0"; t.style.transition = "opacity .25s"; setTimeout(() => t.remove(), 260); }, ms);
 };
 
+/** Toast with one button, e.g. "Deleted · Undo". */
+SSP.toastAction = (msg, label, fn, ms = 7000) => {
+  const n = SSP.dom.el("div", { class: "toast act", role: "status" }, [
+    SSP.dom.el("span", { text: msg }), SSP.dom.el("button", { class: "btn", text: label, onclick: () => { n.remove(); fn(); } })]);
+  document.getElementById("toasts").append(n);
+  setTimeout(() => n.remove(), ms);
+};
+
 /* ---------------- Downloads / file pickers ---------------- */
 SSP.download = (filename, content, mime = "text/plain;charset=utf-8") => {
   const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
@@ -116,7 +124,13 @@ SSP.loadLib = (() => {
 })();
 
 /* ---------------- Misc ---------------- */
-SSP.uid = (() => { let n = Date.now() % 1e7; return () => ++n; })();
+SSP.uid = (() => {
+  let n = Date.now() % 1e7;
+  const next = () => ++n;
+  /** Never hand out an id that a saved project already uses. */
+  next.reserve = max => { if (max > n) n = max; };
+  return next;
+})();
 SSP.debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 SSP.throttleRAF = fn => { let queued = false; return (...a) => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; fn(...a); }); }; };
 SSP.basename = name => (name || "").replace(/\.[^.]+$/, "");

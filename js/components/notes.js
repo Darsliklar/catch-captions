@@ -27,7 +27,7 @@ SSP.notes = (() => {
   function renderModal() {
     const list = noted();
     $("#notesList").replaceChildren(...list.map(s => el("div", {
-      class: "item", onclick: () => { close(); SSP.model.select(s.id, false); SSP.player.seek(s.start); }
+      class: "item", onclick: () => SSP.nav.jump(() => { close(); SSP.model.select(s.id, false); SSP.player.seek(s.start); })
     }, [
       el("span", { class: "meta", text: `#${SSP.model.index(s.id) + 1}\n${SSP.time.fmt(s.start).slice(0, 8)}` }),
       el("span", { class: "grow note-body" }, [el("div", { class: "muted", text: s.text }), el("div", { text: s.note })]),

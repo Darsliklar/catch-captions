@@ -54,6 +54,13 @@ in one go. Burned-in text looks exactly like the live overlay.
 - **Phone remote** (`remote.html`): WebRTC between the phone and the page; the public
   PeerJS server is used only to introduce them, so both need internet.
 
+- **History**: undo / redo buttons and a list of actions (Tools → History); it is
+  saved with the project, so undo works after the browser was closed. Changes are
+  stored within seconds.
+- **Back / Forward** of the browser close and reopen windows and return from a found
+  line to the results; on the main screen the first Back only warns.
+- **Continue**: the app reopens at the last line and offers the last video.
+
 The interface grows with the window, has a size setting, and turns into a tabbed
 layout on phones.
 

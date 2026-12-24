@@ -52,7 +52,7 @@ SSP.search = (() => {
     for (const r of res.slice(0, 500)) {         // cap DOM; counts stay exact
       frag.append(el("div", {
         class: "item",
-        onclick: () => { SSP.model.select(r.s.id, false); SSP.player.seek(r.s.start); }
+        onclick: () => SSP.nav.jump(() => { close(); SSP.model.select(r.s.id, false); SSP.player.seek(r.s.start); })
       }, [
         el("span", { class: "meta", text: "#" + (r.i + 1) }),
         el("span", { class: "meta", text: SSP.time.fmt(r.s.start).slice(0, 8) }),
@@ -112,7 +112,7 @@ SSP.search = (() => {
       const s = SSP.model.get(iss.id); if (!s) continue;
       frag.append(el("div", {
         class: "item",
-        onclick: () => { SSP.model.select(iss.id, false); SSP.player.seek(s.start); }
+        onclick: () => SSP.nav.jump(() => { closeQC(); SSP.model.select(iss.id, false); SSP.player.seek(s.start); })
       }, [
         el("span", { class: `chip ${iss.sev}`, text: iss.sev }),
         el("span", { class: "meta", text: "#" + (SSP.model.index(iss.id) + 1) }),

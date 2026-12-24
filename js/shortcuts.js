@@ -17,8 +17,8 @@ SSP.shortcuts = (() => {
     /* --- with modifier --- */
     if (mod) {
       switch (e.key.toLowerCase()) {
-        case "z": e.preventDefault(); e.shiftKey ? M.redo() : M.undo(); return;
-        case "y": e.preventDefault(); M.redo(); return;
+        case "z": e.preventDefault(); e.shiftKey ? SSP.history.redo() : SSP.history.undo(); return;
+        case "y": e.preventDefault(); SSP.history.redo(); return;
         case "c": e.preventDefault(); M.copy(); return;
         case "v": e.preventDefault(); M.paste(P.time); SSP.toast(SSP.i18n.t("pasted")); return;
         case "d": e.preventDefault(); if (M.selected) M.duplicate(M.selectedId); return;

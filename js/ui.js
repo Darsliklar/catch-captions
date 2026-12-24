@@ -54,6 +54,7 @@ SSP.ui = (() => {
     diff: '<path d="M4 6h7M4 12h7M4 18h7M15 6h5M15 12h5M15 18h5"/>', table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
     note: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>', lesson: '<path d="M3 6l9-3 9 3-9 3z"/><path d="M7 8v6c0 2 10 2 10 0V8"/>',
     book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    clock: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4M12 8v4l3 2"/>',
     folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
   };
   const press = id => () => $(id).click();
@@ -64,7 +65,7 @@ SSP.ui = (() => {
       ["notes_title", ICON.note, () => SSP.notes.open(), () => SSP.notes.noted().length]]],
     ["tm_class", [["lesson_hint", ICON.lesson, () => document.body.classList.contains("phone") ? tab("lesson") : SSP.lesson.toggle(true)], ["vc_title", ICON.book, () => SSP.vocab.open(), () => SSP.vocab.size], ["rm_title", ICON.phone, () => SSP.remote.open()]]],
     ["tm_subs", [["search", "#btnSearch"], ["qc", "#btnQC"], ["hanzi", "#btnHanzi"], ["sync", "#btnSync"], ["asr", "#btnAsr"], ["cut", "#btnCut"]]],
-    ["tm_project", [["projects", "#btnProjects"], ["open_video", "#btnOpenVideo"], ["open_subs", "#btnOpenSubs"], ["new_subs", "#btnNewSubs"], ["save", "#btnSave"], ["export", "#btnExport"], ["theme", "#btnTheme"], ["settings", "#btnSettings"]]]
+    ["tm_project", [["hs_title", ICON.clock, () => SSP.history.open(), () => SSP.model.history().done.length], ["projects", "#btnProjects"], ["open_video", "#btnOpenVideo"], ["open_subs", "#btnOpenSubs"], ["new_subs", "#btnNewSubs"], ["save", "#btnSave"], ["export", "#btnExport"], ["theme", "#btnTheme"], ["settings", "#btnSettings"]]]
   ];
   function openTools() {
     $("#toolsBody").replaceChildren(...MENU.map(([title, items]) => el("section", {}, [

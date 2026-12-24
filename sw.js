@@ -1,6 +1,6 @@
 /* Subtitle Studio Pro — service worker (PWA offline cache).
    Registered only over http(s); file:// already works offline by nature. */
-const CACHE = "ssp-v6";
+const CACHE = "ssp-v7";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest", "./assets/icon.svg",
   "./styles/main.css",
@@ -14,7 +14,7 @@ const ASSETS = [
   "./js/utils/cuetext.js", "./js/components/cutter.js", "./js/components/picks.js", "./js/components/notes.js",
   "./js/components/lesson.js", "./js/components/word-table.js",
   "./js/utils/worddoc.js", "./js/components/details.js", "./js/components/examples.js", "./js/components/concord.js",
-  "./js/components/changes.js", "./js/components/vocab.js", "./js/components/shadow.js", "./js/components/remote.js", "./js/ui.js",
+  "./js/components/changes.js", "./js/components/vocab.js", "./js/components/shadow.js", "./js/components/remote.js", "./js/ui.js", "./js/history.js", "./js/nav.js",
   "./remote.html", "./js/vendor/peerjs.min.js", "./js/vendor/qrcode.min.js", "./js/dict/hsk-uz.json",
   "./js/vendor/mediabunny.min.js", "./js/vendor/pinyin-pro.min.js", "./js/vendor/docx.min.js",
   "./js/components/auto-sync.js", "./js/components/url-fix.js",

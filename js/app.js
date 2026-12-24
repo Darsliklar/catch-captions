@@ -64,6 +64,10 @@
     window.addEventListener("drop", e => {
       e.preventDefault(); depth = 0; hint.classList.remove("over");
       const files = [...(e.dataTransfer?.files || [])];
+      // remember dropped videos so they can be reopened with one click
+      for (const it of e.dataTransfer?.items || []) it.getAsFileSystemHandle?.().then(h => {
+        if (h?.kind === "file" && VIDEO_EXT.includes(SSP.extname(h.name))) SSP.db.addRecent({ key: "v:" + h.name, kind: "video", name: h.name, handle: h });
+      }).catch(() => {});
       // load video first, then subtitles — dropping both together Just Works
       files.sort((a, b) => (SUB_EXT.includes(SSP.extname(a.name)) ? 1 : 0) - (SUB_EXT.includes(SSP.extname(b.name)) ? 1 : 0));
       files.forEach(openAnyFile);
@@ -191,7 +195,7 @@
     SSP.notes.init();
     SSP.lesson.init();
     SSP.wordTable.init();
-    ["details", "examples", "concord", "changes", "vocab", "shadow", "remote", "ui"].forEach(k => SSP[k].init());
+    ["details", "examples", "concord", "changes", "vocab", "shadow", "remote", "ui", "history", "nav"].forEach(k => SSP[k].init());
     SSP.asr.init();
     SSP.shortcuts.init();
     SSP.project.init();
@@ -213,5 +217,6 @@
 
     await SSP.project.boot();
     renderRecents();
+    SSP.nav.resume();
   });
 })();

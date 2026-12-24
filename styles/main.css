@@ -624,3 +624,20 @@ body { --row-h: 3.5; }
 .phone #topbar #projectName { min-width: 3rem; }
 .phone #tlToolbar { flex-wrap: wrap; gap: .25rem; }
 #capMsg { min-width: 12rem; }
+
+/* ---------- History ---------- */
+.toast.act { display: flex; align-items: center; gap: .75rem; padding: .375rem .5rem .375rem .875rem; }
+.toast.act .btn { color: var(--accent); font-weight: 600; }
+#hsList .item { gap: .75rem; }
+#hsList .item .grow { white-space: normal; }
+#hsList .item .what { color: var(--tx-3); font-size: .75rem; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+#hsList .item.undone { opacity: .5; }
+#hsList .item.now { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+#btnResume { margin-top: .75rem; border-color: var(--accent); color: var(--accent); white-space: normal; }
+.phone #logo { display: none; }
+.phone #topbar { padding-left: .75rem; }
+.phone #topbar #btnSave { display: none; }                 /* saved automatically; also in Tools */
+.phone #topbar .btn.icon, .phone #topbar .tb-group .btn { min-width: 2.25rem; padding: .375rem .5rem; }
+.phone #transport { gap: .125rem; }
+.phone #speedSel { width: 4.25rem; padding: .25rem; }
+.phone #transport .btn.icon { min-width: 2.25rem; }

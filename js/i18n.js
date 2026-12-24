@@ -4,6 +4,12 @@
 SSP.i18n = (() => {
   const dicts = {
     en: {
+      undo: "Undo", redo: "Redo", hs_title: "History", hs_hint: "Click a line to return to that state. Later steps stay available until you make a new change.",
+      hs_start: "Starting point", hs_now: "now", hs_text: "Text changed", hs_time: "Timing changed",
+      hs_note: "Note", hs_speaker: "Speaker", hs_variants: "Variant", hs_add: "Line added",
+      hs_remove: "Line deleted", hs_import: "Subtitle file opened", hs_split: "Lines split or merged", hs_base: "New baseline",
+      hs_lines: "{n} lines", hs_nothing: "Nothing to undo", hs_deleted: "Deleted", nav_exit: "Press Back again to leave. Your work is saved.",
+      nav_resume: "▶ Continue: {f}, {t}",
       tools: "Tools", tm_paper: "Research", tm_class: "Classroom", tm_subs: "Subtitles",
       tm_project: "Project", tab_list: "List", tab_edit: "Edit", tab_time: "Time",
       up_ready: "A new version is ready", up_reload: "Update", ui_size: "Interface size", ui_s: "Small",
@@ -133,6 +139,12 @@ SSP.i18n = (() => {
       close: "Close", cancel: "Cancel", ok: "OK", name: "Name", updated: "Updated"
     },
     zh: {
+      undo: "撤销", redo: "重做", hs_title: "操作记录", hs_hint: "点击一行即可回到当时的状态。在做出新的修改之前，之后的步骤仍可恢复。",
+      hs_start: "初始状态", hs_now: "当前", hs_text: "修改文本", hs_time: "修改时间",
+      hs_note: "备注", hs_speaker: "角色", hs_variants: "翻译方案", hs_add: "添加字幕",
+      hs_remove: "删除字幕", hs_import: "打开字幕文件", hs_split: "拆分或合并", hs_base: "新基准",
+      hs_lines: "{n} 行", hs_nothing: "没有可撤销的操作", hs_deleted: "已删除", nav_exit: "再按一次“返回”退出。内容已保存。",
+      nav_resume: "▶ 继续：{f}，{t}",
       tools: "工具", tm_paper: "研究", tm_class: "课堂", tm_subs: "字幕",
       tm_project: "项目", tab_list: "列表", tab_edit: "编辑", tab_time: "时间",
       up_ready: "新版本已就绪", up_reload: "更新", ui_size: "界面大小", ui_s: "小",
@@ -262,6 +274,12 @@ SSP.i18n = (() => {
       close: "关闭", cancel: "取消", ok: "确定", name: "名称", updated: "更新时间"
     },
     ru: {
+      undo: "Отменить", redo: "Вернуть", hs_title: "История действий", hs_hint: "Нажмите на строку, чтобы вернуться к тому состоянию. Последующие шаги сохраняются, пока вы не внесёте новое изменение.",
+      hs_start: "Начальное состояние", hs_now: "сейчас", hs_text: "Изменён текст", hs_time: "Изменено время",
+      hs_note: "Примечание", hs_speaker: "Персонаж", hs_variants: "Вариант перевода", hs_add: "Строка добавлена",
+      hs_remove: "Строка удалена", hs_import: "Открыт файл субтитров", hs_split: "Строки разделены или объединены", hs_base: "Новое исходное состояние",
+      hs_lines: "строк: {n}", hs_nothing: "Нечего отменять", hs_deleted: "Удалено", nav_exit: "Нажмите «Назад» ещё раз, чтобы выйти. Работа сохранена.",
+      nav_resume: "▶ Продолжить: {f}, {t}",
       tools: "Инструменты", tm_paper: "Исследование", tm_class: "Урок", tm_subs: "Субтитры",
       tm_project: "Проект", tab_list: "Список", tab_edit: "Правка", tab_time: "Время",
       up_ready: "Готова новая версия", up_reload: "Обновить", ui_size: "Размер интерфейса", ui_s: "Мелкий",
@@ -391,6 +409,12 @@ SSP.i18n = (() => {
       close: "Закрыть", cancel: "Отмена", ok: "ОК", name: "Название", updated: "Обновлён"
     },
     uz: {
+      undo: "Ortga", redo: "Oldinga", hs_title: "Amallar tarixi", hs_hint: "Qatorni bossangiz, loyiha oʻsha paytdagi holatiga qaytadi. Keyingi amallar ham yoʻqolmaydi, yangi oʻzgarish kiritmaguningizcha.",
+      hs_start: "Boshlangʻich holat", hs_now: "hozir", hs_text: "Matn oʻzgardi", hs_time: "Vaqt oʻzgardi",
+      hs_note: "Izoh", hs_speaker: "Qahramon nomi", hs_variants: "Tarjima varianti", hs_add: "Qator qoʻshildi",
+      hs_remove: "Qator oʻchirildi", hs_import: "Subtitr fayli ochildi", hs_split: "Qator boʻlindi yoki birlashtirildi", hs_base: "Asos yangilandi",
+      hs_lines: "{n} ta qator", hs_nothing: "Qaytariladigan amal yoʻq", hs_deleted: "Oʻchirildi", nav_exit: "Chiqish uchun yana bir marta «Orqaga» bosing. Ishingiz saqlangan.",
+      nav_resume: "▶ Davom ettirish: {f}, {t}",
       tools: "Asboblar", tm_paper: "Tahlil va dissertatsiya", tm_class: "Dars", tm_subs: "Subtitr",
       tm_project: "Loyiha", tab_list: "Roʻyxat", tab_edit: "Tahrir", tab_time: "Vaqt",
       up_ready: "Ilovaning yangi nusxasi tayyor", up_reload: "Yangilash", ui_size: "Interfeys oʻlchami", ui_s: "Kichik",

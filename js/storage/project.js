@@ -28,19 +28,24 @@ SSP.project = (() => {
 
   async function saveNow(toastIt = true) {
     if (!cur) return;
-    cur = snapshot();
-    await SSP.db.saveProject(cur);
-    await SSP.db.kvSet("lastProjectId", cur.id);
-    SSP.model.markClean();
+    await store();
     if (toastIt) SSP.toast(SSP.i18n.t("saved"), "ok", 1200);
   }
 
-  const autosave = async () => {
-    if (!cur || !SSP.model.isDirty()) return;
+  /** Project and its undo history, stamped alike so they can never be mismatched. */
+  async function store() {
     cur = snapshot();
-    await SSP.db.saveProject(cur);
-    await SSP.db.kvSet("lastProjectId", cur.id);
+    const h = SSP.model.history();
+    const history = { at: cur.updatedAt, done: h.done, undone: h.undone };
     SSP.model.markClean();
+    const id = cur.id;
+    await Promise.all([SSP.db.saveProject(cur), SSP.db.kvSet("hist:" + id, history), SSP.db.kvSet("lastProjectId", id), SSP.db.kvDel("dirtyFlag")]);
+  }
+
+  const autosave = async quiet => {
+    if (!cur || !SSP.model.isDirty()) return;
+    await store();
+    if (quiet) return;
     SSP.bus.emit("status", SSP.i18n.t("autosaved") + " · " + new Date().toLocaleTimeString());
     setTimeout(() => SSP.bus.emit("status", ""), 2500);
   };
@@ -48,7 +53,7 @@ SSP.project = (() => {
   function scheduleAutosave() {
     clearInterval(autosaveTimer);
     const sec = SSP.settings.get().autosaveSec || 30;
-    autosaveTimer = setInterval(autosave, sec * 1000);
+    autosaveTimer = setInterval(() => autosave(), sec * 1000);
   }
 
   function openProject(p) {
@@ -58,6 +63,11 @@ SSP.project = (() => {
     SSP.picks.clear();
     SSP.cutter.loadClips(p.clips);
     SSP.examples.load(p.examples);
+    SSP.bus.emit("history:change");
+    SSP.db.kvGet("hist:" + p.id).then(h => {
+      if (h && h.at === p.updatedAt && cur?.id === p.id && !SSP.model.history().done.length) SSP.model.loadHistory(h);
+    }).catch(() => {});
+    SSP.bus.emit("project:open", p);
     SSP.db.kvSet("lastProjectId", p.id);
   }
 
@@ -88,7 +98,7 @@ SSP.project = (() => {
         el("span", { class: "meta", text: `${(p.subtitles || []).length} · ${new Date(p.updatedAt).toLocaleString()}` }),
         el("button", {
           class: "btn outline", text: t("open_project"),
-          onclick: async () => { await saveNow(false); openProject(p); closeModal(); }
+          onclick: async () => { await saveNow(false); openProject(await SSP.db.getProject(p.id) || p); closeModal(); }
         }),
         el("button", {
           class: "btn danger icon", "aria-label": t("delete_project"), html: "✕",
@@ -96,6 +106,7 @@ SSP.project = (() => {
             e.stopPropagation();
             if (!confirm(t("confirm_delete_project"))) return;
             await SSP.db.deleteProject(p.id);
+            SSP.db.kvDel("hist:" + p.id);
             if (cur && cur.id === p.id) newProject();
             renderModal();
           }
@@ -135,8 +146,10 @@ SSP.project = (() => {
 
     // Crash-recovery flag: set while dirty, cleared on save + on clean unload
     SSP.bus.on("model:change", SSP.debounce(() => SSP.db.kvSet("dirtyFlag", 1), 500));
-    window.addEventListener("beforeunload", () => { autosave(); SSP.db.kvDel("dirtyFlag"); });
-    document.addEventListener("visibilitychange", () => { if (document.hidden) autosave(); });
+    // every change reaches the disk within seconds; closing the tab loses nothing
+    SSP.bus.on("model:change", SSP.debounce(() => autosave(true), 2000));
+    window.addEventListener("pagehide", () => autosave(true));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) autosave(true); });
 
     SSP.bus.on("settings:change", scheduleAutosave);
     scheduleAutosave();

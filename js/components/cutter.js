@@ -184,7 +184,7 @@ SSP.cutter = (() => {
       SSP.dom.el("button", { class: "btn mono", title: t("cut_preview"), text: `${SSP.time.fmt(c.start)} → ${SSP.time.fmt(c.end)}`,
         onclick: () => { start = c.start; end = c.end; render(); if (SSP.player.duration) preview(); } }),
       SSP.dom.el("span", { class: "mono muted", text: (c.end - c.start).toFixed(1) + " s" }),
-      SSP.dom.el("button", { class: "btn icon", "aria-label": t("delete_sub"), text: "✕", onclick: () => { clips.splice(i, 1); keep(); renderClips(); } })
+      SSP.dom.el("button", { class: "btn icon", "aria-label": t("delete_sub"), text: "✕", onclick: () => { clips.splice(i, 1); keep(); renderClips(); SSP.toastAction(t("hs_deleted"), t("undo"), () => { clips.push(c); clips.sort((x, y) => x.start - y.start); keep(); renderClips(); }); } })
     ])));
   }
   const keep = () => SSP.project.saveNow(false);
@@ -284,6 +284,8 @@ SSP.cutter = (() => {
     /** Open the cutter with this range marked. */
     setRange(a, b) { start = clampT(a); end = clampT(b); $("#cutBar").classList.remove("hidden"); render(); },
     close() { if (isOpen()) toggle(); },
+    open() { if (!isOpen()) toggle(); },
+    get isOpen() { return isOpen(); },
     get clips() { return clips.map(c => ({ ...c })); },
     loadClips(list) { clips = (list || []).map(c => ({ name: c.name || "", start: +c.start, end: +c.end })); renderClips(); },
     /** Marked range for the timeline, or null while the cutter is closed. */

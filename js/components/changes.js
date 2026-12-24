@@ -49,7 +49,7 @@ SSP.changes = (() => {
     $("#chWhat").textContent = (other ? t("ch_file").replace("{f}", other.name) : t("ch_since")) + " · " + t("ch_n").replace("{n}", list.length);
     $("#chList").replaceChildren(...list.slice(0, 500).map(r => {
       const d = diff(r.old, r.now);
-      return el("div", { class: "item", onclick: () => { if (r.id == null) return; close(); SSP.model.select(r.id, false); SSP.player.seek(r.start + 0.01); } }, [
+      return el("div", { class: "item", onclick: () => { if (r.id == null) return; SSP.nav.jump(() => { close(); SSP.model.select(r.id, false); SSP.player.seek(r.start + 0.01); }); } }, [
         el("span", { class: "meta", text: SSP.time.fmt(r.start).slice(0, 8) }), el("div", { class: "grow diff" }, [side(d, "-"), side(d, "+")])]);
     }));
     if (!list.length) $("#chList").append(el("p", { class: "hint", style: "padding:10px", text: t("ch_none") }));

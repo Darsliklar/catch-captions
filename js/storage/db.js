@@ -51,7 +51,11 @@ SSP.db = (() => {
     /* ---- Recents (videos & subtitle files) ---- */
     addRecent(entry) {                       // {key, kind:'video'|'subtitle'|'url', name, handle?, url?, at}
       entry.at = Date.now();
-      return tx("recents", "readwrite", s => s.put(entry));
+      // a later entry without the file handle must not wipe the one we can reopen
+      return tx("recents", "readwrite", s => {
+        const old = s.get(entry.key);
+        old.onsuccess = () => s.put({ ...(old.result?.handle && { handle: old.result.handle }), ...entry });
+      });
     },
     listRecents: () => tx("recents", "readonly", reqAll)
       .then(list => (list || []).sort((a, b) => b.at - a.at).slice(0, 20)),

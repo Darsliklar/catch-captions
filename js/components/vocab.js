@@ -85,12 +85,13 @@ SSP.vocab = (() => {
       return el("div", { class: "vc" }, [
         el("button", { class: "btn vc-w", title: t("vc_listen"), text: x.w, onclick: () => speak(x.w) }),
         el("div", { class: "grow" }, [el("div", { class: "vc-p", text: x.py + (x.hsk ? `  · HSK ${x.hsk}` : "") }), m, el("div", { class: "muted vc-ex", text: [x.zh, x.tr].filter(Boolean).join(" — ") })]),
-        el("button", { class: "btn icon", "aria-label": t("delete_sub"), text: "✕", onclick: () => { list.splice(i, 1); write(); render(); } })
+        el("button", { class: "btn icon", "aria-label": t("delete_sub"), text: "✕", onclick: () => { list.splice(i, 1); write(); render(); back([x]); } })
       ]);
     }));
     if (!list.length) $("#vcList").append(el("p", { class: "hint", text: t("vc_empty") }));
     $("#btnVcWord").disabled = $("#btnVcCopy").disabled = $("#btnVcClear").disabled = !list.length;
   }
+  const back = words => SSP.toastAction(t("hs_deleted"), t("undo"), () => { list.push(...words.filter(w => !list.some(x => x.w === w.w))); write(); render(); });
   const open = () => { $("#vcModal").classList.remove("hidden"); render(); };
   const close = () => $("#vcModal").classList.add("hidden");
   async function word() {
@@ -111,7 +112,7 @@ SSP.vocab = (() => {
     $("#btnVcCopy").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(list.map(x => [x.w, x.py, x.mean].join("\t")).join("\n")); SSP.toast(t("copied"), "ok"); } catch (e) { SSP.toast(e.message, "err"); }
     });
-    $("#btnVcClear").addEventListener("click", () => { if (confirm(t("vc_clear_ask"))) { list = []; write(); render(); } });
+    $("#btnVcClear").addEventListener("click", () => { const old = list; list = []; write(); render(); back(old); });
     SSP.bus.on("player:playstate", p => { if (p) hide(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
   }

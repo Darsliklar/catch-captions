@@ -65,7 +65,7 @@ SSP.concord = (() => {
     const rest = rows.filter(s => !chips.some(c => has(s, c.k, zhQuery))).length;
     $("#ccChips").replaceChildren(...chips.map(c => chip(c.k, c.word, c.c)), ...(chips.length && rest ? [chip("*rest", t("cc_rest"), rest)] : []));
     $("#ccHint").classList.toggle("hidden", !chips.length);
-    $("#ccList").replaceChildren(...list.slice(0, 400).map(s => el("div", { class: "item", onclick: () => { close(); SSP.model.select(s.id, false); SSP.player.seek(s.start + 0.01); } }, [
+    $("#ccList").replaceChildren(...list.slice(0, 400).map(s => el("div", { class: "item", onclick: () => SSP.nav.jump(() => { close(); SSP.model.select(s.id, false); SSP.player.seek(s.start + 0.01); }) }, [
       el("span", { class: "meta", text: `#${SSP.model.index(s.id) + 1}\n${SSP.time.fmt(s.start).slice(0, 8)}` }),
       el("div", { class: "grow pair" }, [mark(SSP.cueText.part(s.text, "zh"), q), mark(SSP.cueText.part(s.text, "tr"), q)])
     ])));

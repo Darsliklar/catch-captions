@@ -81,7 +81,7 @@ SSP.examples = (() => {
           el("div", { class: "ex-head" }, [
             el("button", { class: "btn mono", text: `${i + 1} · ${SSP.time.fmt(x.start).slice(0, 8)}`, onclick: () => go(x) }),
             el("span", { class: "grow" }),
-            el("button", { class: "btn icon", "aria-label": t("delete_sub"), text: "✕", onclick: () => { list.splice(i, 1); keep(); render(); } })
+            el("button", { class: "btn icon", "aria-label": t("delete_sub"), text: "✕", onclick: () => { list.splice(i, 1); keep(); render(); SSP.toastAction(t("hs_deleted"), t("undo"), () => { list.push(x); list.sort((a, b) => a.start - b.start); keep(); render(); }); } })
           ]),
           el("div", { class: "zh", text: x.zh }), el("div", { class: "tr", text: x.tr }), strat, an
         ])
@@ -91,11 +91,11 @@ SSP.examples = (() => {
     $("#btnExWord").disabled = !list.length;
     renderStats();
   }
-  function go(x) {
+  const go = x => SSP.nav.jump(() => {
     close();
     const s = SSP.model.all().find(c => near(x, c)); if (s) SSP.model.select(s.id, false);
     SSP.player.seek(x.start + 0.01);
-  }
+  });
   const open = () => { refreshAll(); $("#exModal").classList.remove("hidden"); render(); };
   const close = () => $("#exModal").classList.add("hidden");
 

@@ -46,35 +46,62 @@ SSP.model = (() => {
     }
   }
 
+  /* One undo step: { ops: [{do, undo}], t }. Quick successive edits of the same
+     field of the same cue (typing, dragging an edge) join the step before. */
+  const JOIN_MS = 1500, MAX_STEPS = 300, MAX_OPS = 30000;
+
   function record(doOp, undoOp) {
     apply(doOp);
     const pair = { do: doOp, undo: undoOp };
-    if (batchOps) batchOps.push(pair);
-    else { undoStack.push([pair]); redoStack.length = 0; }
+    if (batchOps) { batchOps.push(pair); return; }
+    const last = undoStack[undoStack.length - 1], p = last?.ops.length === 1 && last.ops[0];
+    if (p && !redoStack.length && doOp.type === "patch" && p.do.type === "patch" && p.do.id === doOp.id && Date.now() - last.t < JOIN_MS
+        && Object.keys(doOp.fields).every(k => k in p.do.fields)) {
+      p.do = { ...p.do, fields: { ...p.do.fields, ...doOp.fields } };
+      last.t = Date.now();
+      return;
+    }
+    push([pair]);
+  }
+  function push(ops) {
+    undoStack.push({ ops, t: Date.now() });
+    redoStack.length = 0;
+    let n = 0, i = undoStack.length;
+    while (i > 0 && undoStack.length - i < MAX_STEPS && (n += undoStack[i - 1].ops.length) <= MAX_OPS) i--;
+    if (i > 0 && i < undoStack.length) undoStack.splice(0, i);
   }
 
   function beginBatch() { if (!batchOps) batchOps = []; }
   function endBatch() {
-    if (batchOps && batchOps.length) { undoStack.push(batchOps); redoStack.length = 0; }
+    if (batchOps && batchOps.length) push(batchOps);
     batchOps = null;
   }
 
-  function undo() {
-    const step = undoStack.pop();
-    if (!step) return false;
-    for (let i = step.length - 1; i >= 0; i--) apply(step[i].undo);
+  function stepBack() {
+    const step = undoStack.pop(); if (!step) return null;
+    for (let i = step.ops.length - 1; i >= 0; i--) apply(step.ops[i].undo);
     redoStack.push(step);
-    if (selectedId !== null && byId(selectedId) < 0) select(null, false);
-    emitChange();
-    return true;
+    return step;
   }
-  function redo() {
-    const step = redoStack.pop();
-    if (!step) return false;
-    for (const p of step) apply(p.do);
+  function stepForward() {
+    const step = redoStack.pop(); if (!step) return null;
+    for (const p of step.ops) apply(p.do);
+    undoStack.push(step);
+    return step;
+  }
+  function settle(step) {
     if (selectedId !== null && byId(selectedId) < 0) select(null, false);
-    emitChange();
-    return true;
+    if (step) emitChange();
+    return step;
+  }
+  const undo = () => settle(stepBack());
+  const redo = () => settle(stepForward());
+  /** Go to the state after `n` steps (0 = as opened). */
+  function travel(n) {
+    let step = null;
+    while (undoStack.length > n && (step = stepBack()));
+    while (undoStack.length < n && redoStack.length) step = stepForward();
+    return settle(step);
   }
 
   /* ---------------- CRUD ---------------- */
@@ -236,7 +263,10 @@ SSP.model = (() => {
 
   return {
     add, update, remove, removeMany, duplicate, split, mergeWithNext, batch,
-    copy, paste, undo, redo,
+    copy, paste, undo, redo, travel,
+    history: () => ({ done: undoStack, undone: redoStack }),
+    /** Saved next to the project, so undo survives closing the browser. */
+    loadHistory(h) { undoStack = h.done || []; redoStack = h.undone || []; SSP.bus.emit("history:change"); },
     canUndo: () => undoStack.length > 0, canRedo: () => redoStack.length > 0,
     select, get, index, all, count, atTime, inRange, replaceAll,
     cps, qc,
@@ -245,7 +275,10 @@ SSP.model = (() => {
     isDirty: () => dirty, markClean: () => { dirty = false; },
     /** Load raw array without polluting undo history (project open) */
     load(arr) {
-      subs = arr.map(s => ({ id: SSP.uid(), start: +s.start, end: +s.end, text: String(s.text ?? ""), ...meta(s) }))
+      const ids = new Set();
+      SSP.uid.reserve(arr.reduce((m, s) => Math.max(m, +s.id || 0), 0));
+      const idOf = s => { const id = Number.isInteger(s.id) && !ids.has(s.id) ? s.id : SSP.uid(); ids.add(id); return id; };
+      subs = arr.map(s => ({ id: idOf(s), start: +s.start, end: +s.end, text: String(s.text ?? ""), ...meta(s) }))
                 .sort(cmp);
       undoStack = []; redoStack = []; selectedId = null; dirty = false;
       SSP.bus.emit("model:change"); SSP.bus.emit("model:select", null, false);
@@ -254,7 +287,11 @@ SSP.model = (() => {
     /** Cues whose text differs from the baseline. */
     changed: () => subs.filter(s => s.orig !== undefined && s.orig !== s.text),
     /** Take the current text as the new baseline. */
-    resetBaseline() { subs.forEach(s => { delete s.orig; }); undoStack = []; redoStack = []; emitChange(); },
+    resetBaseline() {
+      beginBatch();
+      for (const s of subs) if (s.orig !== undefined) record({ type: "patch", id: s.id, fields: { orig: undefined } }, { type: "patch", id: s.id, fields: { orig: s.orig } });
+      endBatch(); emitChange();
+    },
     speakers: () => [...new Set(subs.map(s => s.speaker).filter(Boolean))].sort()
   };
 })();
