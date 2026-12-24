@@ -67,6 +67,17 @@ layout on phones.
 Bundled libraries (`js/vendor/`): Mediabunny (MPL-2.0), pinyin-pro (MIT), docx (MIT),
 PeerJS (MIT), qrcode-generator (MIT).
 
+## Register, defence slides, speakers, Uzbek voice
+
+- **Register of realia**: enter a unit once (or open a CSV: unit; pinyin; meaning; group A-F; function). Every line
+  with it is found in either script, counted per group and exported to Word.
+- **Sen / siz**: lists stretches of dialogue where both forms occur. It only points; the translator decides.
+- **PowerPoint** (example bank): one slide per example, optionally with the video clip, plus a chart of strategies.
+- **Character speech**: lines, time, pace, sen/siz and typical words per speaker. Keys `1`-`9` name the speaker.
+- **Uzbek voice**: one recording per line from an audio file, the microphone, or ElevenLabs with your own API key
+  (kept in your browser, sent to api.elevenlabs.io only). One long file is cut at its longest pauses. The cutter can
+  mix the voice into a clip. Recordings are stored in this browser and are not part of the project backup.
+
 ## Features
 
 - **Video**: MP4, WebM, MOV, MKV, AVI, OGV and anything your browser decodes.

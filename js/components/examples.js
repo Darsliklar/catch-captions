@@ -88,7 +88,7 @@ SSP.examples = (() => {
       ]);
     }));
     if (!list.length) box.append(el("p", { class: "hint", text: t("ex_empty") }));
-    $("#btnExWord").disabled = !list.length;
+    $("#btnExWord").disabled = $("#btnExSlides").disabled = !list.length;
     renderStats();
   }
   const go = x => SSP.nav.jump(() => {
@@ -138,7 +138,18 @@ SSP.examples = (() => {
     b.disabled = false;
   }
 
+  async function slides() {
+    const b = $("#btnExSlides"); b.disabled = true;
+    try {
+      refreshAll();
+      const blob = await SSP.slides.build(list, stats(), { subs: $("#exSubs").checked, video: $("#exVideo").checked, onStep: (i, n) => { b.textContent = `${i} / ${n}`; } });
+      SSP.download(SSP.wordDoc.fileName(t("sl_file")).replace(/docx$/, "pptx"), blob); SSP.toast(t("exported") + ": PowerPoint", "ok");
+    } catch (e) { console.error(e); SSP.toast("PowerPoint: " + e.message, "err", 6000); }
+    b.textContent = t("sl_save"); b.disabled = false;
+  }
+
   function init() {
+    $("#btnExSlides").addEventListener("click", slides);
     $("#btnExample").addEventListener("click", addSelected);
     $("#exClose").addEventListener("click", close);
     $("#exModal").addEventListener("click", e => { if (e.target.id === "exModal") close(); });
@@ -148,5 +159,5 @@ SSP.examples = (() => {
       if (SSP.model.selected) addSelected();
     });
   }
-  return { init, open, build, all: () => list.map(x => ({ ...x })), load(l) { list = (l || []).map(x => ({ ...x })); count(); }, get size() { return list.length; } };
+  return { init, open, build, picture, all: () => list.map(x => ({ ...x })), load(l) { list = (l || []).map(x => ({ ...x })); count(); }, get size() { return list.length; } };
 })();

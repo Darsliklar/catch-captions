@@ -140,6 +140,7 @@
         <div class="cut-row">
           <label class="check"><input id="cutBurn" type="checkbox"><span data-i18n="cut_burn">Burn subtitles into the video</span></label>
           <label class="check"><input id="cutSrt" type="checkbox" checked><span data-i18n="cut_srt">Also save SRT for this clip</span></label>
+          <label id="cutVoiceBox" class="check hidden"><input id="cutVoice" type="checkbox"><span data-i18n="cut_voice"></span></label>
           <span class="grow"></span>
           <button id="btnCutPreview" class="btn outline" data-i18n="cut_preview">Preview</button>
           <button id="btnCutAdd" class="btn outline" data-i18n="cut_add">Add to list</button>
@@ -285,9 +286,77 @@
     <div id="exList"></div>
     <div class="row foot">
       <button id="btnExWord" class="btn primary" data-i18n="ex_save"></button>
+      <button id="btnExSlides" class="btn primary" data-i18n="sl_save"></button>
       <label class="check"><input id="exSubs" type="checkbox"><span data-i18n="ex_burn"></span></label>
+      <label class="check"><input id="exVideo" type="checkbox"><span data-i18n="sl_video"></span></label>
     </div>
     <datalist id="stratNames"></datalist>
+  </div>
+</div>
+
+<div id="reModal" class="modal-backdrop hidden">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="reModalT">
+    <h2 id="reModalT"><span data-i18n="re_title"></span><button id="reClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
+    <p class="hint" data-i18n="re_hint"></p>
+    <div class="row"><input id="reNew" class="inp grow" type="text" data-i18n-ph="re_add_ph" autocomplete="off"><button id="btnReAdd" class="btn primary" data-i18n="re_add"></button><button id="btnReImport" class="btn outline" data-i18n="re_import"></button></div>
+    <div id="reStats" class="tags"></div>
+    <div id="reList"></div>
+    <div class="row foot"><button id="btnReWord" class="btn primary" data-i18n="pick_word"></button></div>
+    <datalist id="reFuncs"></datalist>
+  </div>
+</div>
+
+<div id="adModal" class="modal-backdrop hidden">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="adModalT">
+    <h2 id="adModalT"><span data-i18n="ad_title"></span><button id="adClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
+    <p class="hint" data-i18n="ad_hint"></p>
+    <div id="adStats" class="tags"></div>
+    <div id="adList" class="list tall"></div>
+  </div>
+</div>
+
+<div id="spModal" class="modal-backdrop hidden">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="spModalT">
+    <h2 id="spModalT"><span data-i18n="sp_title"></span><button id="spClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
+    <p class="hint" data-i18n="sp_hint"></p>
+    <p id="spLeft" class="hint"></p>
+    <div id="spKeys" class="tags"></div>
+    <div id="spList"></div>
+    <div class="row foot"><button id="btnSpWord" class="btn primary" data-i18n="pick_word"></button></div>
+  </div>
+</div>
+
+<div id="voModal" class="modal-backdrop hidden">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="voModalT">
+    <h2 id="voModalT"><span data-i18n="vo_title"></span><button id="voClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
+    <div class="row">
+      <label class="check"><span data-i18n="wt_source"></span>
+        <select id="voScope"><option value="one" data-i18n="vo_one"></option><option value="picked" data-i18n="wt_picked"></option><option value="clip" data-i18n="wt_clip"></option><option value="done" data-i18n="vo_done"></option></select></label>
+      <label class="check"><span data-i18n="vo_duck"></span>
+        <select id="voDuck"><option value="0">0 %</option><option value="0.08">8 %</option><option value="0.15">15 %</option><option value="0.3">30 %</option><option value="0.5">50 %</option></select></label>
+      <label class="check"><input id="voOn" type="checkbox"><span data-i18n="vo_on"></span></label>
+    </div>
+    <details id="voBox">
+      <summary>ElevenLabs <span id="voState" role="status"></span></summary>
+      <div id="voKeyRow">
+        <p class="hint" data-i18n="vo_key_hint"></p>
+        <div class="row"><input id="voKey" class="inp grow" type="password" autocomplete="off" spellcheck="false" data-i18n-ph="vo_key"><button id="btnVoKey" class="btn primary" data-i18n="vo_connect"></button></div>
+        <label class="check"><input id="voStay" type="checkbox"><span data-i18n="vo_stay"></span></label>
+      </div>
+      <div id="voEl" class="hidden">
+        <div class="row"><label class="check"><span data-i18n="asr_model"></span><select id="voModel"></select></label></div>
+        <div id="voCast" class="row"></div>
+        <button id="btnVoMake" class="btn primary"></button>
+      </div>
+      <button id="voForget" class="btn hidden" data-i18n="vo_forget"></button>
+    </details>
+    <p id="voHint" class="hint"></p>
+    <div id="voList" class="list tall" role="list"></div>
+    <div class="row foot">
+      <button id="btnVoImport" class="btn primary" data-i18n="vo_import"></button>
+      <button id="btnVoPlay" class="btn outline" data-i18n="vo_play"></button>
+      <button id="btnVoCopy" class="btn outline" data-i18n="vo_copy"></button>
+    </div>
   </div>
 </div>
 
@@ -644,6 +713,11 @@
 <script src="js/components/vocab.js"></script>
 <script src="js/components/shadow.js"></script>
 <script src="js/components/remote.js"></script>
+<script src="js/components/address.js"></script>
+<script src="js/components/realia.js"></script>
+<script src="js/components/speakers.js"></script>
+<script src="js/components/slides.js"></script>
+<script src="js/components/voice.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/history.js"></script>
 <script src="js/nav.js"></script>

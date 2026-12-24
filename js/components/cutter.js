@@ -43,10 +43,21 @@ SSP.cutter = (() => {
     };
   }
 
+  /* ---------------- The Uzbek voice over the film sound ---------------- */
+  const RATE = 48000;
+  function dubber(M, said) {
+    return s => {
+      const n = s.numberOfFrames, ch = s.numberOfChannels, all = new Float32Array(n * ch), planes = [];
+      for (let c = 0; c < ch; c++) { const p = all.subarray(c * n, (c + 1) * n); s.copyTo(p, { planeIndex: c, format: "f32-planar" }); planes.push(p); }
+      SSP.voice.mix(planes, Math.round(s.timestamp * s.sampleRate), said, s.sampleRate);
+      return new M.AudioSample({ data: all, format: "f32-planar", numberOfChannels: ch, sampleRate: s.sampleRate, timestamp: s.timestamp });
+    };
+  }
+
   /* ---------------- Encoding ---------------- */
   class NeedsFFmpeg extends Error {}
 
-  async function encode(j, source, a, b, cues, burn) {
+  async function encode(j, source, a, b, cues, burn, said) {
     const M = await SSP.loadLib("js/vendor/mediabunny.min.js", "Mediabunny");
     if (!window.VideoEncoder) throw new NeedsFFmpeg("WebCodecs");
     const input = new M.Input({
@@ -65,6 +76,10 @@ SSP.cutter = (() => {
       if (burn && cues.length) video.process = burner(cues);
       const audio = { quality: M.QUALITY_HIGH };
       if (await M.canEncodeAudio("aac")) audio.codec = "aac";
+      if (said) {
+        if (!au) throw new Error(t("vo_nosound"));
+        Object.assign(audio, { sampleRate: RATE, numberOfChannels: 2, forceTranscode: true, process: dubber(M, said) });
+      }
 
       const conv = await M.Conversion.init({
         input, output, tracks: "primary", copy: false, showWarnings: false,
@@ -103,17 +118,18 @@ SSP.cutter = (() => {
   }
 
   /** Returns { video: Blob, cues }. */
-  async function cut(j, a, b, burn) {
+  async function cut(j, a, b, burn, dub) {
     const cues = clipCues(SSP.model.all(), a, b);
     const source = SSP.player.source;
+    const said = dub ? await SSP.voice.lines(a, b, RATE) : null;
     try {
-      return { video: await encode(j, source, a, b, cues, burn), cues };
+      return { video: await encode(j, source, a, b, cues, burn, said), cues };
     } catch (e) {
       if (!(e instanceof NeedsFFmpeg) || j.cancelled || !source.file) throw e;
       const clip = await ffmpegClip(j, source.file, a, b);
       if (j.cancelled) throw new Error("cancelled");
-      if (!burn || !cues.length) return { video: clip, cues };
-      return { video: await encode(j, { file: clip }, 0, b - a, cues, true), cues };
+      if (!(burn && cues.length) && !said) return { video: clip, cues };
+      return { video: await encode(j, { file: clip }, 0, b - a, cues, burn, said), cues };
     }
   }
 
@@ -141,6 +157,7 @@ SSP.cutter = (() => {
     $("#btnCutAdd").disabled = !valid();
     $("#btnCutAll").disabled = !!job || !(SSP.player.duration > 0);
     $("#btnCut").classList.toggle("primary", isOpen());
+    $("#cutVoiceBox").classList.toggle("hidden", !SSP.voice.size); if (!SSP.voice.size) $("#cutVoice").checked = false;
     SSP.bus.emit("cut:change");
   }
 
@@ -213,7 +230,7 @@ SSP.cutter = (() => {
       progress(0); render();
       try {
         if (c.start >= SSP.player.duration) throw new Error(t("cut_outside"));
-        const { video, cues } = await cut(mine, c.start, Math.min(c.end, SSP.player.duration), burn);
+        const { video, cues } = await cut(mine, c.start, Math.min(c.end, SSP.player.duration), burn, $("#cutVoice").checked);
         if (mine.cancelled) break;
         const name = (c.name || film).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
         const base = `${list.length > 1 ? String(i + 1).padStart(2, "0") + "_" : ""}${name}_${tag(c.start)}_${tag(c.end)}`;
@@ -273,6 +290,7 @@ SSP.cutter = (() => {
     });
     SSP.bus.on("video:loading", () => { start = end = null; previewing = false; render(); });
     SSP.bus.on("video:ready", render);
+    SSP.bus.on("voice:change", render);
     SSP.bus.on("model:change", () => { if (isOpen()) render(); });
     SSP.bus.on("i18n:change", () => { render(); renderClips(); });
     SSP.bus.on("ffmpeg:progress", p => { if (job && !job.conversion) progress(p); });
@@ -281,6 +299,8 @@ SSP.cutter = (() => {
 
   return {
     init, clipCues,
+    /** One clip as an MP4 Blob, for other exports. */
+    async makeClip(a, b, { burn = false } = {}) { return (await cut({ cancelled: false }, a, b, burn)).video; },
     /** Open the cutter with this range marked. */
     setRange(a, b) { start = clampT(a); end = clampT(b); $("#cutBar").classList.remove("hidden"); render(); },
     close() { if (isOpen()) toggle(); },

@@ -641,3 +641,32 @@ body { --row-h: 3.5; }
 .phone #transport { gap: .125rem; }
 .phone #speedSel { width: 4.25rem; padding: .25rem; }
 .phone #transport .btn.icon { min-width: 2.25rem; }
+
+/* ---------------- Register, sen/siz, speakers, voice ---------------- */
+#reList, #spList { display: flex; flex-direction: column; gap: .5rem; max-height: 56vh; overflow: auto; margin-top: .625rem; }
+.re { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.1fr) auto auto; gap: .375rem; align-items: center; }
+.re .inp, .re select { min-width: 0; width: 100%; }
+.re-open { background: var(--bg-2); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: .5rem; }
+.re-lines { max-height: 14rem; overflow: auto; margin-top: .5rem; }
+.re-line { display: flex; gap: .5rem; align-items: baseline; padding: .125rem 0; }
+#adList .group { border-bottom: 1px solid var(--line); padding: .375rem 0 .625rem; }
+#adList .group > .btn { margin-left: .5rem; }
+#adList .chip { white-space: nowrap; text-transform: none; }
+.modal .item .pair.one { grid-template-columns: 1fr; }
+#adList mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 .125rem; font-weight: 600; }
+#adList mark.T { background: rgba(232,161,60,.24); }
+.sp { background: var(--bg-2); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: .625rem .75rem; }
+.sp-head { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.sp-bar { height: .375rem; border-radius: 99px; background: var(--bg-3); margin: .375rem 0; overflow: hidden; }
+.sp-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.sp-facts { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .8125rem; color: var(--tx-2); }
+.sp-words { margin-top: .25rem; } .sp-words.tr { color: var(--tx-2); }
+#voBox { margin: .625rem 0; border: 1px solid var(--line); border-radius: var(--r-md); padding: .5rem .75rem; }
+#voBox summary { cursor: pointer; font-weight: 600; }
+#voState { font-weight: 400; color: var(--tx-2); margin-left: .5rem; } #voState.bad { color: var(--danger); }
+#voBox .row { margin: .5rem 0; } #voForget { margin-top: .25rem; }
+.modal .list .item.vo { cursor: default; } .modal .list .item.vo .grow { white-space: normal; }
+.vo small.warn { color: var(--warn); }
+.phone .re { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) auto auto; padding-bottom: .625rem; border-bottom: 1px solid var(--line-soft); }
+.phone .re > :nth-child(3), .phone .re > :nth-child(4), .phone .re > :nth-child(5) { grid-column: 1 / -1; order: 1; }
+.phone .modal .list .item.vo { flex-wrap: wrap; } .phone .modal .list .item.vo .grow { flex-basis: 70%; }
