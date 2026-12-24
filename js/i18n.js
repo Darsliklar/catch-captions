@@ -4,6 +4,15 @@
 SSP.i18n = (() => {
   const dicts = {
     en: {
+      sync_autobtn: "Auto sync",
+      bk_small: "Compact file (.ssp)", bk_json: "JSON file",
+      st_used: "{u} used in the browser, {f} free. Videos are not stored here.", st_safe: "The browser will not clear projects by itself.", st_unsafe: "If the disk fills up, the browser may clear projects. Bookmark the site and keep a backup.", st_low: "Little space left: make a backup and delete projects you do not need.",
+      wh_user: "User", wh_first: "Main user", wh_new: "New user", wh_name: "Name",
+      wh_rename: "Rename", wh_leave: "Finish my work", wh_leave_hint: "Saves the work; the next person chooses a name", wh_ask: "Who is working?",
+      wh_note: "Everyone’s projects and settings are kept apart. This is not a password: anyone at this computer can pick any name.", wh_note1: "If others work on this computer too, make a user for each.", wh_drop: "“{n}” and all projects of this user will be deleted from this computer. This cannot be undone. Continue?", wh_sample: "Sample",
+      wh_try: "▶ Try the sample", gd_title: "Guide (Uzbek, Chinese)", pj_busy: "This project is open in another window", pj_busy_hint: "A project is edited in one window at a time, so that no work overwrites other work.",
+      pj_here: "Open it here", pj_copy: "Open a copy", pj_taken: "The project was opened in another window", pj_taken_hint: "Your work was saved. This window no longer saves.",
+      pj_back: "Continue here", pj_inuse: "It is open in another window, close that first",
       th_mode: "Dissertation", th_card: "Analysis card", th_only: "Which places", th_o_all: "All realia",
       th_o_open: "Without a card", th_o_cards: "Cards", th_mean: "Literal meaning", th_vis: "Visual support",
       th_vis1: "Visual", th_visnote: "note, e.g. on-screen text", vs_yes: "Yes", vs_no: "No",
@@ -210,6 +219,15 @@ SSP.i18n = (() => {
       close: "Close", cancel: "Cancel", ok: "OK", name: "Name", updated: "Updated"
     },
     zh: {
+      sync_autobtn: "自动对齐",
+      bk_small: "压缩文件（.ssp）", bk_json: "JSON 文件",
+      st_used: "浏览器已用 {u}，剩余 {f}。视频不存于此。", st_safe: "浏览器不会自行清除项目。", st_unsafe: "磁盘空间不足时，浏览器可能清除项目。请收藏本站并备份。", st_low: "空间不足：请备份并删除不需要的项目。",
+      wh_user: "使用者", wh_first: "主用户", wh_new: "新使用者", wh_name: "姓名",
+      wh_rename: "改名", wh_leave: "结束工作", wh_leave_hint: "保存工作，下一位再选择姓名", wh_ask: "谁在使用？",
+      wh_note: "每个人的项目和设置分开保存。这不是密码：使用本机的人可选择任何姓名。", wh_note1: "如他人也用这台电脑，请为每人新建使用者。", wh_drop: "将从本机删除“{n}”及其全部项目，且无法恢复。继续吗？", wh_sample: "示例",
+      wh_try: "▶ 用示例试一试", gd_title: "使用手册", pj_busy: "此项目已在另一窗口打开", pj_busy_hint: "同一项目一次只能在一个窗口编辑，以免互相覆盖。",
+      pj_here: "在此打开", pj_copy: "打开副本", pj_taken: "项目已在另一窗口打开", pj_taken_hint: "您的工作已保存，本窗口停止保存。",
+      pj_back: "在此继续", pj_inuse: "正在另一窗口使用，请先关闭",
       th_mode: "论文模式", th_card: "分析卡", th_only: "范围", th_o_all: "全部",
       th_o_open: "未做卡", th_o_cards: "已做卡", th_mean: "字面意义", th_vis: "视觉支持",
       th_vis1: "视觉", th_visnote: "说明", vs_yes: "有", vs_no: "无",
@@ -239,7 +257,7 @@ SSP.i18n = (() => {
       cl_fav: "所选收藏夹", cl_kind: "题型", cl_k_mix: "混合", cl_k_tr: "选择翻译",
       cl_k_zh: "选择中文", cl_k_gap: "选词填空", cl_k_listen: "听力", cl_count: "题数",
       cl_start: "开始", cl_noq: "无法出题，字幕需含中文和翻译", cl_answered: "{n} / {m} 已作答", cl_reveal: "显示答案",
-      cl_next: "下一题 ▶", cl_results: "成绩", cl_stop: "停止测验", cl_file: "ceyan_chengji",
+      cl_next: "下一题 ▶", cl_results: "结果", cl_stop: "停止测验", cl_file: "ceyan_chengji",
       cl_place: "名次", cl_name: "姓名", cl_right: "正确", cl_byq: "按题统计",
       cl_question: "题目", cl_answer: "答案", cl_hard: "没听懂的句子", cl_nohard: "暂无标记",
       cl_tofav: "加入收藏夹", cl_hardfile: "meitingdong", cl_people: "人数",
@@ -416,6 +434,15 @@ SSP.i18n = (() => {
       close: "关闭", cancel: "取消", ok: "确定", name: "名称", updated: "更新时间"
     },
     ru: {
+      sync_autobtn: "Автосинхронизация",
+      bk_small: "Компактный файл (.ssp)", bk_json: "Файл JSON",
+      st_used: "В браузере занято {u}, свободно {f}. Видео здесь не хранятся.", st_safe: "Браузер сам не удалит проекты.", st_unsafe: "Если диск заполнится, браузер может удалить проекты. Добавьте сайт в закладки и делайте копию.", st_low: "Мало места: сделайте копию и удалите ненужные проекты.",
+      wh_user: "Пользователь", wh_first: "Основной пользователь", wh_new: "Новый пользователь", wh_name: "Имя",
+      wh_rename: "Переименовать", wh_leave: "Закончить работу", wh_leave_hint: "Работа сохранится, следующий выберет себя", wh_ask: "Кто работает?",
+      wh_note: "Проекты и настройки каждого хранятся отдельно. Это не пароль: любой за этим компьютером может выбрать любое имя.", wh_note1: "Если за этим компьютером работают и другие, создайте каждому пользователя.", wh_drop: "«{n}» и все проекты будут удалены с этого компьютера без возможности восстановления. Продолжить?", wh_sample: "Пример",
+      wh_try: "▶ Попробовать на примере", gd_title: "Руководство (узб., кит.)", pj_busy: "Этот проект открыт в другом окне", pj_busy_hint: "Проект правится только в одном окне, чтобы изменения не затирали друг друга.",
+      pj_here: "Открыть здесь", pj_copy: "Открыть копию", pj_taken: "Проект открыт в другом окне", pj_taken_hint: "Ваша работа сохранена. Это окно больше не сохраняет.",
+      pj_back: "Продолжить здесь", pj_inuse: "Открыто в другом окне, сначала закройте его",
       th_mode: "Диссертация", th_card: "Карта анализа", th_only: "Какие места", th_o_all: "Все реалии",
       th_o_open: "Без карты", th_o_cards: "Карты", th_mean: "Дословное значение", th_vis: "Визуальная опора",
       th_vis1: "Визуал", th_visnote: "пояснение", vs_yes: "Есть", vs_no: "Нет",
@@ -622,6 +649,15 @@ SSP.i18n = (() => {
       close: "Закрыть", cancel: "Отмена", ok: "ОК", name: "Название", updated: "Обновлён"
     },
     uz: {
+      sync_autobtn: "Avtomatik moslash",
+      bk_small: "Kichik fayl (.ssp)", bk_json: "JSON fayl",
+      st_used: "Brauzerda {u} joy olingan, yana {f} boʻsh. Videolar bunga kirmaydi.", st_safe: "Brauzer loyihalarni oʻzicha tozalamaydi.", st_unsafe: "Diskda joy tugasa, brauzer loyihalarni tozalashi mumkin. Saytni xatchoʻpga qoʻshing va zaxira oling.", st_low: "Joy kam qoldi: zaxira oling va keraksiz loyihalarni oʻchiring.",
+      wh_user: "Foydalanuvchi", wh_first: "Asosiy foydalanuvchi", wh_new: "Yangi foydalanuvchi", wh_name: "Ism",
+      wh_rename: "Nomini oʻzgartirish", wh_leave: "Ishni tugatish", wh_leave_hint: "Ish saqlanadi, keyingi odam oʻzini tanlaydi", wh_ask: "Kim ishlaydi?",
+      wh_note: "Har kimning loyihalari va sozlamalari alohida saqlanadi. Bu parol emas: shu kompyuterdagi odam istalgan ismni tanlay oladi.", wh_note1: "Shu kompyuterda boshqalar ham ishlasa, har biriga alohida foydalanuvchi oching.", wh_drop: "«{n}» va uning barcha loyihalari shu kompyuterdan oʻchiriladi. Qaytarib boʻlmaydi. Davom etaymi?", wh_sample: "Namuna",
+      wh_try: "▶ Namunada sinab koʻrish", gd_title: "Qoʻllanma", pj_busy: "Bu loyiha boshqa oynada ochiq", pj_busy_hint: "Bitta loyiha bir vaqtda bitta oynada tahrirlanadi, shunda ishlar bir-birini oʻchirib yubormaydi.",
+      pj_here: "Shu yerda ochish", pj_copy: "Nusxasini ochish", pj_taken: "Loyiha boshqa oynada ochildi", pj_taken_hint: "Ishingiz saqlandi. Bu oynada saqlash toʻxtatildi.",
+      pj_back: "Shu yerda davom etish", pj_inuse: "Boshqa oynada ochiq, avval uni yoping",
       th_mode: "Dissertatsiya", th_card: "Tahlil kartasi", th_only: "Qaysi oʻrinlar", th_o_all: "Barcha realiyalar",
       th_o_open: "Kartasi yoʻqlar", th_o_cards: "Kartalar", th_mean: "Soʻzma-soʻz maʼnosi", th_vis: "Vizual qoʻllab-quvvatlash",
       th_vis1: "Vizual", th_visnote: "izoh, masalan: ekran yozuvi", vs_yes: "Bor", vs_no: "Yoʻq",

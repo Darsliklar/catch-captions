@@ -755,3 +755,17 @@ body.theater { cursor: none; } body.theater.mouse { cursor: auto; }
 .phone #thesisPane { display: none !important; } .phone.thesis[data-tab=edit] #thesisPane { display: flex !important; flex: 1; border: 0; } .phone .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .phone #btnThesis { display: none; }
 .phone #thCount { display: none; } .phone #thNav #thOnly { flex: 1; }
 body.thesis #timelinePane, body.thesis #hSplit { display: none; } body.thesis:not(.phone) #app { grid-template-rows: 2.75rem minmax(0, 1fr); }
+
+/* ---------------- People, sample, one window ---------------- */
+#whoRow select { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .3125rem .4375rem; } #whoRow .inp, #whoNew .inp { flex: 1; min-width: 9rem; }
+#whoList { display: flex; flex-direction: column; gap: .5rem; margin: .75rem 0; } .btn.who { justify-content: flex-start; font-size: 1.0625rem; height: auto; padding: .75rem 1rem; }
+.stay { z-index: 180; } .first { margin: 1rem 0 0; } .first a { color: var(--accent); }
+#whoChip { color: var(--accent); max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .phone #whoChip { display: none; }
+/* ---------------- Low laptop screens (1366 × 768 and the like) ---------------- */
+@media (max-height: 48.75rem) {
+  body:not(.phone) #timelinePane { height: 7.5rem; }
+  body:not(.phone):not(.thesis) #editor { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding-block: .375rem; gap: .3125rem; }
+  body:not(.phone):not(.thesis):not(.lesson) #listPane { flex: 1 0 46%; }
+  body:not(.phone) #captureStrip { flex-wrap: nowrap; padding-block: .1875rem; } body:not(.phone) #captureStrip #capMsg { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+#spaceNote.warn { color: var(--warn); }

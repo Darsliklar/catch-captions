@@ -9,8 +9,8 @@ SSP.vocab = (() => {
   const KEY = "ssp-vocab";
   let list = read(), hsk = null, cedict = null, open_ = null;
 
-  function read() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
-  function write() { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (_) {} SSP.bus.emit("vocab:change", list.length); }
+  function read() { try { return JSON.parse(SSP.local.getItem(KEY)) || []; } catch { return []; } }
+  function write() { try { SSP.local.setItem(KEY, JSON.stringify(list)); } catch (_) {} SSP.bus.emit("vocab:change", list.length); }
 
   /* ---------------- Dictionary ---------------- */
   const loadHsk = () => hsk || (hsk = fetch("js/dict/hsk-uz.json").then(r => r.json()).catch(e => { hsk = null; throw e; }));

@@ -3,7 +3,7 @@
    LocalStorage: settings. */
 "use strict";
 SSP.db = (() => {
-  const NAME = "subtitle-studio-pro", VER = 1;
+  const NAME = SSP.who.base, VER = 1;
   let dbp = null;
 
   function open() {
@@ -60,7 +60,10 @@ SSP.db = (() => {
     /* ---- Projects ---- */
     saveProject: p => tx("projects", "readwrite", s => s.put(p)),
     getProject: id => tx("projects", "readonly", s => s.get(id)),
-    deleteProject: id => tx("projects", "readwrite", s => s.delete(id)),
+    /** The project with everything kept beside it: history, unsaved mark, recorded voices. */
+    deleteProject: id => tx("projects", "readwrite", s => s.delete(id)).then(() => tx("kv", "readwrite", s => {
+      s.delete("hist:" + id); s.delete("dirty:" + id); s.delete(IDBKeyRange.bound(`voice:${id}:`, `voice:${id}:\uffff`));
+    })),
     listProjects: () => tx("projects", "readonly", reqAll)
       .then(list => (list || []).sort((a, b) => b.updatedAt - a.updatedAt)),
 
@@ -84,11 +87,11 @@ SSP.db = (() => {
 
     /* ---- Settings (LocalStorage: sync, tiny) ---- */
     settingsLoad() {
-      try { return JSON.parse(localStorage.getItem("ssp-settings")) || {}; }
+      try { return JSON.parse(SSP.local.getItem("ssp-settings")) || {}; }
       catch (_) { return {}; }
     },
     settingsSave(obj) {
-      try { localStorage.setItem("ssp-settings", JSON.stringify(obj)); } catch (_) {}
+      try { SSP.local.setItem("ssp-settings", JSON.stringify(obj)); } catch (_) {}
     }
   };
 })();

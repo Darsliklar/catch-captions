@@ -35,7 +35,7 @@ SSP.address = (() => {
 
   /* ---------------- Stretches with both forms ---------------- */
   const store = "ssp-address-ok";                                      // places the user has approved
-  const okRead = () => { try { return JSON.parse(localStorage.getItem(store)) || {}; } catch { return {}; } };
+  const okRead = () => { try { return JSON.parse(SSP.local.getItem(store)) || {}; } catch { return {}; } };
   const okKey = g => (SSP.project.current?.id || "") + ":" + g.map(x => x.s.id).join("-");
 
   function groups() {
@@ -80,7 +80,7 @@ SSP.address = (() => {
         el("span", { class: "meta", text: `#${SSP.model.index(h.s.id) + 1}\n${SSP.time.fmt(h.s.start).slice(0, 8)}` }),
         el("span", { class: "chip " + (h.T && h.V ? "err" : h.T ? "warn" : "info"), text: h.T && h.V ? "sen + siz" : h.T ? "sen" : "siz" }),
         el("div", { class: "grow pair one" }, [line(h)])])),
-      el("button", { class: "btn", text: "✓ " + t("ad_ok"), onclick: () => { const o = okRead(); o[okKey(g)] = 1; try { localStorage.setItem(store, JSON.stringify(o)); } catch (_) {} render(); } })
+      el("button", { class: "btn", text: "✓ " + t("ad_ok"), onclick: () => { const o = okRead(); o[okKey(g)] = 1; try { SSP.local.setItem(store, JSON.stringify(o)); } catch (_) {} render(); } })
     ])));
     if (!open.length) $("#adList").append(el("p", { class: "hint", text: t("ad_none") }));
   }

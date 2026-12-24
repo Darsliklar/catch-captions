@@ -7,8 +7,8 @@ SSP.hsk = (() => {
   const $ = SSP.dom.$, el = SSP.dom.el;
   const t = k => SSP.i18n.t(k), H = SSP.hskLevel;
   const KEY = "ssp-hsk", SHOWN = 300;
-  const cfg = { level: 2, fresh: "0", min: 3, show: false, ...(() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })() };
-  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (_) {} };
+  const cfg = { level: 2, fresh: "0", min: 3, show: false, ...(() => { try { return JSON.parse(SSP.local.getItem(KEY)) || {}; } catch { return {}; } })() };
+  const keep = () => { try { SSP.local.setItem(KEY, JSON.stringify(cfg)); } catch (_) {} };
   const zh = s => SSP.cueText.part(s.text, "zh");
 
   /** The small level mark of a row in the subtitle list, or null. */

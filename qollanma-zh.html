@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Subtitle Studio Pro 使用手册：字幕编辑、课堂教学、手机遥控、现场测验与译文分析">
+<title>Subtitle Studio Pro 使用手册</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/guide.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Subtitle Studio Pro 使用手册</h1>
+  <p>用来编辑影视字幕、上中文课、用手机遥控、分析译文。程序直接在浏览器里运行，不用安装，也不用注册。</p>
+  <a class="btn" href="./?til=zh&amp;namuna">用示例试一试</a><a class="btn two" href="./?til=zh">打开程序</a><a class="btn two" href="qollanma-zh.pdf">下载 PDF</a><a class="btn two" href="qollanma.html" hreflang="uz">Oʻzbekcha</a>
+  <p class="paper">程序网址：<b>https://darsliklar.github.io/catch-captions/</b></p>
+</header>
+<nav aria-label="目录">
+  <a href="#boshlash">五分钟上手</a><a href="#subtitr">编辑字幕</a><a href="#saqlash">保存与备份</a><a href="#kopchilik">多人使用</a><a href="#topish">查找所需片段</a><a href="#kesish">剪切视频与配音</a><a href="#dars">课堂使用</a><a href="#pult">手机遥控</a><a href="#talaba">学生与现场测验</a><a href="#tahlil">译文分析与论文</a><a href="#tugmalar">键盘快捷键</a><a href="#muammo">遇到问题时</a>
+</nav>
+<main>
+
+<section id="boshlash">
+  <h2>五分钟上手</h2>
+  <p>请在电脑上使用 Chrome 或 Edge。手头还没有影片时，点击<b class="k">用示例试一试</b>，会打开一段短动画和 18 行中乌双语字幕。</p>
+  <figure><img src="qollanma/zh/bosh.webp" width="1440" height="860" alt="程序空白界面" loading="lazy"><figcaption>空白界面：左边是视频，右边是编辑区和字幕列表，下面是时间轴。</figcaption></figure>
+  <ol>
+    <li>把视频文件拖到左侧区域，或点击<b class="k">浏览…</b>选择文件。</li>
+    <li>点击上方的<b class="k">打开字幕</b>图标，打开 SRT、VTT 或 ASS 文件。如果一条字幕里中文和译文各占一行，译文会用另一种颜色显示。</li>
+    <li>点击列表中的任意一行，影片就会跳到对应位置。</li>
+  </ol>
+  <p>视频不会上传到任何地方，始终留在您的电脑里。界面语言在<b class="k">设置</b>（右上角齿轮）中更改。</p>
+  <figure><img src="qollanma/zh/muharrir.webp" width="1440" height="860" alt="已打开示例项目" loading="lazy"><figcaption>已打开示例。星号表示收藏的字幕，列表上方显示当前场景。</figcaption></figure>
+  <p>其他功能都在<b class="k">工具</b>菜单里（上方的四格图标）。下文加粗的名称与菜单中的名称一致。</p>
+  <figure class="mid"><img src="qollanma/zh/asboblar.webp" alt="工具菜单" loading="lazy"></figure>
+</section>
+
+<section id="subtitr">
+  <h2>编辑字幕</h2>
+  <p>在右侧编辑区修改文字、开始时间和结束时间。要添加新字幕，请播放影片，在说话开始时按 <kbd>[</kbd>，结束时按 <kbd>]</kbd>。</p>
+  <table>
+    <tr><th>想做什么</th><th>在哪里</th></tr>
+    <tr><td>全部字幕偏早或偏晚</td><td><b class="k">时间同步</b>。偏差固定时整体平移，偏差越来越大时按两个点拉伸</td></tr>
+    <tr><td>找出问题（太快、重叠、空白）</td><td><b class="k">质量检查</b></td></tr>
+    <tr><td>标记以后要改的地方</td><td>选中一行，按 <kbd>N</kbd> 写备注，全部汇总在<b class="k">修改列表</b></td></tr>
+    <tr><td>简体与繁体互换</td><td><b class="k">简繁转换</b></td></tr>
+    <tr><td>没有字幕，需要从语音生成</td><td><b class="k">自动字幕</b>，生成后务必校对</td></tr>
+    <tr><td>取得成品字幕</td><td><b class="k">导出</b>：SRT、VTT、ASS、Word 表格等</td></tr>
+  </table>
+  <p>改错了可按 <kbd>Ctrl</kbd>+<kbd>Z</kbd>（Mac：<kbd>⌘</kbd>+<kbd>Z</kbd>）撤销。在<b class="k">操作记录</b>中可以回到之前的状态，关闭浏览器后再打开也有效。</p>
+</section>
+
+<section id="saqlash">
+  <h2>保存与备份</h2>
+  <p>内容会自动保存。下次打开程序时，会从上次的位置继续。浏览器可能会询问是否允许重新打开视频。</p>
+  <div class="care"><p><b>项目只保存在这台电脑的这个浏览器里。</b>清除浏览器数据时，项目也会一起删除。重要的工作请每天备份成文件。</p></div>
+  <h3>大影片会占用浏览器空间吗？</h3>
+  <p>不会。视频留在硬盘原处，不会复制到 Chrome 里。浏览器只保存文字、记录、截图和录音。占用多少空间，可在<b class="k">项目</b>窗口查看。需要腾出空间时，请在那里删除不用的项目，不要清除 Chrome 数据。</p>
+  <p>如果移动了视频文件或改了文件名，请在程序中重新打开视频，字幕不受影响。</p>
+  <h3>备份并转到另一台电脑</h3>
+  <ol>
+    <li>点击<b class="k">导出</b> → <b class="k">压缩文件（.ssp）</b>。<b class="k">JSON 文件</b>内容相同，体积大几倍，其他程序也能读取。</li>
+    <li>用 U 盘或 Telegram 传送文件。</li>
+    <li>在另一台电脑上点击<b class="k">导出</b> → <b class="k">恢复备份</b>，然后打开视频。视频和录音不包含在备份里。</li>
+  </ol>
+  <figure class="mid"><img src="qollanma/zh/eksport.webp" alt="导出窗口" loading="lazy"></figure>
+</section>
+
+<section id="kopchilik">
+  <h2>多人使用</h2>
+  <h3>每人一台电脑</h3>
+  <p>什么都不用设置。把网址发给对方，各自打开即可。项目、设置、二维码和学生都不会混在一起，因为这些内容不存放在公共服务器上。</p>
+  <h3>轮流使用同一台电脑</h3>
+  <ol>
+    <li>打开<b class="k">项目</b>，在<b class="k">使用者</b>列表中选择<b class="k">+ 新使用者</b>，输入姓名。</li>
+    <li>用完后点击<b class="k">结束工作</b>。内容会保存，下一位会看到<b class="k">谁在使用？</b>。</li>
+  </ol>
+  <figure class="mid"><img src="qollanma/zh/kim.webp" alt="选择使用者" loading="lazy"><figcaption>项目名称旁边也会显示当前使用者。</figcaption></figure>
+  <figure class="mid"><img src="qollanma/zh/loyihalar.webp" alt="项目窗口" loading="lazy"></figure>
+  <div class="care"><p>这只是把各人的工作分开，并不是密码：使用这台电脑的人可以选择任何姓名。需要保密时，请在电脑系统中另建账户。</p></div>
+  <h3>同一项目在两个窗口中打开</h3>
+  <p>第二个窗口会发出提醒。选择<b class="k">在此打开</b>，工作会转到这个窗口，第一个窗口停止保存。选择<b class="k">打开副本</b>，则另存为一份独立的副本。</p>
+  <figure class="mid"><img src="qollanma/zh/ikki_oyna.webp" alt="项目已在另一窗口打开的提醒" loading="lazy"></figure>
+  <p>两个人不能在不同电脑上同时编辑同一个项目。请用备份文件轮流交接。</p>
+</section>
+
+<section id="topish">
+  <h2>查找所需片段</h2>
+  <h3>收藏与文件夹</h3>
+  <p>选中一行后按 <kbd>B</kbd>，或点击星号。收藏可以分到不同文件夹，例如“HSK 2”或“待分析”。点击<b class="k">▶ 全部播放</b>，不用剪切影片就能连续播放这些字幕。</p>
+  <figure class="mid"><img src="qollanma/zh/sevimli.webp" alt="收藏窗口" loading="lazy"></figure>
+  <h3>场景</h3>
+  <p><b class="k">场景</b> → <b class="k">划分场景</b>会按对白之间的长停顿切分影片。这只是大致划分，请自行命名，并合并多余的场景。</p>
+  <figure class="mid"><img src="qollanma/zh/sahna.webp" alt="场景窗口" loading="lazy"></figure>
+  <h3>按 HSK 等级</h3>
+  <p><b class="k">按 HSK 等级筛选</b>会根据班级水平找出合适的字幕：没有生词，或正好只有一个生词。等级按词表估算，不考虑语法。</p>
+</section>
+
+<section id="kesish">
+  <h2>剪切视频与乌兹别克语配音</h2>
+  <ol>
+    <li>选中一行，点击视频下方的剪刀图标，起点和终点会按这一行设置。</li>
+    <li>需要时勾选<b class="k">将字幕嵌入视频</b>。</li>
+    <li>点击<b class="k">剪切并下载</b>。也可以用<b class="k">加入列表</b>收集多个片段，一次剪完。</li>
+  </ol>
+  <figure><img src="qollanma/zh/kesish.webp" width="1440" height="860" alt="剪切面板" loading="lazy"></figure>
+  <p>在<b class="k">乌兹别克语配音</b>中，可以自己对着麦克风朗读译文、添加现成音频，或用密钥连接您的 ElevenLabs 账户。ElevenLabs 按字符扣除额度，它的乌兹别克语音库需要付费套餐。请不要在别人的电脑上保存密钥。</p>
+</section>
+
+<section id="dars">
+  <h2>课堂使用</h2>
+  <p>上方的<b class="k">课堂</b>按钮可以分别显示或隐藏汉字、拼音和译文。逐句重复、每句后暂停、听写填空、角色扮演、跟读录音对比也都在这里。</p>
+  <figure><img src="qollanma/zh/dars.webp" width="1440" height="860" alt="课堂模式" loading="lazy"><figcaption>课堂模式：隐藏译文，保留汉字和拼音。拼音自动生成，多音字请核对。</figcaption></figure>
+  <p><b class="k">投影模式</b>只保留影片和字幕。点击字幕中的中文词，会显示释义，并可存入<b class="k">生词本</b>。释义以乌兹别克语为主。</p>
+  <figure><img src="qollanma/zh/ekran.webp" width="1440" height="860" alt="大屏幕上的生词" loading="lazy"><figcaption>在手机遥控上点一个词，大屏幕就会这样显示。</figcaption></figure>
+</section>
+
+<section id="pult">
+  <h2>手机遥控</h2>
+  <ol>
+    <li>在电脑上打开<b class="k">手机遥控</b>。</li>
+    <li>用手机相机对准二维码，点击出现的链接。不用安装应用。</li>
+    <li>关闭窗口，遥控仍然有效。</li>
+  </ol>
+  <figure class="mid"><img src="qollanma/zh/pult_qr.webp" alt="手机遥控窗口，二维码已模糊" loading="lazy"><figcaption>图中的二维码是故意模糊的，您自己的二维码会在程序里显示。</figcaption></figure>
+  <div class="pair">
+    <figure><img src="qollanma/zh/pult1.webp" width="585" height="1170" alt="遥控页" loading="lazy"><figcaption>上一句、当前句、下一句，文字按钮和投影。</figcaption></figure>
+    <figure><img src="qollanma/zh/pult2.webp" width="585" height="1170" alt="列表页" loading="lazy"><figcaption>全部字幕，点哪一句就跳到哪一句。</figcaption></figure>
+    <figure><img src="qollanma/zh/pult3.webp" width="585" height="1170" alt="学生页" loading="lazy"><figcaption>查看学生人数，控制测验。</figcaption></figure>
+  </div>
+  <div class="care"><p><b>不要让学生扫描遥控二维码</b>，因为它可以控制影片。学生有单独的二维码，见下一节。</p></div>
+  <p>每个窗口的二维码都不同。两位老师同时上课时，各自的手机只控制自己的屏幕。刷新页面后二维码不变，手机会自动重新连接。</p>
+</section>
+
+<section id="talaba">
+  <h2>学生与现场测验</h2>
+  <ol>
+    <li>打开<b class="k">学生</b> → <b class="k">大屏幕显示二维码</b>。</li>
+    <li>学生扫码后输入姓名。学生不能控制影片。</li>
+    <li>看影片时，学生点击自己没听懂的句子，老师能看到哪几句被点得最多。</li>
+    <li>在<b class="k">现场测验</b>中选择字幕范围和题型，点击<b class="k">开始</b>。题目直接取自影片。</li>
+    <li>结束后会显示成绩表，可以保存成文件。</li>
+  </ol>
+  <figure><img src="qollanma/zh/test.webp" width="1440" height="860" alt="大屏幕上的测验题" loading="lazy"></figure>
+  <div class="pair">
+    <figure><img src="qollanma/zh/talaba1.webp" width="585" height="1170" alt="学生手机：字幕" loading="lazy"><figcaption>学生点击没听懂的句子。</figcaption></figure>
+    <figure><img src="qollanma/zh/talaba2.webp" width="585" height="1170" alt="学生手机：题目" loading="lazy"><figcaption>测验时选择答案。</figcaption></figure>
+  </div>
+  <p>姓名和答案只留在老师打开的窗口里。如需保留，请在关闭窗口前保存成绩。</p>
+</section>
+
+<section id="tahlil">
+  <h2>译文分析与论文</h2>
+  <ol>
+    <li>在<b class="k">文化负载词登记表</b>中输入中文词语，或打开 CSV 列表。程序会找出这些词在影片中的所有位置和时间码。</li>
+    <li>打开<b class="k">论文模式</b>。点击字幕中的词语，会出现分析卡片：类别、功能、策略、评分和建议译文。</li>
+    <li><b class="k">结果</b>中的表格会自动统计。<b class="k">全部表格 (Word)</b> 可将其导出到一个文件。</li>
+  </ol>
+  <figure><img src="qollanma/zh/dissertatsiya.webp" width="1440" height="860" alt="论文模式" loading="lazy"></figure>
+  <table>
+    <tr><th>想做什么</th><th>在哪里</th></tr>
+    <tr><td>查看一个词的全部译法</td><td><b class="k">语料检索</b></td></tr>
+    <tr><td>带截图的例句，导出 Word 或 PowerPoint</td><td><b class="k">例句库</b>，选中一行后按 <kbd>E</kbd></td></tr>
+    <tr><td>乌兹别克语 sen（你）与 siz（您）混用</td><td><b class="k">“sen/siz”检查</b></td></tr>
+    <tr><td>比较各角色的语言</td><td><b class="k">角色语言分析</b></td></tr>
+    <tr><td>修改前后对照</td><td><b class="k">修改对比</b></td></tr>
+  </table>
+  <p>程序负责计数和汇总。策略、评分和理由由研究者自己填写。</p>
+</section>
+
+<section id="tugmalar">
+  <h2>键盘快捷键</h2>
+  <table>
+    <tr><td><kbd>空格</kbd></td><td>播放或暂停</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>移动一帧；加 <kbd>Shift</kbd> 移动 5 秒</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>上一行、下一行</td></tr>
+    <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>新字幕的开始和结束</td></tr>
+    <tr><td><kbd>S</kbd> <kbd>M</kbd></td><td>拆分字幕；与下一行合并</td></tr>
+    <tr><td><kbd>B</kbd> <kbd>N</kbd> <kbd>E</kbd></td><td>收藏、修改备注、例句</td></tr>
+    <tr><td><kbd>PgUp</kbd> <kbd>PgDn</kbd></td><td>上一场景、下一场景</td></tr>
+    <tr><td><kbd>H</kbd> <kbd>P</kbd> <kbd>T</kbd> <kbd>R</kbd></td><td>课堂模式：汉字、拼音、译文、重复</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>在文字中查找（Mac：<kbd>⌘</kbd>+<kbd>F</kbd>）</td></tr>
+    <tr><td><kbd>F</kbd> <kbd>Esc</kbd></td><td>全屏；关闭窗口</td></tr>
+  </table>
+</section>
+
+<section id="muammo">
+  <h2>遇到问题时</h2>
+  <h3>手机连接不上</h3>
+  <p>请确认电脑和手机都能上网，并连接同一个 Wi‑Fi。有些单位的网络会把设备互相隔开，这时可以用手机开热点，让电脑连接热点。</p>
+  <h3>找不到项目</h3>
+  <p>先在<b class="k">项目</b>中查看当前选的是哪位使用者，再确认是不是同一台电脑、同一个浏览器。仍然找不到时，请用<b class="k">恢复备份</b>打开备份文件。</p>
+  <h3>视频打不开或没有声音</h3>
+  <p>最稳妥的格式是 MP4（H.264 和 AAC）。MKV 和部分影片文件，浏览器无法读取。YouTube 页面不能在程序里打开。</p>
+  <h3>看不到新功能</h3>
+  <p>请刷新页面两次：第一次下载新版本，第二次打开新版本。项目不受影响。</p>
+  <h3>没有网络</h3>
+  <p>打开过一次之后，编辑、课堂模式和导出在没有网络时也能使用。手机遥控、学生测验和 ElevenLabs 需要网络。</p>
+</section>
+</main>
+</div>
+</body>
+</html>

@@ -80,8 +80,8 @@ SSP.favs = (() => {
   /* ---------------- Playing by time code ---------------- */
   let run = null;                              // { parts: [{ start, end, name }], i, goal, at }
   let pad = +(read("ssp-fav-pad") ?? 0.3), again = read("ssp-fav-loop") === "1";
-  function read(k) { try { return localStorage.getItem(k); } catch { return null; } }
-  function write(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+  function read(k) { try { return SSP.local.getItem(k); } catch { return null; } }
+  function write(k, v) { try { SSP.local.setItem(k, v); } catch (_) {} }
 
   /** Neighbouring lines become one part, so speech is not chopped between them. */
   function parts(list) {

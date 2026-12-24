@@ -57,6 +57,7 @@ SSP.ui = (() => {
     clock: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4M12 8v4l3 2"/>',
     you: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-4 2.5-6 5.500-6s5.500 2 5.500 6M15 14.500c3 0 6 1.500 6 5.500"/>', list: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
     film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4L6 9M14 4l-2 5M20 4l-2 5"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.700M12 17h.01"/>',
     grad: '<path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5V17c0 1.500 3 3 6 3s6-1.500 6-3v-5.500"/>',
     screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',
     level: '<path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V4h-4z"/>',
@@ -72,7 +73,7 @@ SSP.ui = (() => {
       ["notes_title", ICON.note, () => SSP.notes.open(), () => SSP.notes.noted().length]]],
     ["tm_class", [["lesson_hint", ICON.lesson, () => document.body.classList.contains("phone") ? tab("lesson") : SSP.lesson.toggle(true)], ["th_title", ICON.screen, () => SSP.screen.start()], ["cl_title", ICON.you, () => SSP.classroom.open()], ["hk_title", ICON.level, () => SSP.hsk.open()], ["vc_title", ICON.book, () => SSP.vocab.open(), () => SSP.vocab.size], ["rm_title", ICON.phone, () => SSP.remote.open()]]],
     ["tm_subs", [["sc_title", ICON.film, () => SSP.scenes.open(), () => SSP.scenes.size], ["fv_title", ICON.star, () => SSP.favs.open(), () => SSP.favs.size], ["search", "#btnSearch"], ["qc", "#btnQC"], ["hanzi", "#btnHanzi"], ["sync", "#btnSync"], ["asr", "#btnAsr"], ["cut", "#btnCut"], ["vo_title", ICON.mic, () => SSP.voice.open(), () => SSP.voice.size]]],
-    ["tm_project", [["hs_title", ICON.clock, () => SSP.history.open(), () => SSP.model.history().done.length], ["projects", "#btnProjects"], ["open_video", "#btnOpenVideo"], ["open_subs", "#btnOpenSubs"], ["new_subs", "#btnNewSubs"], ["save", "#btnSave"], ["export", "#btnExport"], ["theme", "#btnTheme"], ["settings", "#btnSettings"]]]
+    ["tm_project", [["gd_title", ICON.help, () => window.open(SSP.people.guide(), "_blank", "noopener")], ["wh_sample", ICON.film, () => SSP.people.sample()], ["hs_title", ICON.clock, () => SSP.history.open(), () => SSP.model.history().done.length], ["projects", "#btnProjects"], ["open_video", "#btnOpenVideo"], ["open_subs", "#btnOpenSubs"], ["new_subs", "#btnNewSubs"], ["save", "#btnSave"], ["export", "#btnExport"], ["theme", "#btnTheme"], ["settings", "#btnSettings"]]]
   ];
   function openTools() {
     $("#toolsBody").replaceChildren(...MENU.map(([title, items]) => el("section", {}, [

@@ -169,3 +169,17 @@ js/
   workers/peaks-worker.js  off-thread waveform peaks (http(s) only)
 docs/ARCHITECTURE.md  full architecture, data model, wireframes, roadmap
 ```
+
+## Several people, one project per window
+
+- **People** (`js/storage/who.js`, Projects window): each person on a shared computer has a
+  database and settings of their own. The first one keeps the original names, so older work
+  stays. This separates work, it is not a password.
+- A project is edited in **one window at a time** (Web Locks). The other window can take it
+  over or open a copy; the window that lost it stops saving. A duplicated tab gets its own
+  phone and student codes.
+- **Backups**: `.ssp` (gzip) or JSON, both opened by "Restore backup". Films and recorded
+  voices are not inside. Films are never copied into browser storage.
+- **Sample**: `?namuna` opens a short drawn film made for this app (`namuna/`).
+  `?til=uz|zh|ru|en` sets the first language.
+- **Guide**: `qollanma.html` (Uzbek), `qollanma-zh.html` (Chinese), and the same as PDF.

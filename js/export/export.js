@@ -21,24 +21,25 @@ SSP.exporter = (() => {
     SSP.toast(SSP.i18n.t("exported") + ": " + fmt.toUpperCase(), "ok");
   }
 
-  function exportBackup() {
+  /** The same backup, either readable JSON or the compact .ssp (gzip of the same JSON, several times smaller). */
+  async function exportBackup(small = false) {
     const payload = {
       app: "subtitle-studio-pro", version: 1, exportedAt: new Date().toISOString(),
       project: SSP.project.snapshot(),
       settings: SSP.settings.get()
     };
-    SSP.download(
-      `${(SSP.project.name() || "project").replace(/[^\w.-]+/g, "_")}.sspbackup.json`,
-      JSON.stringify(payload, null, 2), "application/json"
-    );
+    const name = (SSP.project.name() || "project").replace(/[^\p{L}\p{N}._ -]+/gu, "_");
+    if (small === true && window.CompressionStream)
+      SSP.download(`${name}.ssp`, new Blob([await new Response(new Blob([JSON.stringify(payload)]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()], { type: "application/octet-stream" }));
+    else SSP.download(`${name}.sspbackup.json`, JSON.stringify(payload, null, 2), "application/json");
     SSP.toast(SSP.i18n.t("exported"), "ok");
     remember({ at: Date.now(), mark: mark(), asked: Date.now() });
   }
 
   /* ---------------- Daily reminder ---------------- */
   const KEY = "ssp-backup", DAY = 20 * 3600e3;
-  const recall = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-  const remember = o => { try { localStorage.setItem(KEY, JSON.stringify({ ...recall(), ...o })); } catch (_) {} };
+  const recall = () => { try { return JSON.parse(SSP.local.getItem(KEY)) || {}; } catch { return {}; } };
+  const remember = o => { try { SSP.local.setItem(KEY, JSON.stringify({ ...recall(), ...o })); } catch (_) {} };
   /** Short fingerprint of the work, so an unchanged project is not asked about again. */
   function mark() { const p = SSP.project.snapshot(); delete p.updatedAt; const s = JSON.stringify(p); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return s.length + ":" + h; }
   function remind() {
@@ -47,14 +48,20 @@ SSP.exporter = (() => {
     if (SSP.screen.on || SSP.cueText.view.on || !SSP.player.video.paused) return;          // not in the middle of a class
     if (r.mark === mark()) return;
     remember({ asked: Date.now() });
-    SSP.toastAction(SSP.i18n.t("bk_ask"), SSP.i18n.t("save_file"), exportBackup, 30000);
+    SSP.toastAction(SSP.i18n.t("bk_ask"), SSP.i18n.t("save_file"), () => exportBackup(true), 30000);
+  }
+
+  /** Text of a backup, packed or not; told by the first two bytes, since names get changed on the way. */
+  async function unpack(file) {
+    const h = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+    return h[0] === 0x1f && h[1] === 0x8b ? new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).text() : SSP.readText(file);
   }
 
   async function restoreBackup() {
-    const file = await SSP.pickFile(".json,.sspbackup");
+    const file = await SSP.pickFile(".json,.sspbackup,.ssp");
     if (!file) return;
     try {
-      const data = JSON.parse(await SSP.readText(file));
+      const data = JSON.parse(await unpack(file));
       const proj = data.project || data;   // accept bare project too
       if (!proj || !Array.isArray(proj.subtitles)) throw new Error("Not a Subtitle Studio Pro backup");
       await SSP.project.importSnapshot(proj);
@@ -74,7 +81,7 @@ SSP.exporter = (() => {
     $("#exportModal").addEventListener("click", e => { if (e.target.id === "exportModal") close(); });
     SSP.dom.$$("#exportModal [data-fmt]").forEach(b =>
       b.addEventListener("click", () => exportSubs(b.dataset.fmt)));
-    $("#btnBackup").addEventListener("click", exportBackup);
+    $("#btnBackup").addEventListener("click", () => exportBackup(false)); $("#btnBackupSmall").addEventListener("click", () => exportBackup(true));
     $("#btnRestore").addEventListener("click", restoreBackup);
     $("#setBackup").checked = !recall().off;
     $("#setBackup").addEventListener("change", e => remember({ off: !e.target.checked }));

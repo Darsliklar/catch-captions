@@ -98,6 +98,13 @@ SSP.remote = (() => {
     if (fresh || !/^ssp-[0-9a-f]{20}$/.test(id || "") || !/^[0-9a-f]{16}$/.test(key || "")) { id = "ssp-" + hex(10); key = hex(8); }
     try { sessionStorage.setItem(KEEP, id + "." + key); } catch (_) {}
   }
+  /** A copied tab brings the code along; only one tab may answer to it. */
+  function own() {
+    if (!navigator.locks) return Promise.resolve();
+    const hold = () => new Promise(res => navigator.locks.request("ssp-remote:" + id, { ifAvailable: true }, l => { res(!!l); return l ? new Promise(() => {}) : undefined; }).catch(() => res(false)));
+    if (own.id === id) return Promise.resolve();
+    return hold().then(async ok => { if (!ok) { await new Promise(r => setTimeout(r, 600)); ok = await hold(); } if (!ok) { codes(true); await hold(); } own.id = id; });
+  }
   /** Resolves when this page can be called by phones. */
   function start() {
     if (!location.protocol.startsWith("http")) return Promise.reject(new Error("http"));
@@ -106,14 +113,14 @@ SSP.remote = (() => {
   }
   async function connect() {
     const P = await SSP.loadLib("js/vendor/peerjs.min.js", "Peer");
-    codes(false);
+    codes(false); await own();
     for (;;) {
       if (!peer || peer.destroyed) peer = create(P);
       try { await opened(peer); taken = 0; status(); return; }
       catch (e) {
         if (e.type !== "unavailable-id") throw e;
         // after a reload the server may still hold the old connection; a copied tab keeps it for good
-        peer.destroy(); if (++taken > 5) { taken = 0; codes(true); } else await new Promise(r => setTimeout(r, 2000));
+        peer.destroy(); if (++taken > 5) { taken = 0; codes(true); await own(); } else await new Promise(r => setTimeout(r, 2000));
       }
     }
   }

@@ -73,11 +73,11 @@ SSP.voice = (() => {
 
   /* ---------------- ElevenLabs ---------------- */
   const KEY = "ssp-el-key", CFG = "ssp-el";
-  const getKey = () => { try { return sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || ""; } catch { return ""; } };
-  function setKey(k, stay) { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); if (k) (stay ? localStorage : sessionStorage).setItem(KEY, k); } catch (_) {} }
-  const cfg = (() => { try { return JSON.parse(localStorage.getItem(CFG)) || {}; } catch { return {}; } })();
+  const getKey = () => { try { return sessionStorage.getItem(KEY) || SSP.local.getItem(KEY) || ""; } catch { return ""; } };
+  function setKey(k, stay) { try { sessionStorage.removeItem(KEY); SSP.local.removeItem(KEY); if (k) (stay ? SSP.local : sessionStorage).setItem(KEY, k); } catch (_) {} }
+  const cfg = (() => { try { return JSON.parse(SSP.local.getItem(CFG)) || {}; } catch { return {}; } })();
   cfg.voices ||= {}; cfg.duck ??= 0.15;
-  const keepCfg = () => { try { localStorage.setItem(CFG, JSON.stringify(cfg)); } catch (_) {} };
+  const keepCfg = () => { try { SSP.local.setItem(CFG, JSON.stringify(cfg)); } catch (_) {} };
   /* Uzbek voices of the public library; the API opens them on paid plans only */
   const LIBRARY = [["tQBN3grEhnGrrqn0n2Rw", "Samariddin (e)"], ["YY4lM0ZOtdbkftmYYnIQ", "Abdullox (e)"], ["AEQaBDmO9Yc9cZZjYgvW", "Umarbek (e)"], ["bDJQcOh7Vzvk2j8eRgfy", "Farrukh (e)"], ["nXdUXfIGcAbTyJ2kC04t", "Abror (e)"], ["Znb7CeSYbTJwksl1vVJz", "Guli (a)"], ["dQR1p9Ft6NUixxE7xn1l", "Dilzoda (a)"]];
   let mine = [], models = [], left = null;

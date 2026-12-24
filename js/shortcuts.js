@@ -73,7 +73,7 @@ SSP.shortcuts = (() => {
       case "+": case "=": SSP.timeline.zoomIn(); break;
       case "-": SSP.timeline.zoomOut(); break;
       case "Escape":
-        SSP.dom.$$(".modal-backdrop:not(.hidden)").forEach(m => {
+        SSP.dom.$$(".modal-backdrop:not(.hidden):not(.stay)").forEach(m => {
           if (m.id && m.id !== "ffmpegOffer") m.classList.add("hidden"); else m.remove();
         });
         break;

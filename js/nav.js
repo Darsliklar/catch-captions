@@ -105,7 +105,7 @@ SSP.nav = (() => {
 
   /* ---------------- Continue where I stopped ---------------- */
   const KEY = "ssp-places";
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const read = () => { try { return JSON.parse(SSP.local.getItem(KEY)) || {}; } catch { return {}; } };
   let wanted = null;                      // { name, t } to seek once that video opens
   function remember() {
     const p = SSP.project.current; if (!p) return;
@@ -113,7 +113,7 @@ SSP.nav = (() => {
     const video = SSP.player.sourceName;
     all[p.id] = { name: video || old?.name || null, t: video ? SSP.player.time : old?.t || 0, start: s ? s.start : null, at: Date.now() };
     const keep = Object.entries(all).sort((a, b) => b[1].at - a[1].at).slice(0, 30);
-    try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(keep))); } catch (_) {}
+    try { SSP.local.setItem(KEY, JSON.stringify(Object.fromEntries(keep))); } catch (_) {}
   }
 
   async function resume() {

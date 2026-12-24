@@ -68,6 +68,7 @@
               <button id="btnOpenUrl" class="btn outline" data-i18n="open_url">Open URL…</button>
             </div>
             <button id="btnResume" class="btn outline hidden"></button>
+            <p class="first"><button id="btnSample" class="btn" data-i18n="wh_try"></button> · <a href="qollanma.html" target="_blank" rel="noopener" data-i18n="gd_title"></a></p>
             <p id="recentTitle" class="muted hidden" style="margin:14px 0 6px" data-i18n="recent">Recent files</p>
             <div id="recentList" class="row hidden"></div>
           </div>
@@ -187,7 +188,7 @@
           <span id="capTc" class="cap-tc"></span>
           <button id="btnMarkStart" class="btn outline" data-i18n="set_start">Set start [</button>
           <button id="btnMarkEnd" class="btn outline" data-i18n="set_end">Set end ]</button>
-          <button id="btnSyncAuto" class="btn">Avtomatik moslash</button>
+          <button id="btnSyncAuto" class="btn" data-i18n="sync_autobtn">Auto sync</button>
         </div>
         <div class="ed-times">
           <div class="field"><label for="edStart" data-i18n="start">Start</label><input id="edStart" class="tc-input" placeholder="00:00:00.000" disabled></div>
@@ -467,6 +468,17 @@
   </div>
 </div>
 
+<div id="whoModal" class="modal-backdrop hidden stay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="whoT"><h2 id="whoT" data-i18n="wh_ask"></h2><p class="hint" data-i18n="wh_note"></p><div id="whoList"></div><div id="whoNew" class="row"></div></div>
+</div>
+<div id="busyModal" class="modal-backdrop hidden stay">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="busyT"><h2 id="busyT"><span data-i18n="pj_busy"></span></h2><p><b id="busyName"></b></p><p class="hint" data-i18n="pj_busy_hint"></p>
+    <div class="row"><button id="btnBusyHere" class="btn primary" data-i18n="pj_here"></button><button id="btnBusyCopy" class="btn outline" data-i18n="pj_copy"></button><button id="btnBusyNew" class="btn outline" data-i18n="new_project"></button></div></div>
+</div>
+<div id="takenModal" class="modal-backdrop hidden stay">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="takenT"><h2 id="takenT"><span data-i18n="pj_taken"></span></h2><p class="hint" data-i18n="pj_taken_hint"></p><div class="row"><button id="btnTakenBack" class="btn primary" data-i18n="pj_back"></button></div></div>
+</div>
+
 <div id="chModal" class="modal-backdrop hidden">
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="chModalT">
     <h2 id="chModalT"><span data-i18n="ch_title"></span><button id="chClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
@@ -618,7 +630,8 @@
     </div>
     <h2 style="margin-top:18px"><span data-i18n="export_project">Export project backup</span></h2>
     <div class="row">
-      <button id="btnBackup" class="btn primary" data-i18n="export_project">Export project backup</button>
+      <button id="btnBackupSmall" class="btn primary" data-i18n="bk_small"></button>
+      <button id="btnBackup" class="btn outline" data-i18n="bk_json"></button>
       <button id="btnRestore" class="btn outline" data-i18n="restore">Restore backup</button>
     </div>
   </div>
@@ -674,7 +687,10 @@
 <div id="projModal" class="modal-backdrop hidden">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="projTitle">
     <h2 id="projTitle"><span data-i18n="projects">Projects</span><button id="projClose" class="btn icon x" aria-label="Close">✕</button></h2>
-    <div class="row"><button id="btnNewProject" class="btn primary" data-i18n="new_project">New project</button></div>
+    <div id="whoRow" class="row"></div>
+    <p id="whoNote" class="hint"></p>
+    <p id="spaceNote" class="hint"></p>
+    <div class="row"><button id="btnNewProject" class="btn primary" data-i18n="new_project">New project</button><button id="btnSample2" class="btn outline" data-i18n="wh_sample"></button></div>
     <div id="projList" class="list" role="list"></div>
   </div>
 </div>
@@ -796,6 +812,7 @@
 <script src="js/utils/cuetext.js"></script>
 <script src="js/utils/worddoc.js"></script>
 <script src="js/parser/parsers.js"></script>
+<script src="js/storage/who.js"></script>
 <script src="js/storage/db.js"></script>
 <script src="js/subtitle/model.js"></script>
 <script src="js/settings.js"></script>
@@ -835,6 +852,7 @@
 <script src="js/components/classroom.js"></script>
 <script src="js/utils/cards.js"></script>
 <script src="js/components/thesis.js"></script>
+<script src="js/components/people.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/history.js"></script>
 <script src="js/nav.js"></script>

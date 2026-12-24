@@ -6,7 +6,7 @@ SSP.settings = (() => {
 
   const DEFAULTS = {
     theme: "dark",
-    lang: "en",
+    lang: firstLang(),
     contrast: "normal",
     uiScale: 1,                       // multiplies the automatic interface size
     autosaveSec: 30,
@@ -24,6 +24,12 @@ SSP.settings = (() => {
     }
   };
 
+  /** A new person starts in the language of the link, of this computer, or of the browser. */
+  function firstLang() {
+    let last = null; try { last = localStorage.getItem("ssp-lang"); } catch (_) {}
+    return [new URLSearchParams(location.search).get("til"), last, ...(navigator.languages || []).map(l => l.slice(0, 2))].find(l => ["uz", "en", "ru", "zh"].includes(l)) || "en";
+  }
+
   let cfg = deepMerge(structuredClone(DEFAULTS), SSP.db.settingsLoad());
 
   function deepMerge(base, over) {
@@ -35,7 +41,7 @@ SSP.settings = (() => {
     return base;
   }
 
-  function save() { SSP.db.settingsSave(cfg); }
+  function save() { SSP.db.settingsSave(cfg); try { localStorage.setItem("ssp-lang", cfg.lang); } catch (_) {} }
 
   function applyTheme() {
     document.documentElement.dataset.theme = cfg.theme;
@@ -97,6 +103,7 @@ SSP.settings = (() => {
   function init() {
     applyTheme();
     SSP.i18n.setLang(cfg.lang);
+    try { localStorage.setItem("ssp-lang", cfg.lang); } catch (_) {}
 
     $("#btnSettings").addEventListener("click", open);
     $("#settingsClose").addEventListener("click", close);

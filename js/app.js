@@ -194,7 +194,7 @@
     SSP.notes.init();
     SSP.lesson.init();
     SSP.wordTable.init();
-    ["details", "examples", "concord", "changes", "vocab", "shadow", "remote", "ui", "history", "nav","address","realia","speakers","voice", "favs", "hsk", "scenes", "screen", "classroom", "thesis"].forEach(k => SSP[k].init());
+    ["details", "examples", "concord", "changes", "vocab", "shadow", "remote", "ui", "history", "nav","address","realia","speakers","voice", "favs", "hsk", "scenes", "screen", "classroom", "thesis", "people"].forEach(k => SSP[k].init());
     SSP.asr.init();
     SSP.shortcuts.init();
     SSP.project.init();
@@ -214,8 +214,10 @@
     });
     SSP.bus.on("recents:changed", renderRecents);
 
+    if (SSP.who.ask) return;                         // first: who is it? the page reloads with the answer
     await SSP.project.boot();
     renderRecents();
     SSP.nav.resume();
+    if (new URLSearchParams(location.search).has("namuna")) { history.replaceState(history.state, "", location.pathname); SSP.people.sample(); }
   });
 })();
