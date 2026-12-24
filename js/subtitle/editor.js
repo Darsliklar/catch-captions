@@ -149,6 +149,9 @@ SSP.editor = (() => {
       const fav = SSP.favs.look(s.id);
       c[5].textContent = fav.on ? "★" : "☆"; c[5].style.color = fav.color; c[5].classList.toggle("faint", !!fav.faint);
       c[5].title = fav.title; c[5].setAttribute("aria-label", fav.title); c[5].setAttribute("aria-pressed", fav.on);
+      const scene = SSP.scenes.begins(s.id);
+      row.classList.toggle("scene", !!scene);
+      if (scene) c[3].prepend(SSP.dom.el("span", { class: "sc-tag", text: scene }));
       const hsk = SSP.hsk.badge(s);
       if (hsk) c[3].append(SSP.dom.el("span", { class: "hk hk" + hsk.level, text: hsk.text, title: hsk.title }));
     }
@@ -217,6 +220,7 @@ SSP.editor = (() => {
     SSP.bus.on("picks:change", renderList);
     SSP.bus.on("favs:change", renderList);
     SSP.bus.on("hsk:change", renderList);
+    SSP.bus.on("scenes:change", renderList);
     SSP.bus.on("i18n:change", renderList);
     SSP.bus.on("cuetext:change", renderList);
 

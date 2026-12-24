@@ -76,6 +76,8 @@ PeerJS (MIT), qrcode-generator (MIT).
 - **Character speech**: lines, time, pace, sen/siz and typical words per speaker. Keys `1`-`9` name the speaker.
 - **Favourites**: a star next to every line (`B`); the starred lines play one after another by time code, nothing is cut.
   They can also be sent to the cutting list. Folders with their own colour keep them apart; a line may be in several.
+- **Scenes**: guessed from the long pauses, then named, joined or divided by hand. `PgUp` / `PgDn` move between them;
+  a scene can be played alone, cut, ticked or listed in Word.
 - **HSK level**: estimates how hard each line is from the word list in `js/dict/hsk-uz.json`, picks the lines that fit
   a group (with none, one or two new words), adds them to a folder and exports the new words to Word.
 - **Uzbek voice**: one recording per line from an audio file, the microphone, or ElevenLabs with your own API key

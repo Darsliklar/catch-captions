@@ -113,6 +113,19 @@ SSP.timeline = (() => {
       ctx.beginPath(); ctx.moveTo(0, mid + .5); ctx.lineTo(W, mid + .5); ctx.stroke();
     }
 
+    /* scenes */
+    const sc = SSP.scenes?.marks || [];
+    if (sc.length) {
+      ctx.font = 10 * K + "px " + getComputedStyle(document.body).fontFamily; ctx.textBaseline = "top";
+      for (let n = 0; n < sc.length; n++) {
+        const x = Math.round(t2x(sc[n].start)) + 0.5, next = n + 1 < sc.length ? t2x(sc[n + 1].start) : W;
+        if (x > W || next < 0) continue;
+        ctx.strokeStyle = C.accent; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(x, RULER_H); ctx.lineTo(x, H); ctx.stroke(); ctx.globalAlpha = 1;
+        const from = Math.max(x, 0) + 4, room = next - from - 4;
+        if (room > 24 * K) { ctx.save(); ctx.beginPath(); ctx.rect(from, RULER_H, room, 14 * K); ctx.clip(); ctx.fillStyle = C.accent; ctx.fillText(room > 60 * K ? SSP.scenes.label(n) : String(n + 1), from, RULER_H + 3 * K); ctx.restore(); }
+      }
+    }
+
     /* subtitle blocks (windowed) */
     const subs = SSP.model.inRange(t0 - 60, t1 + 60);   // small pad so labels don't pop
     const selId = SSP.model.selectedId;
@@ -348,6 +361,7 @@ SSP.timeline = (() => {
     SSP.bus.on("waveform:progress", SSP.debounce(redraw, 300));
     SSP.bus.on("theme:change", redraw);
     SSP.bus.on("cut:change", redraw);
+    SSP.bus.on("scenes:change", redraw);
     SSP.bus.on("cuetext:change", redraw);
     SSP.bus.on("ui:change", resize);
     SSP.bus.on("player:time", t => {

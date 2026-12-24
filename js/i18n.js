@@ -4,6 +4,12 @@
 SSP.i18n = (() => {
   const dicts = {
     en: {
+      sc_title: "Scenes", sc_scene: "Scene {n}", sc_name: "Scene name", sc_hint: "The film is divided at long pauses between lines, as a first guess. Then name the scenes, join the extra ones or divide at a line.",
+      sc_gap: "Pause", sc_gapopt: "{s} seconds, {n} scenes", sc_auto: "Divide into scenes", sc_again: "Divide again",
+      sc_here: "New scene at the selected line", sc_made: "Divided into scenes", sc_divided: "Scene added", sc_joined: "Scenes joined",
+      sc_join: "Join with the previous one", sc_go: "Go to this scene", sc_play: "Play only this scene", sc_cut: "Cut this scene",
+      sc_prev: "Previous scene [PgUp]", sc_next: "Next scene [PgDn]", sc_clear: "Remove the scenes", sc_empty: "Not divided yet. The subtitles stay as they are, only borders are added.",
+      sc_file: "scenes", sc_realia: "Realia",
       fv_all: "All", fv_folder: "Folder", fv_drop: "Delete the folder", fv_color: "Colour",
       hk_title: "Sort by HSK level", hk_hint: "The level is an estimate from your HSK word list; grammar is not counted. Words the group has not learned are yellow. Names in group A of the register are not counted as new.", hk_group: "Group", hk_new: "New words",
       hk_n0: "none", hk_e1: "exactly 1", hk_n1: "up to 1", hk_n2: "up to 2",
@@ -170,6 +176,12 @@ SSP.i18n = (() => {
       close: "Close", cancel: "Cancel", ok: "OK", name: "Name", updated: "Updated"
     },
     zh: {
+      sc_title: "场景", sc_scene: "场景 {n}", sc_name: "场景名称", sc_hint: "按台词间的长停顿初步划分，之后可命名、合并或在某行拆分。",
+      sc_gap: "停顿", sc_gapopt: "{s} 秒，{n} 个场景", sc_auto: "划分场景", sc_again: "重新划分",
+      sc_here: "从所选行开始新场景", sc_made: "已划分", sc_divided: "已新增场景", sc_joined: "已合并",
+      sc_join: "与上一场景合并", sc_go: "转到此场景", sc_play: "只播放此场景", sc_cut: "剪切此场景",
+      sc_prev: "上一场景 [PgUp]", sc_next: "下一场景 [PgDn]", sc_clear: "清除场景", sc_empty: "尚未划分。字幕不会改变，只添加分界。",
+      sc_file: "changjing", sc_realia: "文化词",
       fv_all: "全部", fv_folder: "文件夹", fv_drop: "删除文件夹", fv_color: "颜色",
       hk_title: "按 HSK 等级筛选", hk_hint: "等级按您的 HSK 词表估算，不含语法。未学过的词标黄，登记表 A 类专名不算生词。", hk_group: "班级", hk_new: "生词",
       hk_n0: "无", hk_e1: "恰好 1 个", hk_n1: "最多 1 个", hk_n2: "最多 2 个",
@@ -336,6 +348,12 @@ SSP.i18n = (() => {
       close: "关闭", cancel: "取消", ok: "确定", name: "名称", updated: "更新时间"
     },
     ru: {
+      sc_title: "Сцены", sc_scene: "Сцена {n}", sc_name: "Название сцены", sc_hint: "Фильм делится по длинным паузам между репликами, это черновой вариант. Затем назовите сцены, объедините лишние или разделите в нужной строке.",
+      sc_gap: "Пауза", sc_gapopt: "{s} с, сцен: {n}", sc_auto: "Разделить на сцены", sc_again: "Разделить заново",
+      sc_here: "Новая сцена с выбранной строки", sc_made: "Разделено на сцены", sc_divided: "Сцена добавлена", sc_joined: "Сцены объединены",
+      sc_join: "Объединить с предыдущей", sc_go: "Перейти к сцене", sc_play: "Проиграть только сцену", sc_cut: "Вырезать сцену",
+      sc_prev: "Предыдущая сцена [PgUp]", sc_next: "Следующая сцена [PgDn]", sc_clear: "Убрать сцены", sc_empty: "Ещё не разделено. Субтитры не меняются, добавляются только границы.",
+      sc_file: "sceny", sc_realia: "Реалий",
       fv_all: "Все", fv_folder: "Папка", fv_drop: "Удалить папку", fv_color: "Цвет",
       hk_title: "Отбор по уровню HSK", hk_hint: "Уровень оценивается по вашему списку слов HSK, грамматика не учитывается. Неизученные слова жёлтые. Имена из группы A реестра новыми не считаются.", hk_group: "Группа", hk_new: "Новых слов",
       hk_n0: "нет", hk_e1: "ровно 1", hk_n1: "до 1", hk_n2: "до 2",
@@ -502,6 +520,12 @@ SSP.i18n = (() => {
       close: "Закрыть", cancel: "Отмена", ok: "ОК", name: "Название", updated: "Обновлён"
     },
     uz: {
+      sc_title: "Sahnalar", sc_scene: "{n}-sahna", sc_name: "Sahna nomi", sc_hint: "Ilova filmni gaplar orasidagi uzun pauzalar boʻyicha boʻladi, bu taxminiy boshlanish. Keyin nom berasiz, ortiqchasini birlashtirasiz yoki kerakli qatordan boʻlasiz.",
+      sc_gap: "Pauza", sc_gapopt: "{s} soniya, {n} sahna", sc_auto: "Sahnalarga boʻlish", sc_again: "Qaytadan boʻlish",
+      sc_here: "Tanlangan qatordan yangi sahna", sc_made: "Sahnalarga boʻlindi", sc_divided: "Yangi sahna qoʻshildi", sc_joined: "Sahnalar birlashtirildi",
+      sc_join: "Oldingisi bilan birlashtirish", sc_go: "Shu sahnaga oʻtish", sc_play: "Faqat shu sahnani ijro etish", sc_cut: "Shu sahnani kesish",
+      sc_prev: "Oldingi sahna [PgUp]", sc_next: "Keyingi sahna [PgDn]", sc_clear: "Sahnalarni olib tashlash", sc_empty: "Hali sahnalarga boʻlinmagan. Subtitrlarga hech narsa boʻlmaydi, faqat chegaralar qoʻyiladi.",
+      sc_file: "sahnalar", sc_realia: "Realiyalar",
       fv_all: "Hammasi", fv_folder: "Papka", fv_drop: "Papkani oʻchirish", fv_color: "Rang",
       hk_title: "HSK boʻyicha saralash", hk_hint: "Daraja sizning HSK soʻz roʻyxatingiz boʻyicha taxminan hisoblanadi, grammatika hisobga olinmaydi. Guruh hali oʻrganmagan soʻzlar sariq. Realiyalar reestridagi A guruh nomlari yangi soʻz sanalmaydi.", hk_group: "Guruh", hk_new: "Yangi soʻz",
       hk_n0: "yoʻq", hk_e1: "aynan 1 ta", hk_n1: "1 tagacha", hk_n2: "2 tagacha",

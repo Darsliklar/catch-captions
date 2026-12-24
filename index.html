@@ -216,6 +216,9 @@
       </div>
       <div id="listPane">
         <div class="panel-title" style="padding:8px 12px 0"><span data-i18n="list">Subtitles</span><span id="listCount" class="mono muted"></span><span class="flex"></span><button id="btnFavPlay" class="btn primary hidden" data-i18n-title="fv_play_hint"></button><button id="btnFavs" class="btn outline hidden" data-i18n-title="fv_title"></button><button id="btnNotes" class="btn outline hidden"></button></div>
+        <div id="sceneBar" class="hidden" role="toolbar" data-i18n-title="sc_title">
+          <button id="btnScPrev" class="btn icon" data-i18n-title="sc_prev">‹</button><button id="btnScene" class="btn outline" data-i18n-title="sc_title"></button><button id="btnScNext" class="btn icon" data-i18n-title="sc_next">›</button>
+        </div>
         <div id="pickBar" class="hidden">
           <span id="pickCount"></span>
           <button id="btnPickWord" class="btn outline" data-i18n="pick_word">Word table</button>
@@ -408,6 +411,20 @@
       <button id="btnHkPlay" class="btn outline" data-i18n="fv_playall"></button>
       <button id="btnHkWord" class="btn outline" data-i18n="hk_words"></button>
     </div>
+  </div>
+</div>
+
+<div id="scModal" class="modal-backdrop hidden">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="scModalT">
+    <h2 id="scModalT"><span data-i18n="sc_title"></span><button id="scClose" class="btn icon x" data-i18n-title="close" title="Close" aria-label="Close">✕</button></h2>
+    <p class="hint" data-i18n="sc_hint"></p>
+    <div class="row">
+      <label class="check"><span data-i18n="sc_gap"></span><select id="scGap"></select></label>
+      <button id="btnScAuto" class="btn primary"></button>
+      <button id="btnScHere" class="btn outline" data-i18n="sc_here"></button>
+    </div>
+    <div id="scList"></div>
+    <div class="row foot"><button id="btnScWord" class="btn primary" data-i18n="pick_word"></button><button id="btnScClear" class="btn danger" data-i18n="sc_clear"></button></div>
   </div>
 </div>
 
@@ -725,7 +742,7 @@
       <span class="kbd">←</span>/<span class="kbd">→</span> Frame &nbsp; <span class="kbd">Shift+←/→</span> ±5s &nbsp; <span class="kbd">Ctrl+←/→</span> ±10s &nbsp; <span class="kbd">Alt+←/→</span> ±30s<br>
       <span class="kbd">Ctrl+Z</span>/<span class="kbd">Y</span> Undo/Redo &nbsp; <span class="kbd">Ctrl+C</span>/<span class="kbd">V</span> Copy/Paste &nbsp; <span class="kbd">Ctrl+D</span> Duplicate &nbsp; <span class="kbd">Ctrl+S</span> Save<br>
       <span class="kbd">S</span> Split &nbsp; <span class="kbd">M</span> Merge &nbsp; <span class="kbd">L</span> Loop &nbsp; <span class="kbd">F</span> Fullscreen &nbsp; <span class="kbd">Ctrl+F</span> Search &nbsp; <span class="kbd">+/−</span> Zoom<br>
-      <span class="kbd">N</span> Note &nbsp; <span class="kbd">B</span> ★ &nbsp; <span class="kbd">E</span> Example &nbsp; <span class="kbd">R</span> <span class="kbd">,</span> <span class="kbd">.</span> <span class="kbd">H</span> <span class="kbd">P</span> <span class="kbd">T</span> Lesson
+      <span class="kbd">N</span> Note &nbsp; <span class="kbd">B</span> ★ &nbsp; <span class="kbd">PgUp/PgDn</span> ⇅ &nbsp; <span class="kbd">E</span> Example &nbsp; <span class="kbd">R</span> <span class="kbd">,</span> <span class="kbd">.</span> <span class="kbd">H</span> <span class="kbd">P</span> <span class="kbd">T</span> Lesson
     </p>
   </div>
 </div>
@@ -772,6 +789,7 @@
 <script src="js/utils/hsklevel.js"></script>
 <script src="js/components/favs.js"></script>
 <script src="js/components/hsk.js"></script>
+<script src="js/components/scenes.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/history.js"></script>
 <script src="js/nav.js"></script>
